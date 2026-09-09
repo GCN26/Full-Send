@@ -1,0 +1,32 @@
+using UnityEngine;
+
+public class Blackboard
+{
+    //This script is used as a blackboard for mission variables and AI behaviors.
+    //It should be attached to a mission manager.
+    /// <summary>
+    /// Player Ship Object reference
+    /// </summary>
+    public PlayerMovement playerObject;
+    /// <summary>
+    /// Mission Progress is tracked through this variable. 0 means the mission start point. 1 means the mission end point.
+    /// </summary>
+    [Range(0f, 1f)]
+    public float missionProgress;
+    /// <summary>
+    /// The Safe Area Triggers array contains decimal values corresponding to the percent completion of a mission that safe areas spawn at.
+    /// If a player is engaged in active combat when a safe area is reached, the mission progress stops until all enemies are defeated and the player enters the safe area.
+    /// </summary>
+    public float[] safeAreaTriggers;
+
+    public readonly Vector2 gridDimensions = new Vector2(20, 11);
+
+    /// <summary>
+    /// Play Area Clamps give the boundary coordinates for where the player can move and place escorts.
+    /// </summary>
+    public readonly Vector4 playAreaClamps = new Vector4(10, 5, -10, -5);
+    /// <summary>
+    /// World Clamps give the boundary for all GameObjects.
+    /// </summary>
+    public readonly Vector4 worldClamps = new Vector4(20, 10, -20, -10);
+}
