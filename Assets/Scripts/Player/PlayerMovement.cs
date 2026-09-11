@@ -6,10 +6,17 @@ public class PlayerMovement : MonoBehaviour
 {
     //TO-DO: Separate Movement, Aiming/Shooting, and HP into different player scripts
     //All of this should not be in one script in the final build.
+    //Script 1: Movement & Health
+    //Script 2: Aiming & Shooting
+    //Script 3: Escort Management
     public GameObject playerObject; 
     public MissionManager missionManager;
 
     public float moveSpeed;
+
+    [SerializeField]
+    [Range(0, 100)]
+    private int health;
 
     public Vector3 movementVector;
     public Vector3 followVector;
@@ -30,9 +37,10 @@ public class PlayerMovement : MonoBehaviour
     [Range(0f, 10f)]
     private int bulletDamage;
 
-    [SerializeField]
-    [Range(0, 100)]
-    private int health;
+    public PlayerWeaponBaseClass weapon;
+    public PlayerWeaponAR weapon_AR = new();
+    public PlayerWeaponSniper weapon_Sniper = new();
+
 
     void Start()
     {
@@ -58,7 +66,7 @@ public class PlayerMovement : MonoBehaviour
             {
                 movementVector.y = Mathf.Max(movementVector.y,0);
             }
-            playerObject.transform.position += movementVector.normalized * moveSpeed;
+            playerObject.transform.position += movementVector.normalized * moveSpeed * Time.timeScale;
             followVector = movementVector;
 
             if (health <= 0)
@@ -67,10 +75,11 @@ public class PlayerMovement : MonoBehaviour
             }
         }
 
+        //Aiming Related
+        //MOVE SCRIPTS
         reticle.transform.position = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
         reticle.transform.position = new(reticle.transform.position.x, reticle.transform.position.y, 0);
 
-        //Aiming Related
         var heading = reticle.transform.position - playerObject.transform.position;
         direction = heading / heading.magnitude;
         angle = Vector3.Angle(direction, Vector3.up) * -(heading.x/Mathf.Abs(heading.x));
@@ -82,6 +91,8 @@ public class PlayerMovement : MonoBehaviour
         Vector2 moveVector2 = moveAction.ReadValue<Vector2>();
         movementVector = new(moveVector2.x, moveVector2.y, 0);
     }
+
+    //MOVE SCRIPTS
     public void OnFire(InputAction.CallbackContext fireAction)
     {
         if (fireAction.performed)
@@ -108,5 +119,39 @@ public class PlayerMovement : MonoBehaviour
     private void playerDeath()
     {
         Destroy(gameObject);
+    }
+
+    //MOVE SCRIPTS
+    public void OnWeaponSwitch(PlayerWeaponBaseClass newWeapon)
+    {
+        weapon = newWeapon;
+        bulletDamage = weapon.damage;
+        bulletSpeed = weapon.bulletSpeed;
+        //ammo count
+    }
+    public void SwitchToAR()
+    {
+        weapon_AR.OnSwitch(this);
+    }
+    public void SwitchToSniper()
+    {
+        weapon_Sniper.OnSwitch(this);
+    }
+
+    //Escort Related
+    //MOVE SCRIPTS
+    public void switchEscortStateFollow()
+    {
+        foreach(EscortBaseClass escort in missionManager.escorts)
+        {
+            escort.placementState = EscortBaseClass.escortPlacementState.followPlayer;
+        }
+    }
+    public void switchEscortStateStationary()
+    {
+        foreach (EscortBaseClass escort in missionManager.escorts)
+        {
+            escort.placementState = EscortBaseClass.escortPlacementState.stationary;
+        }
     }
 }

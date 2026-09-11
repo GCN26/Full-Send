@@ -6,6 +6,7 @@ public class MissionManager : MonoBehaviour
     //Testing
     public GameObject gridObject;
     public EscortBaseClass shipObject;
+    public EscortBaseClass[] escorts;
     void Start()
     {
         blackboard.playerObject = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerMovement>();

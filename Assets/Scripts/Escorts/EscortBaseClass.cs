@@ -10,6 +10,10 @@ public class EscortBaseClass : MonoBehaviour
     }
     public escortPlacementState placementState;
 
+    [SerializeField]
+    [Range(0, 100)]
+    private int health;
+
     /// <summary>
     /// Coordinates for the Escort. - TODO: Calculate swapping positions between placement states.
     /// </summary>
@@ -18,11 +22,6 @@ public class EscortBaseClass : MonoBehaviour
     public EscortBaseClass(Vector2 escortPosition)
     {
         this.escortPosition = escortPosition;
-    }
-
-    void Start()
-    {
-        
     }
 
     void Update()
@@ -35,5 +34,30 @@ public class EscortBaseClass : MonoBehaviour
         {
             if(missionManager.blackboard.playerObject.movementVector != Vector3.zero) gameObject.transform.position += missionManager.blackboard.playerObject.followVector.normalized * missionManager.blackboard.playerObject.moveSpeed;
         }
+        if (health <= 0)
+        {
+            escortDeath();
+        }
+    }
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Bullet"))
+        {
+            BulletScript bullet = collision.GetComponent<BulletScript>();
+
+            if (bullet.team == BulletScript.bulletTeam.Enemy)
+            {
+                health -= bullet.damage;
+
+                Destroy(bullet.gameObject);
+            }
+        }
+    }
+    //Function will execute when escort's health is below or at zero.
+    private void escortDeath()
+    {
+        Debug.Log("Escort Killed");
+        Destroy(gameObject);
+        return;
     }
 }
