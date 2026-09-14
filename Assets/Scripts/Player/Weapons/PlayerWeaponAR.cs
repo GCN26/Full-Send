@@ -5,7 +5,6 @@ public class PlayerWeaponAR : PlayerWeaponBaseClass
     public override void SetVariables()
     {
         damage = 3;
-        ammoCount = 30;
         bulletSpeed = 10;
     }
 

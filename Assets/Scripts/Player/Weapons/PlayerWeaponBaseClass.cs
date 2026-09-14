@@ -3,9 +3,8 @@ using UnityEngine;
 public abstract class PlayerWeaponBaseClass
 {
     public int damage;
-    public int ammoCount;
     public float bulletSpeed;
-    public PlayerMovement player;
+    public PlayerAttackMode player;
 
     /// <summary>
     /// Sets base variables for weapons.
@@ -32,7 +31,7 @@ public abstract class PlayerWeaponBaseClass
     /// Actions to be performed when switching to this weapon.
     /// </summary>
     /// <param name="player"></param>
-    public void OnSwitch(PlayerMovement player)
+    public void OnSwitch(PlayerAttackMode player)
     {
         SetVariables();
         this.player = player;

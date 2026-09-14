@@ -5,7 +5,6 @@ public class PlayerWeaponSniper : PlayerWeaponBaseClass
     public override void SetVariables()
     {
         damage = 15;
-        ammoCount = 5;
         bulletSpeed = 20;
     }
 

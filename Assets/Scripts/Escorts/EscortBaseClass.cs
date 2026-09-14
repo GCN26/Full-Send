@@ -1,3 +1,5 @@
+using System.Collections;
+using TMPro;
 using UnityEngine;
 
 public class EscortBaseClass : MonoBehaviour
@@ -14,21 +16,16 @@ public class EscortBaseClass : MonoBehaviour
     [Range(0, 100)]
     private int health;
 
-    /// <summary>
-    /// Coordinates for the Escort. - TODO: Calculate swapping positions between placement states.
-    /// </summary>
     public Vector2 escortPosition;
-
-    public EscortBaseClass(Vector2 escortPosition)
-    {
-        this.escortPosition = escortPosition;
-    }
 
     void Update()
     {
         if(placementState == escortPlacementState.stationary)
         {
-            
+            if(escortPosition != new Vector2(transform.position.x, transform.position.y))
+            {
+                StartCoroutine(LerpShipToPos(.15f));
+            }
         }
         else if(placementState == escortPlacementState.followPlayer)
         {
@@ -59,5 +56,25 @@ public class EscortBaseClass : MonoBehaviour
         Debug.Log("Escort Killed");
         Destroy(gameObject);
         return;
+    }
+
+    //REPLACE WHEN WORKING ON AI
+    IEnumerator LerpShipToPos(float duration)
+    {
+        float timer = 0;
+        Vector3 start = this.transform.position;
+        Vector3 end = new Vector3(escortPosition.x, escortPosition.y, 0);
+
+        while (timer < duration)
+        {
+            transform.position = Vector3.Lerp(start, end, timer / duration);
+            timer += Time.deltaTime;
+            yield return null;
+        }
+        transform.position = end;
+    }
+    public virtual void OnFire()
+    {
+
     }
 }
