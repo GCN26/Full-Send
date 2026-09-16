@@ -6,6 +6,12 @@ public class EnemyBaseClass : MonoBehaviour
     [SerializeField]
     [Range (0,100)]
     private int health;
+    private MissionManager missionManager;
+
+    private void OnEnable()
+    {
+        missionManager = GameObject.FindGameObjectWithTag("MissionManager").GetComponent<MissionManager>();
+    }
     private void Update()
     {
         if(health <= 0)
@@ -27,6 +33,7 @@ public class EnemyBaseClass : MonoBehaviour
     //Function will execute when enemy's health is below or at zero.
     private void enemyDeath()
     {
+        //Get the mission manager to update array when enemy dies
         Debug.Log("Enemy Killed");
         Destroy(gameObject);
         return;

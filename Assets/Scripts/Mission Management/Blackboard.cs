@@ -1,3 +1,5 @@
+using System;
+using System.Linq;
 using UnityEngine;
 
 public class Blackboard
@@ -14,10 +16,15 @@ public class Blackboard
     [Range(0f, 1f)]
     public float missionProgress;
     /// <summary>
+    /// The Enemy Spawn Triggers array contains decimal values corresponding to the percent completion of a mission that waves of enemies spawn at.
+    /// </summary>
+    public float[] enemySpawnTriggers;
+    /// <summary>
     /// The Safe Area Triggers array contains decimal values corresponding to the percent completion of a mission that safe areas spawn at.
     /// If a player is engaged in active combat when a safe area is reached, the mission progress stops until all enemies are defeated and the player enters the safe area.
     /// </summary>
     public float[] safeAreaTriggers;
+    public GameObject[] enemies = new GameObject[0];
 
     public readonly Vector2 gridDimensions = new Vector2(20, 11);
 
@@ -29,4 +36,15 @@ public class Blackboard
     /// World Clamps give the boundary for all GameObjects.
     /// </summary>
     public readonly Vector4 worldClamps = new Vector4(20, 10, -20, -10);
+
+    public void addEnemiesToArray()
+    {
+        clearEmptySlots();
+        enemies = GameObject.FindGameObjectsWithTag("Enemy");
+        Debug.Log("Added");
+    }
+    public void clearEmptySlots()
+    {
+        enemies = enemies.Where(x => x != null).ToArray();
+    }
 }

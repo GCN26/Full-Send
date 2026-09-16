@@ -1,6 +1,7 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using static UnityEngine.GraphicsBuffer;
 
 public class EscortBaseClass : MonoBehaviour
 {
@@ -18,8 +19,13 @@ public class EscortBaseClass : MonoBehaviour
 
     public Vector2 escortPosition;
 
-    void Update()
+    public float range;
+    public Transform target;
+
+    public virtual void Update()
     {
+        UpdateTarget();
+
         if(placementState == escortPlacementState.stationary)
         {
             if(escortPosition != new Vector2(transform.position.x, transform.position.y))
@@ -76,5 +82,29 @@ public class EscortBaseClass : MonoBehaviour
     public virtual void OnFire()
     {
 
+    }
+
+    public void UpdateTarget()
+    {
+        float shortestDistance = Mathf.Infinity;
+        GameObject nearestEnemy = null;
+        foreach (GameObject enemy in missionManager.enemies)
+        {
+            float distanceToEnemy = Vector3.Distance(transform.position, enemy.transform.position);
+            if (distanceToEnemy < shortestDistance)
+            {
+                shortestDistance = distanceToEnemy;
+                nearestEnemy = enemy;
+            }
+        }
+
+        if (nearestEnemy != null && shortestDistance <= range)
+        {
+            target = nearestEnemy.transform;
+        }
+        else
+        {
+            target = null;
+        }
     }
 }

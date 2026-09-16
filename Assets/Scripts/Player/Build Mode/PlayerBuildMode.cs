@@ -23,11 +23,12 @@ public class PlayerBuildMode : MonoBehaviour
     private EscortBaseClass baseEscort;
     [SerializeField]
     private EscortTurret turretEscort;
+    [SerializeField]
+    private EscortTurret rocketEscort;
     void Start()
     {
         blackboard = missionManager.blackboard;
         spawnGrid();
-        placeEscort(EscortTypes.Base, new(-5, 4));
     }
 
     private void OnEnable()
@@ -56,6 +57,11 @@ public class PlayerBuildMode : MonoBehaviour
                     EscortTurret escortTurret = Instantiate(turretEscort, vec3Coords, Quaternion.identity);
                     escortTurret = (EscortTurret)adjustEscort(escortTurret, "Guh", coordinates);
                     addEscortToArray(escortTurret);
+                    break;
+                case EscortTypes.Rocket:
+                    EscortTurret escortRocket = Instantiate(rocketEscort, vec3Coords, Quaternion.identity);
+                    escortRocket = (EscortTurret)adjustEscort(escortRocket, "Guh", coordinates);
+                    addEscortToArray(escortRocket);
                     break;
                 default:
                     break;

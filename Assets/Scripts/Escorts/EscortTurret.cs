@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class EscortTurret : EscortBaseClass
@@ -16,6 +17,27 @@ public class EscortTurret : EscortBaseClass
     [Range(0f, 10f)]
     private int bulletDamage;
 
+    public float shootTimer;
+
+    public override void Update()
+    {
+        base.Update();
+        if (target != null)
+        {
+            getFireDir(target.position);
+            shootTimer += Time.deltaTime;
+        }
+        else if (target == null)
+        {
+            shootTimer = 0;
+        }
+
+        if(shootTimer >= 1)
+        {
+            shootTimer = 0;
+            OnFire();
+        }
+    }
     public void getFireDir(Vector3 targetPos)
     {
         var heading = targetPos - this.transform.position;
@@ -23,10 +45,28 @@ public class EscortTurret : EscortBaseClass
         angle = Vector3.Angle(direction, Vector3.up) * -(heading.x / Mathf.Abs(heading.x));
         cannonPivot.transform.localEulerAngles = new(0, 0, angle);
     }
+    IEnumerator changeTargetFireDir(Vector3 targetPos)
+    {
+        float timer = 0;
+
+        var heading = targetPos - this.transform.position;
+        angle = Vector3.Angle(direction, Vector3.up) * -(heading.x / Mathf.Abs(heading.x));
+
+        Vector3 start = cannonPivot.transform.localEulerAngles;
+        Vector3 end = new(0, 0, angle);
+
+        while (timer < .2f)
+        {
+            direction = heading / heading.magnitude;
+            cannonPivot.transform.localEulerAngles = Vector3.Lerp(start, end, timer * 4);
+            timer += Time.deltaTime;
+            yield return null;
+        }
+        cannonPivot.transform.localEulerAngles = end;
+    }
     public override void OnFire()
     {
         base.OnFire();
-        getFireDir(GameObject.FindGameObjectWithTag("Player").transform.position);
         GameObject bulletGO = Instantiate(bullet, shootPoint.transform.position, shootPoint.transform.rotation);
 
         BulletScript shotBullet = bulletGO.GetComponent<BulletScript>();
