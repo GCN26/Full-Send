@@ -3,21 +3,19 @@ using UnityEngine;
 
 public class EscortTurret : EscortBaseClass
 {
-    public Vector3 direction;
-    public float angle;
-    public GameObject cannonPivot;
-    public GameObject shootPoint;
+    private Vector3 direction;
+    private float angle;
+    [SerializeField]
+    private GameObject cannonPivot;
+    [SerializeField]
+    private GameObject shootPoint;
 
     [SerializeField]
     private GameObject bullet;
     [SerializeField]
-    [Range(0f, 25f)]
     private float bulletSpeed;
     [SerializeField]
-    [Range(0f, 10f)]
     private int bulletDamage;
-
-    public float shootTimer;
 
     public override void Update()
     {
@@ -29,10 +27,11 @@ public class EscortTurret : EscortBaseClass
         }
         else if (target == null)
         {
+            getFireDir(targetlessDirection.position);
             shootTimer = 0;
         }
 
-        if(shootTimer >= 1)
+        if(shootTimer >= 1/rateOfFire)
         {
             shootTimer = 0;
             OnFire();
@@ -64,7 +63,7 @@ public class EscortTurret : EscortBaseClass
         }
         cannonPivot.transform.localEulerAngles = end;
     }
-    public override void OnFire()
+    protected override void OnFire()
     {
         base.OnFire();
         GameObject bulletGO = Instantiate(bullet, shootPoint.transform.position, shootPoint.transform.rotation);

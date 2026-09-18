@@ -4,7 +4,6 @@ public class PlayerBuildMode : MonoBehaviour
 {
     public MissionManager missionManager;
     public Blackboard blackboard;
-    public EscortBaseClass[] escorts;
 
     public BuildModeGrid gridObject;
     public BuildModeGrid[] buildGrid = new BuildModeGrid[220];
@@ -19,12 +18,17 @@ public class PlayerBuildMode : MonoBehaviour
         Anti,
         Repair
     }
+    public int[] EscortCosts = { 50, 100, 150, 100, 150, 200 };
     [SerializeField]
     private EscortBaseClass baseEscort;
     [SerializeField]
     private EscortTurret turretEscort;
     [SerializeField]
     private EscortTurret rocketEscort;
+    [SerializeField]
+    private EscortRepair repairEscort;
+
+    public EscortTypes currentSelection = EscortTypes.Base;
     void Start()
     {
         blackboard = missionManager.blackboard;
@@ -49,42 +53,60 @@ public class PlayerBuildMode : MonoBehaviour
             switch (escortType)
             {
                 case EscortTypes.Base:
-                    EscortBaseClass escort = Instantiate(baseEscort, vec3Coords, Quaternion.identity);
-                    escort = adjustEscort(escort, "Guh", coordinates);
-                    addEscortToArray(escort);
+                    if (blackboard.spendScrap(EscortCosts[0]))
+                    {
+                        EscortBaseClass escort = Instantiate(baseEscort, vec3Coords, Quaternion.identity);
+                        escort = adjustEscort(escort, "Escort_Base", coordinates);
+                        addEscortToArray(escort);
+                    }
                     break;
                 case EscortTypes.Turret:
-                    EscortTurret escortTurret = Instantiate(turretEscort, vec3Coords, Quaternion.identity);
-                    escortTurret = (EscortTurret)adjustEscort(escortTurret, "Guh", coordinates);
-                    addEscortToArray(escortTurret);
+                    if (blackboard.spendScrap(EscortCosts[1]))
+                    {
+                        EscortTurret escortTurret = Instantiate(turretEscort, vec3Coords, Quaternion.identity);
+                        escortTurret = (EscortTurret)adjustEscort(escortTurret, "Escort_Turret", coordinates);
+                        addEscortToArray(escortTurret);
+                    }
                     break;
                 case EscortTypes.Rocket:
-                    EscortTurret escortRocket = Instantiate(rocketEscort, vec3Coords, Quaternion.identity);
-                    escortRocket = (EscortTurret)adjustEscort(escortRocket, "Guh", coordinates);
-                    addEscortToArray(escortRocket);
+                    if (blackboard.spendScrap(EscortCosts[2]))
+                    {
+                        EscortTurret escortRocket = Instantiate(rocketEscort, vec3Coords, Quaternion.identity);
+                        escortRocket = (EscortTurret)adjustEscort(escortRocket, "Escort_Rocket", coordinates);
+                        addEscortToArray(escortRocket);
+                    }
+                    break;
+                case EscortTypes.Repair:
+                    if (blackboard.spendScrap(EscortCosts[5]))
+                    {
+                        EscortRepair escortRepair = Instantiate(repairEscort, vec3Coords, Quaternion.identity);
+                        escortRepair = (EscortRepair)adjustEscort(escortRepair, "Escort_Repair", coordinates);
+                        addEscortToArray(escortRepair);
+                    }
                     break;
                 default:
                     break;
             }
         }
+        //Temp
+        missionManager.playerScrapDisplay.text = "Scrap: " + blackboard.playerScrap;
     }
     private EscortBaseClass[] addEscortToArray(EscortBaseClass escort)
     {
-        EscortBaseClass[] newArray = new EscortBaseClass[escorts.Length + 1];
-        for(int i = 0; i < escorts.Length; i++)
+        EscortBaseClass[] newArray = new EscortBaseClass[blackboard.escorts.Length + 1];
+        for(int i = 0; i < blackboard.escorts.Length; i++)
         {
-            newArray[i] = escorts[i];
+            newArray[i] = blackboard.escorts[i];
         }
         newArray[newArray.Length-1] = escort;
-        escorts = newArray;
-        return escorts;
+        blackboard.escorts = newArray;
+        return blackboard.escorts;
     }
 
     private EscortBaseClass adjustEscort(EscortBaseClass escort, string name, Vector2 coords)
     {
         escort.gameObject.name = name;
         escort.escortPosition = coords;
-        escort.missionManager = missionManager;
         return escort;
     }
     public void spawnGrid()
@@ -104,18 +126,14 @@ public class PlayerBuildMode : MonoBehaviour
     }
     public bool checkArrayForPos(Vector2 position)
     {
-        for (int i = 0; i < escorts.Length; i++)
+        for (int i = 0; i < blackboard.escorts.Length; i++)
         {
-            if (escorts[i].escortPosition == position) return false;
+            if (blackboard.escorts[i].escortPosition == position) return false;
         }
         return true;
     }
-
-    public void forceTurretsToShoot()
+    public void selectEscortType(int type)
     {
-        for(int i = 0;i < escorts.Length; i++)
-        {
-            escorts[i].OnFire();
-        }
+        currentSelection = (EscortTypes)type;
     }
 }

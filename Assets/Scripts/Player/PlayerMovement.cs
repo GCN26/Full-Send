@@ -11,6 +11,7 @@ public class PlayerMovement : MonoBehaviour
     //Script 3: Escort Management
     public GameObject playerObject; 
     public MissionManager missionManager;
+    public Blackboard blackboard;
 
     public PlayerAttackMode attackMode;
     public PlayerBuildMode escortBuilder;
@@ -27,6 +28,7 @@ public class PlayerMovement : MonoBehaviour
 
     void Start()
     {
+        blackboard = missionManager.blackboard;
     }
 
     void Update()
@@ -89,14 +91,14 @@ public class PlayerMovement : MonoBehaviour
     //MOVE SCRIPTS
     public void switchEscortStateFollow()
     {
-        foreach(EscortBaseClass escort in escortBuilder.escorts)
+        foreach(EscortBaseClass escort in blackboard.escorts)
         {
             escort.placementState = EscortBaseClass.escortPlacementState.followPlayer;
         }
     }
     public void switchEscortStateStationary()
     {
-        foreach (EscortBaseClass escort in escortBuilder.escorts)
+        foreach (EscortBaseClass escort in blackboard.escorts)
         {
             escort.placementState = EscortBaseClass.escortPlacementState.stationary;
         }

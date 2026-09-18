@@ -259,8 +259,13 @@ PrefabInstance:
       insertIndex: 2
       addedObject: {fileID: 7773997453488138184}
   m_SourcePrefab: {fileID: 100100000, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
---- !u!224 &7145666576953062086 stripped
+--- !u!224 &3683298804219786339 stripped
 RectTransform:
+  m_CorrespondingSourceObject: {fileID: 6068323919059896538, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+  m_PrefabInstance: {fileID: 7433948527878110393}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7145666576953062086 stripped
+Transform:
   m_CorrespondingSourceObject: {fileID: 288284427511746175, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
   m_PrefabInstance: {fileID: 7433948527878110393}
   m_PrefabAsset: {fileID: 0}
@@ -281,17 +286,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17c12cbcad13e9d428753b0c19d770be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EscortTurret
-  missionManager: {fileID: 0}
   placementState: 0
   health: 100
+  maxHealth: 100
   escortPosition: {x: 0, y: 0}
-  range: 10
+  range: 7
   target: {fileID: 0}
-  direction: {x: 0, y: 0, z: 0}
-  angle: 0
+  targetlessDirection: {fileID: 3683298804219786339}
+  rateOfFire: 1
+  shootTimer: 0
   cannonPivot: {fileID: 2085703257923185686}
   shootPoint: {fileID: 3195556518012764569}
   bullet: {fileID: 1720223694977178309, guid: 1b24fd51daf5d0a479dc85d568a09f89, type: 3}
   bulletSpeed: 9.9
   bulletDamage: 10
-  shootTimer: 0

@@ -19,6 +19,7 @@ public class MissionManager : MonoBehaviour
     public bool missionActive;
 
     public TextMeshProUGUI missionNameDisplay;
+    public TextMeshProUGUI playerScrapDisplay;
     public Slider missionProgressBar;
 
     void Start()
@@ -26,7 +27,14 @@ public class MissionManager : MonoBehaviour
         spawnTrigger = false;
         blackboard.playerObject = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerMovement>();
         blackboard.safeAreaTriggers = new float[] { 0.3f,0.6f};
+        //Move scripts eventually
+        blackboard.playerScrap = 1000;
         safeAreaNumber = 0;
+        enemySpawnNumber = 0;
+    }
+    private void OnEnable()
+    {
+        blackboard.checkForEnemies();
     }
 
     void Update()
@@ -63,7 +71,7 @@ public class MissionManager : MonoBehaviour
     public void addEnemies()
     {
         Instantiate(enemySpawnGroup, enemySpawnPositions[Random.Range(0,enemySpawnPositions.Length)],Quaternion.identity);
-        blackboard.addEnemiesToArray();
+        blackboard.checkForEnemies();
         enemies = blackboard.enemies;
     }
     public void changeMission()

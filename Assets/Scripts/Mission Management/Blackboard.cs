@@ -24,9 +24,18 @@ public class Blackboard
     /// If a player is engaged in active combat when a safe area is reached, the mission progress stops until all enemies are defeated and the player enters the safe area.
     /// </summary>
     public float[] safeAreaTriggers = new float[0];
+    /// <summary>
+    /// An array to store all enemies currently on the field.
+    /// </summary>
     public GameObject[] enemies = new GameObject[0];
+    /// <summary>
+    /// An array to store all escorts currently on the field.
+    /// </summary>
+    public EscortBaseClass[] escorts = new EscortBaseClass[0];
 
     public readonly Vector2 gridDimensions = new Vector2(20, 11);
+
+    public int playerScrap;
 
     /// <summary>
     /// Play Area Clamps give the boundary coordinates for where the player can move and place escorts.
@@ -37,14 +46,23 @@ public class Blackboard
     /// </summary>
     public readonly Vector4 worldClamps = new Vector4(20, 10, -20, -10);
 
-    public void addEnemiesToArray()
+    public void checkForEnemies()
     {
-        clearEmptySlots();
         enemies = GameObject.FindGameObjectsWithTag("Enemy");
-        Debug.Log("Added");
-    }
-    public void clearEmptySlots()
-    {
         enemies = enemies.Where(x => x != null).ToArray();
+    }
+    public void checkForEscorts()
+    {
+        enemies = GameObject.FindGameObjectsWithTag("Escort");
+        enemies = enemies.Where(x => x != null).ToArray();
+    }
+    public bool spendScrap(int scrap)
+    {
+        if(playerScrap - scrap >= 0)
+        {
+            playerScrap -= scrap;
+            return true;
+        }
+        return false;
     }
 }

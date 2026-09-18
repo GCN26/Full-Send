@@ -1,11 +1,10 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
 
 public class EscortBaseClass : MonoBehaviour
 {
-    public MissionManager missionManager;
+    protected MissionManager missionManager;
     public enum escortPlacementState
     {
         stationary,
@@ -16,12 +15,29 @@ public class EscortBaseClass : MonoBehaviour
     [SerializeField]
     [Range(0, 100)]
     private int health;
+    [SerializeField]
+    [Range(0, 100)]
+    private int maxHealth;
 
     public Vector2 escortPosition;
 
-    public float range;
+    [SerializeField]
+    protected float range;
     public Transform target;
 
+    [SerializeField]
+    protected Transform targetlessDirection;
+    [SerializeField]
+    protected float rateOfFire;
+    [SerializeField]
+    protected float shootTimer;
+
+    private void OnEnable()
+    {
+        health = maxHealth;
+        if (rateOfFire <= 0) rateOfFire = 1;
+        missionManager = GameObject.FindGameObjectWithTag("MissionManager").GetComponent<MissionManager>();
+    }
     public virtual void Update()
     {
         UpdateTarget();
@@ -42,6 +58,18 @@ public class EscortBaseClass : MonoBehaviour
             escortDeath();
         }
     }
+
+    public void TakeDamage(int damage)
+    {
+        health -= damage;
+        health = Mathf.Max(health, 0);
+    }
+    public void Heal(int amount)
+    {
+        health += amount;
+        health = Mathf.Min(health, maxHealth);
+    }
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Bullet"))
@@ -50,14 +78,14 @@ public class EscortBaseClass : MonoBehaviour
 
             if (bullet.team == BulletScript.bulletTeam.Enemy)
             {
-                health -= bullet.damage;
+                TakeDamage(bullet.damage);
 
                 Destroy(bullet.gameObject);
             }
         }
     }
     //Function will execute when escort's health is below or at zero.
-    private void escortDeath()
+    protected virtual void escortDeath()
     {
         Debug.Log("Escort Killed");
         Destroy(gameObject);
@@ -79,7 +107,7 @@ public class EscortBaseClass : MonoBehaviour
         }
         transform.position = end;
     }
-    public virtual void OnFire()
+    protected virtual void OnFire()
     {
 
     }
@@ -88,7 +116,7 @@ public class EscortBaseClass : MonoBehaviour
     {
         float shortestDistance = Mathf.Infinity;
         GameObject nearestEnemy = null;
-        foreach (GameObject enemy in missionManager.enemies)
+        foreach (GameObject enemy in missionManager.blackboard.enemies)
         {
             float distanceToEnemy = Vector3.Distance(transform.position, enemy.transform.position);
             if (distanceToEnemy < shortestDistance)

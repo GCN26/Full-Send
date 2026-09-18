@@ -33,7 +33,9 @@ public class EnemyBaseClass : MonoBehaviour
     //Function will execute when enemy's health is below or at zero.
     private void enemyDeath()
     {
-        //Get the mission manager to update array when enemy dies
+        this.gameObject.tag = "Untagged";
+        Debug.Log(this.gameObject.tag);
+        missionManager.blackboard.checkForEnemies();
         Debug.Log("Enemy Killed");
         Destroy(gameObject);
         return;

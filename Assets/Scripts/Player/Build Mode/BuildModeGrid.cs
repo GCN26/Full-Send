@@ -33,6 +33,6 @@ public class BuildModeGrid : MonoBehaviour
     private void funcClick()
     {
         Debug.Log("Click at " + position);
-        mainScript.placeEscort(PlayerBuildMode.EscortTypes.Rocket,position);
+        mainScript.placeEscort(mainScript.currentSelection, position);
     }
 }
