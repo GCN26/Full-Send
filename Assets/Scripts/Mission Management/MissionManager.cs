@@ -1,18 +1,29 @@
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class MissionManager : MonoBehaviour
 {
     public Blackboard blackboard = new();
     [SerializeField]
     private int progress;
+    private int enemySpawnNumber;
     private int safeAreaNumber;
     private bool spawnTrigger;
     public GameObject[] enemies;
     public GameObject enemySpawnGroup;
     public Vector2[] enemySpawnPositions;
 
+    public Mission currentMission;
+
+    public bool missionActive;
+
+    public TextMeshProUGUI missionNameDisplay;
+    public Slider missionProgressBar;
+
     void Start()
     {
+        spawnTrigger = false;
         blackboard.playerObject = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerMovement>();
         blackboard.safeAreaTriggers = new float[] { 0.3f,0.6f};
         safeAreaNumber = 0;
@@ -20,7 +31,7 @@ public class MissionManager : MonoBehaviour
 
     void Update()
     {
-        missionProgressFunc();
+        if(missionActive) missionProgressFunc();
     }
 
     //Temporary - Gives mission 100 second timer and spawns enemies every 10 seconds
@@ -28,6 +39,7 @@ public class MissionManager : MonoBehaviour
     {
         blackboard.missionProgress += Time.deltaTime * .01f;
         progress = (int)(blackboard.missionProgress * 100);
+        missionProgressBar.value = blackboard.missionProgress;
 
         if ((int)(blackboard.safeAreaTriggers[safeAreaNumber]*100) == progress && !spawnTrigger)
         {
@@ -35,13 +47,14 @@ public class MissionManager : MonoBehaviour
             safeAreaNumber++;
             Debug.Log("Safe Area");
         }
-        else if (progress != 0 && progress != 100 && progress % 10 == 0 && !spawnTrigger)
+        else if ((int)(blackboard.enemySpawnTriggers[enemySpawnNumber]*100) == progress && !spawnTrigger)
         {
             spawnTrigger = true;
+            enemySpawnNumber++;
             Debug.Log("Spawn Enemy");
             addEnemies();
         }
-        else if (progress % 10 != 0)
+        else if((int)blackboard.enemySpawnTriggers[enemySpawnNumber] * 100 != progress && (int)(blackboard.safeAreaTriggers[safeAreaNumber] * 100) != progress)
         {
             spawnTrigger = false;
         }
@@ -52,5 +65,18 @@ public class MissionManager : MonoBehaviour
         Instantiate(enemySpawnGroup, enemySpawnPositions[Random.Range(0,enemySpawnPositions.Length)],Quaternion.identity);
         blackboard.addEnemiesToArray();
         enemies = blackboard.enemies;
+    }
+    public void changeMission()
+    {
+        spawnTrigger = false;
+        missionActive = true;
+        blackboard.missionProgress = 0;
+        safeAreaNumber = 0;
+        enemySpawnNumber = 0;
+        blackboard.enemySpawnTriggers = currentMission.enemyPercents;
+        blackboard.safeAreaTriggers = currentMission.safeAreaPercents;
+
+        //Temp
+        missionNameDisplay.text = "Current Mission: " + currentMission.missionName;
     }
 }

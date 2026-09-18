@@ -18,12 +18,12 @@ public class Blackboard
     /// <summary>
     /// The Enemy Spawn Triggers array contains decimal values corresponding to the percent completion of a mission that waves of enemies spawn at.
     /// </summary>
-    public float[] enemySpawnTriggers;
+    public float[] enemySpawnTriggers = new float[0];
     /// <summary>
     /// The Safe Area Triggers array contains decimal values corresponding to the percent completion of a mission that safe areas spawn at.
     /// If a player is engaged in active combat when a safe area is reached, the mission progress stops until all enemies are defeated and the player enters the safe area.
     /// </summary>
-    public float[] safeAreaTriggers;
+    public float[] safeAreaTriggers = new float[0];
     public GameObject[] enemies = new GameObject[0];
 
     public readonly Vector2 gridDimensions = new Vector2(20, 11);
