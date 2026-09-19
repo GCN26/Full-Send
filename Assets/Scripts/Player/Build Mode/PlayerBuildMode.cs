@@ -26,6 +26,8 @@ public class PlayerBuildMode : MonoBehaviour
     [SerializeField]
     private EscortTurret rocketEscort;
     [SerializeField]
+    private EscortTurret antiAirEscort;
+    [SerializeField]
     private EscortRepair repairEscort;
 
     public EscortTypes currentSelection = EscortTypes.Base;
@@ -74,6 +76,14 @@ public class PlayerBuildMode : MonoBehaviour
                         EscortTurret escortRocket = Instantiate(rocketEscort, vec3Coords, Quaternion.identity);
                         escortRocket = (EscortTurret)adjustEscort(escortRocket, "Escort_Rocket", coordinates);
                         addEscortToArray(escortRocket);
+                    }
+                    break;
+                case EscortTypes.Anti:
+                    if (blackboard.spendScrap(EscortCosts[4]))
+                    {
+                        EscortTurret escortAnti = Instantiate(antiAirEscort, vec3Coords, Quaternion.identity);
+                        escortAnti = (EscortTurret)adjustEscort(escortAnti, "Escort_Anti", coordinates);
+                        addEscortToArray(escortAnti);
                     }
                     break;
                 case EscortTypes.Repair:

@@ -20,6 +20,8 @@ public class EscortTurret : EscortBaseClass
     public override void Update()
     {
         base.Update();
+        UpdateTarget();
+        
         if (target != null)
         {
             getFireDir(target.position);
@@ -33,7 +35,7 @@ public class EscortTurret : EscortBaseClass
 
         if(shootTimer >= 1/rateOfFire)
         {
-            shootTimer = 0;
+            shootTimer = 0-fireCooldown;
             OnFire();
         }
     }

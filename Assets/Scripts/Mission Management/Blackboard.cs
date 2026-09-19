@@ -36,6 +36,8 @@ public class Blackboard
     public readonly Vector2 gridDimensions = new Vector2(20, 11);
 
     public int playerScrap;
+    
+    public GameObject[] bullets = new GameObject[0];
 
     /// <summary>
     /// Play Area Clamps give the boundary coordinates for where the player can move and place escorts.
@@ -51,10 +53,15 @@ public class Blackboard
         enemies = GameObject.FindGameObjectsWithTag("Enemy");
         enemies = enemies.Where(x => x != null).ToArray();
     }
-    public void checkForEscorts()
+    //public void checkForEscorts()
+    //{
+    //    escorts = GameObject.FindGameObjectsWithTag("Escort");
+    //    escorts = escorts.Where(x => x != null).ToArray();
+    //}
+    public void checkForBullets()
     {
-        enemies = GameObject.FindGameObjectsWithTag("Escort");
-        enemies = enemies.Where(x => x != null).ToArray();
+        bullets = GameObject.FindGameObjectsWithTag("EnemyBullet");
+        bullets = bullets.Where(x => x != null).ToArray();
     }
     public bool spendScrap(int scrap)
     {

@@ -295,6 +295,7 @@ MonoBehaviour:
   targetlessDirection: {fileID: 3683298804219786339}
   rateOfFire: 1
   shootTimer: 0
+  fireCooldown: 0
   cannonPivot: {fileID: 2085703257923185686}
   shootPoint: {fileID: 3195556518012764569}
   bullet: {fileID: 1720223694977178309, guid: 6fea5235ae654704c98778013ef92727, type: 3}

@@ -31,6 +31,8 @@ public class EscortBaseClass : MonoBehaviour
     protected float rateOfFire;
     [SerializeField]
     protected float shootTimer;
+    [SerializeField]
+    protected float fireCooldown;
 
     private void OnEnable()
     {
@@ -40,7 +42,7 @@ public class EscortBaseClass : MonoBehaviour
     }
     public virtual void Update()
     {
-        UpdateTarget();
+        //UpdateTarget();
 
         if(placementState == escortPlacementState.stationary)
         {
@@ -123,6 +125,29 @@ public class EscortBaseClass : MonoBehaviour
             {
                 shortestDistance = distanceToEnemy;
                 nearestEnemy = enemy;
+            }
+        }
+
+        if (nearestEnemy != null && shortestDistance <= range)
+        {
+            target = nearestEnemy.transform;
+        }
+        else
+        {
+            target = null;
+        }
+    }
+    public void UpdateTargetProjectile()
+    {
+        float shortestDistance = Mathf.Infinity;
+        GameObject nearestEnemy = null;
+        foreach (GameObject bullet in missionManager.blackboard.bullets)
+        {
+            float distanceToEnemy = Vector3.Distance(transform.position, bullet.transform.position);
+            if (distanceToEnemy < shortestDistance)
+            {
+                shortestDistance = distanceToEnemy;
+                nearestEnemy = bullet;
             }
         }
 
