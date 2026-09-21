@@ -1095,7 +1095,7 @@ GameObject:
   - component: {fileID: 272922383}
   - component: {fileID: 272922382}
   m_Layer: 5
-  m_Name: Escort Button
+  m_Name: Turret Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1167,7 +1167,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 2104744617}
         m_TargetAssemblyTypeName: PlayerBuildMode, Assembly-CSharp
-        m_MethodName: selectEscortType
+        m_MethodName: selectTurretType
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2235,7 +2235,7 @@ GameObject:
   - component: {fileID: 553663718}
   - component: {fileID: 553663717}
   m_Layer: 5
-  m_Name: Escort Button
+  m_Name: Turret Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2307,7 +2307,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 2104744617}
         m_TargetAssemblyTypeName: PlayerBuildMode, Assembly-CSharp
-        m_MethodName: selectEscortType
+        m_MethodName: selectTurretType
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3473,7 +3473,7 @@ GameObject:
   - component: {fileID: 848137622}
   - component: {fileID: 848137621}
   m_Layer: 5
-  m_Name: Escort Button (1)
+  m_Name: Turret Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3545,7 +3545,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 2104744617}
         m_TargetAssemblyTypeName: PlayerBuildMode, Assembly-CSharp
-        m_MethodName: selectEscortType
+        m_MethodName: selectTurretType
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5280,7 +5280,7 @@ GameObject:
   - component: {fileID: 1365692622}
   - component: {fileID: 1365692621}
   m_Layer: 5
-  m_Name: Escort Button
+  m_Name: Turret Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5352,7 +5352,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 2104744617}
         m_TargetAssemblyTypeName: PlayerBuildMode, Assembly-CSharp
-        m_MethodName: selectEscortType
+        m_MethodName: selectTurretType
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -8496,7 +8496,7 @@ GameObject:
   - component: {fileID: 1995719790}
   - component: {fileID: 1995719789}
   m_Layer: 5
-  m_Name: Escort Button
+  m_Name: Turret Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8568,7 +8568,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 2104744617}
         m_TargetAssemblyTypeName: PlayerBuildMode, Assembly-CSharp
-        m_MethodName: selectEscortType
+        m_MethodName: selectTurretType
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -9027,7 +9027,7 @@ MonoBehaviour:
   playerObject: {fileID: 2104744611}
   missionManager: {fileID: 1723668235}
   attackMode: {fileID: 2104744618}
-  escortBuilder: {fileID: 2104744617}
+  turretBuilder: {fileID: 2104744617}
   moveSpeed: 0.05
   health: 100
   movementVector: {x: 0, y: 0, z: 0}
@@ -9455,12 +9455,12 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   buildGridParent: {fileID: 781839593}
-  EscortCosts: 3200000064000000960000006400000096000000c8000000
-  baseEscort: {fileID: 1977764027977606720, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
-  turretEscort: {fileID: 7773997453488138184, guid: 8f857c2ae6251984491050f67887c73d, type: 3}
-  rocketEscort: {fileID: 7773997453488138184, guid: 9feac745ed23f8a4fab898e1a9e958b2, type: 3}
-  antiAirEscort: {fileID: 3739030843855472977, guid: b1c6bd8a9dc842a4580f2f60af7c2194, type: 3}
-  repairEscort: {fileID: 1241948285045637852, guid: e99a13d372eeb3f428f8924cff590410, type: 3}
+  TurretCosts: 3200000064000000960000006400000096000000c8000000
+  baseTurret: {fileID: 1977764027977606720, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+  turretTurret: {fileID: 7773997453488138184, guid: 8f857c2ae6251984491050f67887c73d, type: 3}
+  rocketTurret: {fileID: 7773997453488138184, guid: 9feac745ed23f8a4fab898e1a9e958b2, type: 3}
+  antiAirTurret: {fileID: 3739030843855472977, guid: b1c6bd8a9dc842a4580f2f60af7c2194, type: 3}
+  repairTurret: {fileID: 1241948285045637852, guid: e99a13d372eeb3f428f8924cff590410, type: 3}
   currentSelection: 0
 --- !u!114 &2104744618
 MonoBehaviour:

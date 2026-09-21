@@ -2,15 +2,15 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 
-public class EscortBaseClass : MonoBehaviour
+public class TurretBaseClass : MonoBehaviour
 {
     protected MissionManager missionManager;
-    public enum escortPlacementState
+    public enum turretPlacementState
     {
         stationary,
         followPlayer
     }
-    public escortPlacementState placementState;
+    public turretPlacementState placementState;
 
     [SerializeField]
     [Range(0, 100)]
@@ -19,7 +19,7 @@ public class EscortBaseClass : MonoBehaviour
     [Range(0, 100)]
     private int maxHealth;
 
-    public Vector2 escortPosition;
+    public Vector2 turretPosition;
 
     [SerializeField]
     protected float range;
@@ -44,20 +44,20 @@ public class EscortBaseClass : MonoBehaviour
     {
         //UpdateTarget();
 
-        if(placementState == escortPlacementState.stationary)
+        if(placementState == turretPlacementState.stationary)
         {
-            if(escortPosition != new Vector2(transform.position.x, transform.position.y))
+            if(turretPosition != new Vector2(transform.position.x, transform.position.y))
             {
                 StartCoroutine(LerpShipToPos(.15f));
             }
         }
-        else if(placementState == escortPlacementState.followPlayer)
+        else if(placementState == turretPlacementState.followPlayer)
         {
             if(missionManager.blackboard.playerObject.movementVector != Vector3.zero) gameObject.transform.position += missionManager.blackboard.playerObject.followVector.normalized * missionManager.blackboard.playerObject.moveSpeed;
         }
         if (health <= 0)
         {
-            escortDeath();
+            turretDeath();
         }
     }
 
@@ -86,10 +86,10 @@ public class EscortBaseClass : MonoBehaviour
             }
         }
     }
-    //Function will execute when escort's health is below or at zero.
-    protected virtual void escortDeath()
+    //Function will execute when turret's health is below or at zero.
+    protected virtual void turretDeath()
     {
-        Debug.Log("Escort Killed");
+        Debug.Log("Turret Killed");
         Destroy(gameObject);
         return;
     }
@@ -99,7 +99,7 @@ public class EscortBaseClass : MonoBehaviour
     {
         float timer = 0;
         Vector3 start = this.transform.position;
-        Vector3 end = new Vector3(escortPosition.x, escortPosition.y, 0);
+        Vector3 end = new Vector3(turretPosition.x, turretPosition.y, 0);
 
         while (timer < duration)
         {

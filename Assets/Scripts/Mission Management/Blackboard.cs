@@ -29,9 +29,9 @@ public class Blackboard
     /// </summary>
     public GameObject[] enemies = new GameObject[0];
     /// <summary>
-    /// An array to store all escorts currently on the field.
+    /// An array to store all turrets currently on the field.
     /// </summary>
-    public EscortBaseClass[] escorts = new EscortBaseClass[0];
+    public TurretBaseClass[] turrets = new TurretBaseClass[0];
 
     public readonly Vector2 gridDimensions = new Vector2(20, 11);
 
@@ -40,7 +40,7 @@ public class Blackboard
     public GameObject[] bullets = new GameObject[0];
 
     /// <summary>
-    /// Play Area Clamps give the boundary coordinates for where the player can move and place escorts.
+    /// Play Area Clamps give the boundary coordinates for where the player can move and place turrets.
     /// </summary>
     public readonly Vector4 playAreaClamps = new Vector4(10, 5, -10, -5);
     /// <summary>
@@ -53,10 +53,10 @@ public class Blackboard
         enemies = GameObject.FindGameObjectsWithTag("Enemy");
         enemies = enemies.Where(x => x != null).ToArray();
     }
-    //public void checkForEscorts()
+    //public void checkForTurrets()
     //{
-    //    escorts = GameObject.FindGameObjectsWithTag("Escort");
-    //    escorts = escorts.Where(x => x != null).ToArray();
+    //    turrets = GameObject.FindGameObjectsWithTag("Turret");
+    //    turrets = turrets.Where(x => x != null).ToArray();
     //}
     public void checkForBullets()
     {

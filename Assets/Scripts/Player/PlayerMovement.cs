@@ -8,13 +8,13 @@ public class PlayerMovement : MonoBehaviour
     //All of this should not be in one script in the final build.
     //Script 1: Movement & Health
     //Script 2: Aiming & Shooting
-    //Script 3: Escort Management
+    //Script 3: Turret Management
     public GameObject playerObject; 
     public MissionManager missionManager;
     public Blackboard blackboard;
 
     public PlayerAttackMode attackMode;
-    public PlayerBuildMode escortBuilder;
+    public PlayerBuildMode turretBuilder;
 
     public float moveSpeed;
 
@@ -87,26 +87,26 @@ public class PlayerMovement : MonoBehaviour
     }
 
 
-    //Escort Related
+    //Turret Related
     //MOVE SCRIPTS
-    public void switchEscortStateFollow()
+    public void switchTurretStateFollow()
     {
-        foreach(EscortBaseClass escort in blackboard.escorts)
+        foreach(TurretBaseClass turret in blackboard.turrets)
         {
-            escort.placementState = EscortBaseClass.escortPlacementState.followPlayer;
+            turret.placementState = TurretBaseClass.turretPlacementState.followPlayer;
         }
     }
-    public void switchEscortStateStationary()
+    public void switchTurretStateStationary()
     {
-        foreach (EscortBaseClass escort in blackboard.escorts)
+        foreach (TurretBaseClass turret in blackboard.turrets)
         {
-            escort.placementState = EscortBaseClass.escortPlacementState.stationary;
+            turret.placementState = TurretBaseClass.turretPlacementState.stationary;
         }
     }
 
     public void buildModeToggle(bool toggle)
     {
-        escortBuilder.enabled = toggle;
+        turretBuilder.enabled = toggle;
     }
     public void attackModeToggle(bool toggle)
     {

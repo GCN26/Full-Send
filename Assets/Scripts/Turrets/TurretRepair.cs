@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EscortRepair : EscortBaseClass
+public class TurretRepair : TurretBaseClass
 {
     [SerializeField]
     private int healAmount;
-    public List<EscortBaseClass> escortHealTargets;
+    public List<TurretBaseClass> turretHealTargets;
 
     void Start()
     {
@@ -15,7 +15,7 @@ public class EscortRepair : EscortBaseClass
     public override void Update()
     {
         base.Update();
-        if (escortHealTargets.Count > 0)
+        if (turretHealTargets.Count > 0)
         {
             shootTimer += Time.deltaTime;
         }
@@ -33,15 +33,15 @@ public class EscortRepair : EscortBaseClass
 
     protected override void OnFire()
     {
-        foreach (EscortBaseClass escort in escortHealTargets)
+        foreach (TurretBaseClass turret in turretHealTargets)
         {
-            escort.Heal(healAmount);
+            turret.Heal(healAmount);
         }
     }
 
-    protected override void escortDeath()
+    protected override void turretDeath()
     {
-        escortHealTargets.Clear();
-        base.escortDeath();
+        turretHealTargets.Clear();
+        base.turretDeath();
     }
 }

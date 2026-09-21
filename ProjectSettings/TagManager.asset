@@ -7,9 +7,9 @@ TagManager:
   - Bullet
   - Enemy
   - MissionManager
-  - Escort
   - EnemyBullet
   - AntiBullet
+  - Turret
   layers:
   - Default
   - TransparentFX

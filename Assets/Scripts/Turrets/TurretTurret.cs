@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-public class EscortTurret : EscortBaseClass
+public class TurretTurret : TurretBaseClass
 {
     private Vector3 direction;
     private float angle;

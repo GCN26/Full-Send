@@ -179,7 +179,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 252574387395295049, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
       propertyPath: m_Name
-      value: Repair Escort
+      value: Repair Turret
       objectReference: {fileID: 0}
     - target: {fileID: 288284427511746175, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
       propertyPath: m_Pivot.x
@@ -302,11 +302,12 @@ MonoBehaviour:
   placementState: 0
   health: 50
   maxHealth: 50
-  escortPosition: {x: 0, y: 0}
+  turretPosition: {x: 0, y: 0}
   range: 0
   target: {fileID: 0}
   targetlessDirection: {fileID: 0}
   rateOfFire: 1
   shootTimer: 0
+  fireCooldown: 0
   healAmount: 10
-  escortHealTargets: []
+  turretHealTargets: []

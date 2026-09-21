@@ -14,8 +14,8 @@ GameObject:
   - component: {fileID: 1453304733363891614}
   - component: {fileID: 8545909037820647112}
   m_Layer: 0
-  m_Name: Escort
-  m_TagString: Escort
+  m_Name: Turret Base
+  m_TagString: Turret
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -110,12 +110,13 @@ MonoBehaviour:
   placementState: 0
   health: 50
   maxHealth: 50
-  escortPosition: {x: 0, y: 0}
+  turretPosition: {x: 0, y: 0}
   range: 0
   target: {fileID: 0}
   targetlessDirection: {fileID: 6068323919059896538}
   rateOfFire: 1
   shootTimer: 0
+  fireCooldown: 0
 --- !u!58 &1453304733363891614
 CircleCollider2D:
   m_ObjectHideFlags: 0

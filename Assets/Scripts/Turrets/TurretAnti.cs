@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class EscortAnti : EscortTurret
+public class TurretAnti : TurretTurret
 {
     public override void Update()
     {
