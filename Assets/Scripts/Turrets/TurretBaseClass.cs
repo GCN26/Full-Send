@@ -53,7 +53,7 @@ public class TurretBaseClass : MonoBehaviour
         }
         else if(placementState == turretPlacementState.followPlayer)
         {
-            if(missionManager.blackboard.playerObject.movementVector != Vector3.zero) gameObject.transform.position += missionManager.blackboard.playerObject.followVector.normalized * missionManager.blackboard.playerObject.moveSpeed;
+            if(GlobalBlackboard.blackboard.playerObject.movementVector != Vector3.zero) gameObject.transform.position += GlobalBlackboard.blackboard.playerObject.followVector.normalized * GlobalBlackboard.blackboard.playerObject.moveSpeed;
         }
         if (health <= 0)
         {
@@ -114,11 +114,11 @@ public class TurretBaseClass : MonoBehaviour
 
     }
 
-    public void UpdateTarget()
+    public virtual void UpdateTarget()
     {
         float shortestDistance = Mathf.Infinity;
         GameObject nearestEnemy = null;
-        foreach (GameObject enemy in missionManager.blackboard.enemies)
+        foreach (GameObject enemy in GlobalBlackboard.blackboard.enemies)
         {
             float distanceToEnemy = Vector3.Distance(transform.position, enemy.transform.position);
             if (distanceToEnemy < shortestDistance)
@@ -141,7 +141,7 @@ public class TurretBaseClass : MonoBehaviour
     {
         float shortestDistance = Mathf.Infinity;
         GameObject nearestEnemy = null;
-        foreach (GameObject bullet in missionManager.blackboard.bullets)
+        foreach (GameObject bullet in GlobalBlackboard.blackboard.enemyBullets)
         {
             float distanceToEnemy = Vector3.Distance(transform.position, bullet.transform.position);
             if (distanceToEnemy < shortestDistance)

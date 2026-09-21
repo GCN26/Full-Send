@@ -45,7 +45,7 @@ public class PlayerAttackMode : MonoBehaviour
         if (fireAction.performed)
         {
             GameObject bulletGO = Instantiate(bullet, shootPoint.transform.position, shootPoint.transform.rotation);
-
+            GlobalBlackboard.blackboard.checkForAllyBullets();
             BulletScript shotBullet = bulletGO.GetComponent<BulletScript>();
             shotBullet.shootBullet(BulletScript.bulletTeam.Player, bulletDamage, direction, bulletSpeed);
         }

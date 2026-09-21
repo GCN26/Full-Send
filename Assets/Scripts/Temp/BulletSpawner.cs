@@ -25,7 +25,7 @@ public class BulletSpawner : MonoBehaviour
         {
             bulletTimer = 0f;
             GameObject bulletGO = Instantiate(bullet, shootPoint.transform.position, shootPoint.transform.rotation);
-            missionManager.blackboard.checkForBullets();
+            GlobalBlackboard.blackboard.checkForBullets();
 
             BulletScript shotBullet = bulletGO.GetComponent<BulletScript>();
             shotBullet.shootBullet(BulletScript.bulletTeam.Enemy, bulletDamage, direction, bulletSpeed);

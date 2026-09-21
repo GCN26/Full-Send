@@ -23,4 +23,8 @@ public class BulletScript : MonoBehaviour
 
         bulletRB.AddForce(direction * bulletSpeed, ForceMode2D.Impulse);
     }
+    private void OnDestroy()
+    {
+        GlobalBlackboard.blackboard.checkForBullets();
+    }
 }

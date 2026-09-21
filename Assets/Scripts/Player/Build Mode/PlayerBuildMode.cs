@@ -8,6 +8,10 @@ public class PlayerBuildMode : MonoBehaviour
     public BuildModeGrid gridObject;
     public BuildModeGrid[] buildGrid = new BuildModeGrid[220];
     public Transform buildGridParent;
+    public BuildModeGrid[] playerBuildGrid = new BuildModeGrid[25];
+    public Transform playerBuildGridParent;
+
+    public bool playerBuildMode;
 
     public enum TurretTypes
     {
@@ -26,14 +30,16 @@ public class PlayerBuildMode : MonoBehaviour
     [SerializeField]
     private TurretTurret rocketTurret;
     [SerializeField]
-    private TurretTurret antiAirTurret;
+    private TurretGrapple grappleTurret;
+    [SerializeField]
+    private TurretAnti antiAirTurret;
     [SerializeField]
     private TurretRepair repairTurret;
 
     public TurretTypes currentSelection = TurretTypes.Base;
     void Start()
     {
-        blackboard = missionManager.blackboard;
+        blackboard = GlobalBlackboard.blackboard;
         spawnGrid();
     }
 
@@ -78,11 +84,19 @@ public class PlayerBuildMode : MonoBehaviour
                         addTurretToArray(turretRocket);
                     }
                     break;
+                case TurretTypes.Grapple:
+                    if (blackboard.spendScrap(TurretCosts[3]))
+                    {
+                        TurretGrapple turretGrapple = Instantiate(grappleTurret, vec3Coords, Quaternion.identity);
+                        turretGrapple = (TurretGrapple)adjustTurret(turretGrapple, "Turret_Grapple", coordinates);
+                        addTurretToArray(turretGrapple);
+                    }
+                    break;
                 case TurretTypes.Anti:
                     if (blackboard.spendScrap(TurretCosts[4]))
                     {
-                        TurretTurret turretAnti = Instantiate(antiAirTurret, vec3Coords, Quaternion.identity);
-                        turretAnti = (TurretTurret)adjustTurret(turretAnti, "Turret_Anti", coordinates);
+                        TurretAnti turretAnti = Instantiate(antiAirTurret, vec3Coords, Quaternion.identity);
+                        turretAnti = (TurretAnti)adjustTurret(turretAnti, "Turret_Anti", coordinates);
                         addTurretToArray(turretAnti);
                     }
                     break;
@@ -133,6 +147,22 @@ public class PlayerBuildMode : MonoBehaviour
                 gridTile.transform.position = new Vector3(i - ((float)blackboard.gridDimensions.x / 2) + .5f, j - ((float)blackboard.gridDimensions.y / 2) + .5f, 0);
             }
         }
+    }
+    public void spawnPlayerGrid()
+    {
+        int count = 0;
+        for (int i = 0; i < 5; i++)
+        {
+            for (int j = 0; j < 5; j++)
+            {
+                BuildModeGrid gridTile = Instantiate(gridObject.gameObject, playerBuildGridParent).GetComponent<BuildModeGrid>();
+                playerBuildGrid[count] = gridTile;
+                gridTile.mainScript = this;
+                count++;
+                gridTile.transform.position = new Vector3(i - 2f, j - 2f, 0);
+            }
+        }
+        playerBuildGrid[13] = null;
     }
     public bool checkArrayForPos(Vector2 position)
     {

@@ -3,19 +3,19 @@ using UnityEngine;
 
 public class TurretTurret : TurretBaseClass
 {
-    private Vector3 direction;
+    protected Vector3 direction;
     private float angle;
     [SerializeField]
     private GameObject cannonPivot;
     [SerializeField]
-    private GameObject shootPoint;
+    protected GameObject shootPoint;
 
     [SerializeField]
-    private GameObject bullet;
+    protected GameObject bullet;
     [SerializeField]
-    private float bulletSpeed;
+    protected float bulletSpeed;
     [SerializeField]
-    private int bulletDamage;
+    protected int bulletDamage;
 
     public override void Update()
     {
@@ -69,6 +69,7 @@ public class TurretTurret : TurretBaseClass
     {
         base.OnFire();
         GameObject bulletGO = Instantiate(bullet, shootPoint.transform.position, shootPoint.transform.rotation);
+        GlobalBlackboard.blackboard.checkForAllyBullets();
 
         BulletScript shotBullet = bulletGO.GetComponent<BulletScript>();
         shotBullet.shootBullet(BulletScript.bulletTeam.Player, bulletDamage, direction, bulletSpeed);

@@ -5,6 +5,7 @@ public class MissionSelect : MonoBehaviour
     [SerializeField]
     private MissionManager missionManager;
 
+    //Make a text file
     private static float[] enemyPercentsA = { 0.1f, 0.2f, 0.3f, 0.4f, 0.6f, 0.7f, 0.8f, 0.85f, 0.9f };
     private static float[] enemyPercentsB = { 0.1f, 0.15f, 0.2f, 0.25f, 0.4f, 0.45f, 0.5f, 0.55f, 0.7f, 0.75f, 0.8f, 0.85f, 0.9f };
     private static float[] enemyPercentsC = { 0.1f, 0.15f, 0.2f, 0.25f, 0.4f, 0.45f, 0.5f, 0.55f, 0.7f, 0.75f, 0.8f, 0.85f, 0.9f };

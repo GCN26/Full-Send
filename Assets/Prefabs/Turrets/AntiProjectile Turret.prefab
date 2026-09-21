@@ -390,6 +390,6 @@ MonoBehaviour:
   fireCooldown: 1
   cannonPivot: {fileID: 2085703257923185686}
   shootPoint: {fileID: 3195556518012764569}
-  bullet: {fileID: 0}
+  bullet: {fileID: 1720223694977178309, guid: 6e48aaf4e8bb8b849a1db2c4477b0651, type: 3}
   bulletSpeed: 10
   bulletDamage: 0

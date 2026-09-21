@@ -6,11 +6,9 @@ public class EnemyBaseClass : MonoBehaviour
     [SerializeField]
     [Range (0,100)]
     private int health;
-    private MissionManager missionManager;
 
     private void OnEnable()
     {
-        missionManager = GameObject.FindGameObjectWithTag("MissionManager").GetComponent<MissionManager>();
     }
     private void Update()
     {
@@ -35,7 +33,7 @@ public class EnemyBaseClass : MonoBehaviour
     {
         this.gameObject.tag = "Untagged";
         Debug.Log(this.gameObject.tag);
-        missionManager.blackboard.checkForEnemies();
+        GlobalBlackboard.blackboard.checkForEnemies();
         Debug.Log("Enemy Killed");
         Destroy(gameObject);
         return;

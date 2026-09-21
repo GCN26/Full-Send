@@ -24,6 +24,7 @@ public class Blackboard
     /// If a player is engaged in active combat when a safe area is reached, the mission progress stops until all enemies are defeated and the player enters the safe area.
     /// </summary>
     public float[] safeAreaTriggers = new float[0];
+
     /// <summary>
     /// An array to store all enemies currently on the field.
     /// </summary>
@@ -36,8 +37,9 @@ public class Blackboard
     public readonly Vector2 gridDimensions = new Vector2(20, 11);
 
     public int playerScrap;
-    
-    public GameObject[] bullets = new GameObject[0];
+
+    public GameObject[] allyBullets = new GameObject[0];
+    public GameObject[] enemyBullets = new GameObject[0];
 
     /// <summary>
     /// Play Area Clamps give the boundary coordinates for where the player can move and place turrets.
@@ -58,10 +60,15 @@ public class Blackboard
     //    turrets = GameObject.FindGameObjectsWithTag("Turret");
     //    turrets = turrets.Where(x => x != null).ToArray();
     //}
+    public void checkForAllyBullets()
+    {
+        allyBullets = GameObject.FindGameObjectsWithTag("Bullet");
+        allyBullets = allyBullets.Where(x => x != null).ToArray();
+    }
     public void checkForBullets()
     {
-        bullets = GameObject.FindGameObjectsWithTag("EnemyBullet");
-        bullets = bullets.Where(x => x != null).ToArray();
+        enemyBullets = GameObject.FindGameObjectsWithTag("EnemyBullet");
+        enemyBullets = enemyBullets.Where(x => x != null).ToArray();
     }
     public bool spendScrap(int scrap)
     {

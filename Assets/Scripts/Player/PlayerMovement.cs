@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Threading;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -25,34 +27,36 @@ public class PlayerMovement : MonoBehaviour
     public Vector3 movementVector;
     public Vector3 followVector;
 
+    public float moveTimer;
+    Coroutine moveCoroutine;
 
     void Start()
     {
-        blackboard = missionManager.blackboard;
+        blackboard = GlobalBlackboard.blackboard;
     }
 
     void Update()
     {
-        if (movementVector != Vector3.zero)
+        if (movementVector != Vector3.zero && moveCoroutine == null)
         {
-            if (playerObject.transform.position.x > missionManager.blackboard.playAreaClamps.x)
+            if (playerObject.transform.position.x > blackboard.playAreaClamps.x)
             {
                 movementVector.x = Mathf.Min(movementVector.x, 0);
             }
-            else if (playerObject.transform.position.x < missionManager.blackboard.playAreaClamps.z)
+            else if (playerObject.transform.position.x < blackboard.playAreaClamps.z)
             {
                 movementVector.x = Mathf.Max(movementVector.x, 0);
             }
-            if (playerObject.transform.position.y > missionManager.blackboard.playAreaClamps.y)
+            if (playerObject.transform.position.y > blackboard.playAreaClamps.y)
             {
-                movementVector.y = Mathf.Min(movementVector.y,0);
+                movementVector.y = Mathf.Min(movementVector.y, 0);
             }
-            else if (playerObject.transform.position.y < missionManager.blackboard.playAreaClamps.w)
+            else if (playerObject.transform.position.y < blackboard.playAreaClamps.w)
             {
-                movementVector.y = Mathf.Max(movementVector.y,0);
+                movementVector.y = Mathf.Max(movementVector.y, 0);
             }
-            playerObject.transform.position += movementVector.normalized * moveSpeed * Time.timeScale;
-            followVector = movementVector;
+
+            moveCoroutine = StartCoroutine(moveShip(movementVector, transform.position));
 
             if (health <= 0)
             {
@@ -60,7 +64,7 @@ public class PlayerMovement : MonoBehaviour
             }
         }
 
-        
+
     }
 
     public void OnMove(InputAction.CallbackContext moveAction)
@@ -70,7 +74,7 @@ public class PlayerMovement : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("Bullet"))
+        if (collision.CompareTag("EnemyBullet"))
         {
             BulletScript bullet = collision.GetComponent<BulletScript>();
             if (bullet.team == BulletScript.bulletTeam.Enemy)
@@ -113,5 +117,16 @@ public class PlayerMovement : MonoBehaviour
         attackMode.enabled = toggle;
         attackMode.cannonPivot.SetActive(toggle);
         attackMode.reticle.SetActive(toggle);
+    }
+    IEnumerator moveShip(Vector3 moveVec, Vector3 currentPos)
+    {
+        Vector3Int newMoveVec = new Vector3Int((int)Mathf.Ceil(moveVec.x), (int)Mathf.Ceil(moveVec.y), 0)+new Vector3Int((int)currentPos.x,(int)currentPos.y,0);
+        while ((newMoveVec - transform.position).sqrMagnitude > Mathf.Epsilon)
+        {
+            transform.position = Vector3.MoveTowards(transform.position, newMoveVec, moveSpeed * Time.deltaTime);
+            yield return null;
+        }
+        transform.position = newMoveVec;
+        moveCoroutine = null;
     }
 }

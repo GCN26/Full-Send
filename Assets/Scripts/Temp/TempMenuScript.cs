@@ -9,8 +9,8 @@ public class TempMenuScript : MonoBehaviour
 
     private void Start()
     {
-        Time.timeScale = 0;
-        mainMenuOpen = true;
+        //Time.timeScale = 0;
+        //mainMenuOpen = true;
     }
     public void startGame()
     {

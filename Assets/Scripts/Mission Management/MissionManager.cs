@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 public class MissionManager : MonoBehaviour
 {
-    public Blackboard blackboard = new();
+    public Blackboard blackboard;
     [SerializeField]
     private int progress;
     private int enemySpawnNumber;
@@ -24,6 +24,9 @@ public class MissionManager : MonoBehaviour
 
     void Start()
     {
+        blackboard = GlobalBlackboard.blackboard;
+        blackboard.checkForEnemies();
+
         spawnTrigger = false;
         blackboard.playerObject = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerMovement>();
         blackboard.safeAreaTriggers = new float[] { 0.3f,0.6f};
@@ -34,7 +37,6 @@ public class MissionManager : MonoBehaviour
     }
     private void OnEnable()
     {
-        blackboard.checkForEnemies();
     }
 
     void Update()

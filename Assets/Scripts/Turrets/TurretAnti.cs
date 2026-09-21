@@ -1,7 +1,20 @@
 using UnityEngine;
 
-public class TurretAnti : TurretTurret
+public class TurretAnti : TurretBaseClass
 {
+    protected Vector3 direction;
+    private float angle;
+    [SerializeField]
+    private GameObject cannonPivot;
+    [SerializeField]
+    protected GameObject shootPoint;
+
+    [SerializeField]
+    protected GameObject bullet;
+    [SerializeField]
+    protected float bulletSpeed;
+    [SerializeField]
+    protected int bulletDamage;
     public override void Update()
     {
         base.Update();
@@ -23,5 +36,21 @@ public class TurretAnti : TurretTurret
             shootTimer = 0 - fireCooldown;
             OnFire();
         }
+    }
+    public void getFireDir(Vector3 targetPos)
+    {
+        var heading = targetPos - this.transform.position;
+        direction = heading / heading.magnitude;
+        angle = Vector3.Angle(direction, Vector3.up) * -(heading.x / Mathf.Abs(heading.x));
+        cannonPivot.transform.localEulerAngles = new(0, 0, angle);
+    }
+    protected override void OnFire()
+    {
+        base.OnFire();
+        GameObject bulletGO = Instantiate(bullet, shootPoint.transform.position, shootPoint.transform.rotation);
+
+        BulletAntiProjectile shotBullet = bulletGO.GetComponent<BulletAntiProjectile>();
+        shotBullet.shootBullet(BulletScript.bulletTeam.Player, bulletDamage, direction, bulletSpeed);
+        shotBullet.target = target;
     }
 }
