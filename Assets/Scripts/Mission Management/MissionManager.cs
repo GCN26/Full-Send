@@ -22,9 +22,12 @@ public class MissionManager : MonoBehaviour
     public TextMeshProUGUI playerScrapDisplay;
     public Slider missionProgressBar;
 
+    public TurretBaseClass[] turrets;
+
     void Start()
     {
         blackboard = GlobalBlackboard.blackboard;
+        blackboard.reset();
         blackboard.checkForEnemies();
 
         spawnTrigger = false;
@@ -42,6 +45,7 @@ public class MissionManager : MonoBehaviour
     void Update()
     {
         if(missionActive) missionProgressFunc();
+        turrets = blackboard.turrets;
     }
 
     //Temporary - Gives mission 100 second timer and spawns enemies every 10 seconds

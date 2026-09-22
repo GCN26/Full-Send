@@ -6,7 +6,7 @@ public class PlayerBuildMode : MonoBehaviour
     public Blackboard blackboard;
 
     public BuildModeGrid gridObject;
-    public BuildModeGrid[] buildGrid = new BuildModeGrid[220];
+    public BuildModeGrid[] buildGrid = new BuildModeGrid[299];
     public Transform buildGridParent;
     public BuildModeGrid[] playerBuildGrid = new BuildModeGrid[25];
     public Transform playerBuildGridParent;
@@ -52,7 +52,7 @@ public class PlayerBuildMode : MonoBehaviour
         buildGridParent.gameObject.SetActive(false);
     }
 
-    public void placeTurret(TurretTypes turretType, Vector2 coordinates)
+    public void placeTurret(TurretTypes turretType, Vector2Int coordinates)
     {
         //Iterate through all turrets in array to see if coordinates are already in use. 
         if (checkArrayForPos(coordinates))
@@ -127,7 +127,7 @@ public class PlayerBuildMode : MonoBehaviour
         return blackboard.turrets;
     }
 
-    private TurretBaseClass adjustTurret(TurretBaseClass turret, string name, Vector2 coords)
+    private TurretBaseClass adjustTurret(TurretBaseClass turret, string name, Vector2Int coords)
     {
         turret.gameObject.name = name;
         turret.turretPosition = coords;

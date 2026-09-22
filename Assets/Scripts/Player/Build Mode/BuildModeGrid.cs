@@ -5,7 +5,7 @@ public class BuildModeGrid : MonoBehaviour
     //Currently this only works with mouse input
     //Controller input should be implemented as well
     //Use mouse reticle
-    public Vector2 position;
+    public Vector2Int position;
     private bool hovering;
     public PlayerMovement player;
     public PlayerBuildMode mainScript;
@@ -13,7 +13,7 @@ public class BuildModeGrid : MonoBehaviour
     private void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerMovement>();
-        position = new(transform.position.x, transform.position.y);
+        position = new((int)transform.position.x, (int)transform.position.y);
     }
     private void OnMouseOver()
     {

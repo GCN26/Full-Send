@@ -1,5 +1,6 @@
 using System.Collections;
 using TMPro;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public class TurretBaseClass : MonoBehaviour
@@ -19,7 +20,7 @@ public class TurretBaseClass : MonoBehaviour
     [Range(0, 100)]
     private int maxHealth;
 
-    public Vector2 turretPosition;
+    public Vector2Int turretPosition;
 
     [SerializeField]
     protected float range;
@@ -53,7 +54,7 @@ public class TurretBaseClass : MonoBehaviour
         }
         else if(placementState == turretPlacementState.followPlayer)
         {
-            if(GlobalBlackboard.blackboard.playerObject.movementVector != Vector3.zero) gameObject.transform.position += GlobalBlackboard.blackboard.playerObject.followVector.normalized * GlobalBlackboard.blackboard.playerObject.moveSpeed;
+            //replace move code
         }
         if (health <= 0)
         {
@@ -159,5 +160,17 @@ public class TurretBaseClass : MonoBehaviour
         {
             target = null;
         }
+    }
+    public bool checkForCollision(Vector2Int direction)
+    {
+        Vector2 dir = direction + new Vector2Int(turretPosition.x,turretPosition.y);
+        Debug.Log(dir);
+        Collider2D intersecting = Physics2D.OverlapBox(dir, new(.5f, .5f), 0);
+        if (intersecting != null && intersecting.CompareTag("Turret") && intersecting.GetComponent<TurretBaseClass>().placementState == TurretBaseClass.turretPlacementState.stationary)
+        {
+            Debug.Log("A");
+            return false;
+        }
+        return true;
     }
 }

@@ -34,7 +34,7 @@ public class Blackboard
     /// </summary>
     public TurretBaseClass[] turrets = new TurretBaseClass[0];
 
-    public readonly Vector2 gridDimensions = new Vector2(20, 11);
+    public readonly Vector2 gridDimensions = new Vector2(23, 13);
 
     public int playerScrap;
 
@@ -44,12 +44,20 @@ public class Blackboard
     /// <summary>
     /// Play Area Clamps give the boundary coordinates for where the player can move and place turrets.
     /// </summary>
-    public readonly Vector4 playAreaClamps = new Vector4(10, 5, -10, -5);
+    public readonly Vector4 playAreaClamps = new Vector4(9,4, -9, -4);
     /// <summary>
     /// World Clamps give the boundary for all GameObjects.
     /// </summary>
     public readonly Vector4 worldClamps = new Vector4(20, 10, -20, -10);
 
+    public void reset()
+    {
+        turrets = new TurretBaseClass[0];
+        enemies = new GameObject[0];
+        allyBullets = new GameObject[0];
+        enemyBullets = new GameObject[0];
+        enemySpawnTriggers = new float[0];
+    }
     public void checkForEnemies()
     {
         enemies = GameObject.FindGameObjectsWithTag("Enemy");

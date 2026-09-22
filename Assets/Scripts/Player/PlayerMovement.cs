@@ -27,12 +27,20 @@ public class PlayerMovement : MonoBehaviour
     public Vector3 movementVector;
     public Vector3 followVector;
 
+    public Vector2Int currentPos;
+
     public float moveTimer;
     Coroutine moveCoroutine;
+    private Vector3 prevPos;
+    private bool end;
 
     void Start()
     {
         blackboard = GlobalBlackboard.blackboard;
+    }
+    private void OnEnable()
+    {
+        currentPos = new((int)transform.position.x, (int)transform.position.y);
     }
 
     void Update()
@@ -120,13 +128,77 @@ public class PlayerMovement : MonoBehaviour
     }
     IEnumerator moveShip(Vector3 moveVec, Vector3 currentPos)
     {
-        Vector3Int newMoveVec = new Vector3Int((int)Mathf.Ceil(moveVec.x), (int)Mathf.Ceil(moveVec.y), 0)+new Vector3Int((int)currentPos.x,(int)currentPos.y,0);
-        while ((newMoveVec - transform.position).sqrMagnitude > Mathf.Epsilon)
+        end = false;
+        prevPos = currentPos;
+        Vector3Int newMoveVec = new Vector3Int((int)moveVec.x, (int)moveVec.y, 0)+new Vector3Int((int)currentPos.x,(int)currentPos.y,0);
+        //Run collision check for ship and following ships
+        if (!checkForCollision(new Vector2Int((int)moveVec.x,(int)moveVec.y))) end = true;
+
+        while ((newMoveVec - transform.position).sqrMagnitude > Mathf.Epsilon && !end)
         {
+            //Move position of ship to new position
             transform.position = Vector3.MoveTowards(transform.position, newMoveVec, moveSpeed * Time.deltaTime);
+            //Repeat for all following ships
+            foreach(TurretBaseClass curretTurret in blackboard.turrets)
+            {
+                if (curretTurret.placementState == TurretBaseClass.turretPlacementState.followPlayer)
+                {
+                    Vector3Int myMovePos = new Vector3Int((int)moveVec.x, (int)moveVec.y, 0) + new Vector3Int((int)curretTurret.turretPosition.x, (int)curretTurret.turretPosition.y, 0);
+                    curretTurret.transform.position = Vector3.MoveTowards(curretTurret.transform.position, myMovePos, moveSpeed * Time.deltaTime);
+                }
+            }
             yield return null;
         }
-        transform.position = newMoveVec;
+        if (!end)
+        {
+            transform.position = newMoveVec;
+            prevPos = transform.position;
+            currentPos = new((int)transform.position.x, (int)transform.position.y);
+            foreach (TurretBaseClass curretTurret in blackboard.turrets)
+            {
+                if (curretTurret.placementState == TurretBaseClass.turretPlacementState.followPlayer)
+                {
+                    Vector3Int myMovePos = new Vector3Int((int)moveVec.x, (int)moveVec.y, 0) + new Vector3Int((int)curretTurret.turretPosition.x, (int)curretTurret.turretPosition.y, 0);
+                    curretTurret.transform.position = myMovePos;
+                    curretTurret.turretPosition = new(myMovePos.x, myMovePos.y);
+                }
+            }
+        }
+        else
+        {
+            transform.position = prevPos;
+            currentPos = new((int)transform.position.x, (int)transform.position.y);
+        }
+        //followVector = Vector3.zero;
+        end = true;
         moveCoroutine = null;
+    }
+
+    private bool checkForCollision(Vector2Int direction)
+    {
+        Vector2 dir = direction + new Vector2Int((int)transform.position.x, (int)transform.position.y);
+        Debug.Log(dir);
+        Collider2D intersecting = Physics2D.OverlapBox(dir, new(.5f, .5f), 0);
+        //Checks to see if movement in specified direction will collide with a stationary turret. If it does, prevent moving.
+        if (intersecting != null && intersecting.CompareTag("Turret") && intersecting.GetComponent<TurretBaseClass>().placementState == TurretBaseClass.turretPlacementState.stationary)
+        {
+            return false;
+        }
+        // Repeat this for all following ships.
+        if (blackboard.turrets.Length > 0)
+        {
+            foreach (TurretBaseClass curretTurret in blackboard.turrets)
+            {
+                if (curretTurret.placementState == TurretBaseClass.turretPlacementState.followPlayer)
+                {
+                    if (!curretTurret.checkForCollision(direction))
+                    {
+                        //fix
+                        return false;
+                    }
+                }
+            }
+        }
+        return true;
     }
 }
