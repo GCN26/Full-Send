@@ -6,7 +6,7 @@ public class PlayerAttackMode : MonoBehaviour
     public PlayerMovement player;
 
     //Aiming Related 
-    public GameObject reticle;
+    public Reticle reticle;
     public Vector3 direction;
     public float angle;
     public GameObject cannonPivot;
@@ -32,8 +32,8 @@ public class PlayerAttackMode : MonoBehaviour
 
     void Update()
     {
-        reticle.transform.position = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-        reticle.transform.position = new(reticle.transform.position.x, reticle.transform.position.y, 0);
+        //reticle.transform.position = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        //reticle.transform.position = new(reticle.transform.position.x, reticle.transform.position.y, 0);
 
         var heading = reticle.transform.position - player.playerObject.transform.position;
         direction = heading / heading.magnitude;

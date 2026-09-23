@@ -6,6 +6,7 @@ public class EnemyBaseClass : MonoBehaviour
     [SerializeField]
     [Range (0,100)]
     private int health;
+    public Rigidbody2D rb;
 
     private void OnEnable()
     {
@@ -31,10 +32,7 @@ public class EnemyBaseClass : MonoBehaviour
     //Function will execute when enemy's health is below or at zero.
     private void enemyDeath()
     {
-        this.gameObject.tag = "Untagged";
-        Debug.Log(this.gameObject.tag);
-        GlobalBlackboard.blackboard.checkForEnemies();
-        Debug.Log("Enemy Killed");
+        GlobalBlackboard.blackboard.enemies.Remove(this);
         Destroy(gameObject);
         return;
     }

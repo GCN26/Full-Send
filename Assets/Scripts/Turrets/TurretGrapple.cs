@@ -1,4 +1,5 @@
 using System.Collections;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public class TurretGrapple : TurretBaseClass
@@ -10,6 +11,10 @@ public class TurretGrapple : TurretBaseClass
     [SerializeField]
     protected GameObject shootPoint;
     private Rigidbody2D targetRB;
+    [SerializeField]
+    private float pullSpeed;
+    private Coroutine pullCoroutine;
+    private bool pullingEnemy;
 
     public override void Update()
     {
@@ -18,11 +23,12 @@ public class TurretGrapple : TurretBaseClass
 
         if (target != null)
         {
-            getFireDir(target.position);
+            getFireDir(target.transform.position);
             pullTarget();
         }
         else if (target == null)
         {
+            pullingEnemy = false;
             getFireDir(targetlessDirection.position);
         }
     }
@@ -31,21 +37,19 @@ public class TurretGrapple : TurretBaseClass
         var heading = targetPos - this.transform.position;
         direction = heading / heading.magnitude;
         angle = Vector3.Angle(direction, Vector3.up) * -(heading.x / Mathf.Abs(heading.x));
-        //cannonPivot.transform.localEulerAngles = new(0, 0, angle);
     }
     public void pullTarget()
     {
-        if (target != null)
+        if (target != null && pullCoroutine == null)
         {
-            Vector3 targetPos = this.transform.position + direction.normalized;
-            target.position = Vector3.Lerp(target.position, targetPos, .5f);
+            pullCoroutine = StartCoroutine(pullEnemyEnumerator());
         }
     }
     public override void UpdateTarget()
     {
         float shortestDistance = Mathf.Infinity;
-        GameObject nearestEnemy = null;
-        foreach (GameObject enemy in GlobalBlackboard.blackboard.enemies)
+        EnemyBaseClass nearestEnemy = null;
+        foreach (EnemyBaseClass enemy in GlobalBlackboard.blackboard.enemies)
         {
             float distanceToEnemy = Vector3.Distance(transform.position, enemy.transform.position);
             if (distanceToEnemy < shortestDistance)
@@ -57,12 +61,25 @@ public class TurretGrapple : TurretBaseClass
 
         if (nearestEnemy != null && shortestDistance <= range)
         {
-            target = nearestEnemy.transform;
+            target = nearestEnemy;
             targetRB = target.GetComponent<Rigidbody2D>();
         }
         else
         {
             target = null;
         }
+    }
+    IEnumerator pullEnemyEnumerator()
+    {;
+        pullingEnemy = true;
+        Debug.Log((transform.position - target.transform.position).sqrMagnitude);
+        while ((transform.position-target.transform.position).sqrMagnitude > 1 && pullingEnemy)
+        {
+            //Move position of ship to new position
+            target.transform.position = Vector3.MoveTowards(target.transform.position, transform.position, pullSpeed * Time.deltaTime);
+            yield return null;
+        }
+        pullingEnemy = false;
+        pullCoroutine = null;
     }
 }

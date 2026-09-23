@@ -3,6 +3,7 @@ using System.Threading;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -21,21 +22,28 @@ public class PlayerMovement : MonoBehaviour
     public float moveSpeed;
 
     [SerializeField]
-    [Range(0, 100)]
+    [Range(0, 200)]
     private int health;
+    [SerializeField]
+    [Range(0, 200)]
+    private int maxHealth;
 
-    public Vector3 movementVector;
-    public Vector3 followVector;
-
-    public Vector2Int currentPos;
-
-    public float moveTimer;
     Coroutine moveCoroutine;
+    public Vector3 movementVector;
+    public Vector2Int currentPos;
     private Vector3 prevPos;
-    private bool end;
+    public float moveTimer;
+    public bool playerMoving;
+
+    public Slider healthBar;
+
 
     void Start()
     {
+        ////Figure out how to use something other than the project default.
+        //inputs.actionMaps.P
+        //inputs.Player.Fire.Enable();
+        //inputs.Player.MoveReticle.Enable();
         blackboard = GlobalBlackboard.blackboard;
     }
     private void OnEnable()
@@ -64,12 +72,14 @@ public class PlayerMovement : MonoBehaviour
                 movementVector.y = Mathf.Max(movementVector.y, 0);
             }
 
-            moveCoroutine = StartCoroutine(moveShip(movementVector, transform.position));
+            if(!playerMoving) moveCoroutine = StartCoroutine(moveShip(movementVector, transform.position));
 
-            if (health <= 0)
-            {
-                playerDeath();
-            }
+        }
+
+        healthBar.value = (float)health / (float)maxHealth;
+        if (health <= 0)
+        {
+            playerDeath();
         }
 
 
@@ -124,17 +134,17 @@ public class PlayerMovement : MonoBehaviour
     {
         attackMode.enabled = toggle;
         attackMode.cannonPivot.SetActive(toggle);
-        attackMode.reticle.SetActive(toggle);
+        //attackMode.reticle.SetActive(toggle);
     }
     IEnumerator moveShip(Vector3 moveVec, Vector3 currentPos)
     {
-        end = false;
+        playerMoving = true;
         prevPos = currentPos;
         Vector3Int newMoveVec = new Vector3Int((int)moveVec.x, (int)moveVec.y, 0)+new Vector3Int((int)currentPos.x,(int)currentPos.y,0);
         //Run collision check for ship and following ships
-        if (!checkForCollision(new Vector2Int((int)moveVec.x,(int)moveVec.y))) end = true;
+        if (!checkForCollision(new Vector2Int((int)moveVec.x,(int)moveVec.y))) playerMoving = false;
 
-        while ((newMoveVec - transform.position).sqrMagnitude > Mathf.Epsilon && !end)
+        while ((newMoveVec - transform.position).sqrMagnitude > Mathf.Epsilon && playerMoving)
         {
             //Move position of ship to new position
             transform.position = Vector3.MoveTowards(transform.position, newMoveVec, moveSpeed * Time.deltaTime);
@@ -149,11 +159,12 @@ public class PlayerMovement : MonoBehaviour
             }
             yield return null;
         }
-        if (!end)
+        if (playerMoving)
         {
             transform.position = newMoveVec;
             prevPos = transform.position;
-            currentPos = new((int)transform.position.x, (int)transform.position.y);
+            this.currentPos = new((int)transform.position.x, (int)transform.position.y);
+            Debug.Log("Move Done");
             foreach (TurretBaseClass curretTurret in blackboard.turrets)
             {
                 if (curretTurret.placementState == TurretBaseClass.turretPlacementState.followPlayer)
@@ -167,17 +178,15 @@ public class PlayerMovement : MonoBehaviour
         else
         {
             transform.position = prevPos;
-            currentPos = new((int)transform.position.x, (int)transform.position.y);
+            this.currentPos = new((int)transform.position.x, (int)transform.position.y);
         }
-        //followVector = Vector3.zero;
-        end = true;
+        playerMoving = false;
         moveCoroutine = null;
     }
 
     private bool checkForCollision(Vector2Int direction)
     {
         Vector2 dir = direction + new Vector2Int((int)transform.position.x, (int)transform.position.y);
-        Debug.Log(dir);
         Collider2D intersecting = Physics2D.OverlapBox(dir, new(.5f, .5f), 0);
         //Checks to see if movement in specified direction will collide with a stationary turret. If it does, prevent moving.
         if (intersecting != null && intersecting.CompareTag("Turret") && intersecting.GetComponent<TurretBaseClass>().placementState == TurretBaseClass.turretPlacementState.stationary)
@@ -185,7 +194,7 @@ public class PlayerMovement : MonoBehaviour
             return false;
         }
         // Repeat this for all following ships.
-        if (blackboard.turrets.Length > 0)
+        if (blackboard.turrets.Count > 0)
         {
             foreach (TurretBaseClass curretTurret in blackboard.turrets)
             {

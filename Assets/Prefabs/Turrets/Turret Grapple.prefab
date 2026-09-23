@@ -164,6 +164,7 @@ MonoBehaviour:
   fireCooldown: 0
   cannonPivot: {fileID: 0}
   shootPoint: {fileID: 0}
+  pullSpeed: 1
 --- !u!50 &-7870426908922086607
 Rigidbody2D:
   serializedVersion: 5

@@ -24,7 +24,7 @@ public class TurretTurret : TurretBaseClass
         
         if (target != null)
         {
-            getFireDir(target.position);
+            getFireDir(target.transform.position);
             shootTimer += Time.deltaTime;
         }
         else if (target == null)

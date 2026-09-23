@@ -24,7 +24,7 @@ public class TurretBaseClass : MonoBehaviour
 
     [SerializeField]
     protected float range;
-    public Transform target;
+    public EnemyBaseClass target;
 
     [SerializeField]
     protected Transform targetlessDirection;
@@ -90,7 +90,7 @@ public class TurretBaseClass : MonoBehaviour
     //Function will execute when turret's health is below or at zero.
     protected virtual void turretDeath()
     {
-        Debug.Log("Turret Killed");
+        GlobalBlackboard.blackboard.turrets.Remove(this);
         Destroy(gameObject);
         return;
     }
@@ -118,8 +118,8 @@ public class TurretBaseClass : MonoBehaviour
     public virtual void UpdateTarget()
     {
         float shortestDistance = Mathf.Infinity;
-        GameObject nearestEnemy = null;
-        foreach (GameObject enemy in GlobalBlackboard.blackboard.enemies)
+        EnemyBaseClass nearestEnemy = null;
+        foreach (EnemyBaseClass enemy in GlobalBlackboard.blackboard.enemies)
         {
             float distanceToEnemy = Vector3.Distance(transform.position, enemy.transform.position);
             if (distanceToEnemy < shortestDistance)
@@ -131,30 +131,7 @@ public class TurretBaseClass : MonoBehaviour
 
         if (nearestEnemy != null && shortestDistance <= range)
         {
-            target = nearestEnemy.transform;
-        }
-        else
-        {
-            target = null;
-        }
-    }
-    public void UpdateTargetProjectile()
-    {
-        float shortestDistance = Mathf.Infinity;
-        GameObject nearestEnemy = null;
-        foreach (GameObject bullet in GlobalBlackboard.blackboard.enemyBullets)
-        {
-            float distanceToEnemy = Vector3.Distance(transform.position, bullet.transform.position);
-            if (distanceToEnemy < shortestDistance)
-            {
-                shortestDistance = distanceToEnemy;
-                nearestEnemy = bullet;
-            }
-        }
-
-        if (nearestEnemy != null && shortestDistance <= range)
-        {
-            target = nearestEnemy.transform;
+            target = nearestEnemy;
         }
         else
         {
@@ -164,11 +141,9 @@ public class TurretBaseClass : MonoBehaviour
     public bool checkForCollision(Vector2Int direction)
     {
         Vector2 dir = direction + new Vector2Int(turretPosition.x,turretPosition.y);
-        Debug.Log(dir);
         Collider2D intersecting = Physics2D.OverlapBox(dir, new(.5f, .5f), 0);
         if (intersecting != null && intersecting.CompareTag("Turret") && intersecting.GetComponent<TurretBaseClass>().placementState == TurretBaseClass.turretPlacementState.stationary)
         {
-            Debug.Log("A");
             return false;
         }
         return true;

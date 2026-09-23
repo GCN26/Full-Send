@@ -23,7 +23,7 @@ public class BackgroundMovement : MonoBehaviour
                 position = 0;
             }
         }
-        transform.position = new(position, 0, 0);
+        transform.position = new(position, this.transform.position.y, 0);
 
     }
 }

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
@@ -28,11 +29,11 @@ public class Blackboard
     /// <summary>
     /// An array to store all enemies currently on the field.
     /// </summary>
-    public GameObject[] enemies = new GameObject[0];
+    public List<EnemyBaseClass> enemies = new();
     /// <summary>
     /// An array to store all turrets currently on the field.
     /// </summary>
-    public TurretBaseClass[] turrets = new TurretBaseClass[0];
+    public List<TurretBaseClass> turrets = new();
 
     public readonly Vector2 gridDimensions = new Vector2(23, 13);
 
@@ -49,25 +50,20 @@ public class Blackboard
     /// World Clamps give the boundary for all GameObjects.
     /// </summary>
     public readonly Vector4 worldClamps = new Vector4(20, 10, -20, -10);
+    /// <summary>
+    /// Dimensions of area around player where placed turrets automatically enter the follow state.
+    /// </summary>
+    public readonly Vector2Int followGrid = new Vector2Int(1, 1);
 
     public void reset()
     {
-        turrets = new TurretBaseClass[0];
-        enemies = new GameObject[0];
+        missionProgress = 0;
+        turrets.Clear();
+        enemies.Clear();
         allyBullets = new GameObject[0];
         enemyBullets = new GameObject[0];
         enemySpawnTriggers = new float[0];
     }
-    public void checkForEnemies()
-    {
-        enemies = GameObject.FindGameObjectsWithTag("Enemy");
-        enemies = enemies.Where(x => x != null).ToArray();
-    }
-    //public void checkForTurrets()
-    //{
-    //    turrets = GameObject.FindGameObjectsWithTag("Turret");
-    //    turrets = turrets.Where(x => x != null).ToArray();
-    //}
     public void checkForAllyBullets()
     {
         allyBullets = GameObject.FindGameObjectsWithTag("Bullet");

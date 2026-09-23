@@ -1,6 +1,8 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections.Generic;
+using System.Collections;
 
 public class MissionManager : MonoBehaviour
 {
@@ -10,8 +12,10 @@ public class MissionManager : MonoBehaviour
     private int enemySpawnNumber;
     private int safeAreaNumber;
     private bool spawnTrigger;
-    public GameObject[] enemies;
-    public GameObject enemySpawnGroup;
+
+    public List<EnemyBaseClass> enemies;
+    public PrefabSpawnScript enemySpawnGroup;
+    public EnemySpawnIndicator enemyIndicator;
     public Vector2[] enemySpawnPositions;
 
     public Mission currentMission;
@@ -22,13 +26,16 @@ public class MissionManager : MonoBehaviour
     public TextMeshProUGUI playerScrapDisplay;
     public Slider missionProgressBar;
 
-    public TurretBaseClass[] turrets;
+    public List<TurretBaseClass> turrets;
+
+    private float prevTimeScale;
+    [SerializeField]
+    private GameObject safeAreaMenu;
 
     void Start()
     {
         blackboard = GlobalBlackboard.blackboard;
         blackboard.reset();
-        blackboard.checkForEnemies();
 
         spawnTrigger = false;
         blackboard.playerObject = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerMovement>();
@@ -52,13 +59,13 @@ public class MissionManager : MonoBehaviour
     private void missionProgressFunc()
     {
         blackboard.missionProgress += Time.deltaTime * .01f;
-        progress = Mathf.Min((int)(blackboard.missionProgress * 100),1);
+        progress = Mathf.Min((int)(blackboard.missionProgress * 100),100);
         missionProgressBar.value = blackboard.missionProgress;
 
         if ((int)(blackboard.safeAreaTriggers[safeAreaNumber]*100) == progress && !spawnTrigger)
         {
             spawnTrigger = true;
-            safeAreaNumber++;
+            openSafeAreaMenu();
             Debug.Log("Safe Area");
         }
         else if ((int)(blackboard.enemySpawnTriggers[enemySpawnNumber]*100) == progress && !spawnTrigger)
@@ -76,9 +83,28 @@ public class MissionManager : MonoBehaviour
 
     public void addEnemies()
     {
-        Instantiate(enemySpawnGroup, enemySpawnPositions[Random.Range(0,enemySpawnPositions.Length)],Quaternion.identity);
-        blackboard.checkForEnemies();
-        enemies = blackboard.enemies;
+        StartCoroutine(enemySpawnCo(1));
+    }
+    IEnumerator enemySpawnCo(float warningTime)
+    {
+        int position = Random.Range(0, enemySpawnPositions.Length);
+        float timer = 0;
+
+        EnemySpawnIndicator indicator = Instantiate(enemyIndicator, enemySpawnPositions[position], Quaternion.identity);
+        indicator.timeToDelete = warningTime;
+        while(timer < warningTime)
+        {
+            timer += Time.deltaTime;
+            yield return null;
+        }
+
+        PrefabSpawnScript prefab = Instantiate(enemySpawnGroup, enemySpawnPositions[position], Quaternion.identity);
+        foreach (EnemyBaseClass enemy in prefab.enemyList)
+        {
+            enemies.Add(enemy);
+        }
+        blackboard.enemies = enemies;
+        yield break;
     }
     public void changeMission()
     {
@@ -92,5 +118,18 @@ public class MissionManager : MonoBehaviour
 
         //Temp
         missionNameDisplay.text = "Current Mission: " + currentMission.missionName;
+    }
+
+    public void openSafeAreaMenu()
+    {
+        safeAreaNumber++;
+        safeAreaMenu.SetActive(true);
+        prevTimeScale = Time.timeScale;
+        Time.timeScale = 0;
+    }
+    public void closeSafeAreaMenu()
+    {
+        safeAreaMenu.SetActive(false);
+        Time.timeScale = prevTimeScale;
     }
 }

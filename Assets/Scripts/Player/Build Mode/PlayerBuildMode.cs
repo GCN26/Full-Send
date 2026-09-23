@@ -1,9 +1,11 @@
 using UnityEngine;
+using static UnityEngine.GraphicsBuffer;
 
 public class PlayerBuildMode : MonoBehaviour
 {
     public MissionManager missionManager;
     public Blackboard blackboard;
+    private PlayerMovement player;
 
     public BuildModeGrid gridObject;
     public BuildModeGrid[] buildGrid = new BuildModeGrid[299];
@@ -39,6 +41,7 @@ public class PlayerBuildMode : MonoBehaviour
     public TurretTypes currentSelection = TurretTypes.Base;
     void Start()
     {
+        player = this.gameObject.GetComponent<PlayerMovement>();
         blackboard = GlobalBlackboard.blackboard;
         spawnGrid();
     }
@@ -57,6 +60,7 @@ public class PlayerBuildMode : MonoBehaviour
         //Iterate through all turrets in array to see if coordinates are already in use. 
         if (checkArrayForPos(coordinates))
         {
+            TurretBaseClass turretRef = null;
             Vector3 vec3Coords = new(coordinates.x, coordinates.y, 0);
             switch (turretType)
             {
@@ -65,7 +69,7 @@ public class PlayerBuildMode : MonoBehaviour
                     {
                         TurretBaseClass turret = Instantiate(baseTurret, vec3Coords, Quaternion.identity);
                         turret = adjustTurret(turret, "Turret_Base", coordinates);
-                        addTurretToArray(turret);
+                        turretRef = turret;
                     }
                     break;
                 case TurretTypes.Turret:
@@ -73,7 +77,7 @@ public class PlayerBuildMode : MonoBehaviour
                     {
                         TurretTurret turretTurretR = Instantiate(turretTurret, vec3Coords, Quaternion.identity);
                         turretTurretR = (TurretTurret)adjustTurret(turretTurretR, "Turret_Turret", coordinates);
-                        addTurretToArray(turretTurretR);
+                        turretRef = turretTurretR;
                     }
                     break;
                 case TurretTypes.Rocket:
@@ -81,7 +85,7 @@ public class PlayerBuildMode : MonoBehaviour
                     {
                         TurretTurret turretRocket = Instantiate(rocketTurret, vec3Coords, Quaternion.identity);
                         turretRocket = (TurretTurret)adjustTurret(turretRocket, "Turret_Rocket", coordinates);
-                        addTurretToArray(turretRocket);
+                        turretRef = turretRocket;
                     }
                     break;
                 case TurretTypes.Grapple:
@@ -89,7 +93,7 @@ public class PlayerBuildMode : MonoBehaviour
                     {
                         TurretGrapple turretGrapple = Instantiate(grappleTurret, vec3Coords, Quaternion.identity);
                         turretGrapple = (TurretGrapple)adjustTurret(turretGrapple, "Turret_Grapple", coordinates);
-                        addTurretToArray(turretGrapple);
+                        turretRef = turretGrapple;
                     }
                     break;
                 case TurretTypes.Anti:
@@ -97,7 +101,7 @@ public class PlayerBuildMode : MonoBehaviour
                     {
                         TurretAnti turretAnti = Instantiate(antiAirTurret, vec3Coords, Quaternion.identity);
                         turretAnti = (TurretAnti)adjustTurret(turretAnti, "Turret_Anti", coordinates);
-                        addTurretToArray(turretAnti);
+                        turretRef = turretAnti;
                     }
                     break;
                 case TurretTypes.Repair:
@@ -105,26 +109,25 @@ public class PlayerBuildMode : MonoBehaviour
                     {
                         TurretRepair turretRepair = Instantiate(repairTurret, vec3Coords, Quaternion.identity);
                         turretRepair = (TurretRepair)adjustTurret(turretRepair, "Turret_Repair", coordinates);
-                        addTurretToArray(turretRepair);
+                        turretRef = turretRepair;
                     }
                     break;
                 default:
                     break;
             }
+            if (turretRef != null)
+            {
+                blackboard.turrets.Add(turretRef);
+                //If turret is placed within range of player specified in blackboard
+                if(Mathf.Abs(player.currentPos.x - turretRef.turretPosition.x) <= blackboard.followGrid.x && Mathf.Abs(player.currentPos.y - turretRef.turretPosition.y) <= blackboard.followGrid.y)
+                {
+                    turretRef.placementState = TurretBaseClass.turretPlacementState.followPlayer;
+                }
+            }
+
         }
         //Temp
         missionManager.playerScrapDisplay.text = "Scrap: " + blackboard.playerScrap;
-    }
-    private TurretBaseClass[] addTurretToArray(TurretBaseClass turret)
-    {
-        TurretBaseClass[] newArray = new TurretBaseClass[blackboard.turrets.Length + 1];
-        for(int i = 0; i < blackboard.turrets.Length; i++)
-        {
-            newArray[i] = blackboard.turrets[i];
-        }
-        newArray[newArray.Length-1] = turret;
-        blackboard.turrets = newArray;
-        return blackboard.turrets;
     }
 
     private TurretBaseClass adjustTurret(TurretBaseClass turret, string name, Vector2Int coords)
@@ -166,7 +169,7 @@ public class PlayerBuildMode : MonoBehaviour
     }
     public bool checkArrayForPos(Vector2 position)
     {
-        for (int i = 0; i < blackboard.turrets.Length; i++)
+        for (int i = 0; i < blackboard.turrets.Count; i++)
         {
             if (blackboard.turrets[i].turretPosition == position) return false;
         }
