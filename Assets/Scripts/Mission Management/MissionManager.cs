@@ -52,7 +52,7 @@ public class MissionManager : MonoBehaviour
     private void missionProgressFunc()
     {
         blackboard.missionProgress += Time.deltaTime * .01f;
-        progress = (int)(blackboard.missionProgress * 100);
+        progress = Mathf.Min((int)(blackboard.missionProgress * 100),1);
         missionProgressBar.value = blackboard.missionProgress;
 
         if ((int)(blackboard.safeAreaTriggers[safeAreaNumber]*100) == progress && !spawnTrigger)

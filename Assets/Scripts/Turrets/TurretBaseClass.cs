@@ -75,7 +75,7 @@ public class TurretBaseClass : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("Bullet"))
+        if (collision.CompareTag("EnemyBullet"))
         {
             BulletScript bullet = collision.GetComponent<BulletScript>();
 
