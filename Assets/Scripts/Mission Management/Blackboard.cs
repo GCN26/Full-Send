@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
@@ -24,44 +25,55 @@ public class Blackboard
     /// If a player is engaged in active combat when a safe area is reached, the mission progress stops until all enemies are defeated and the player enters the safe area.
     /// </summary>
     public float[] safeAreaTriggers = new float[0];
+
     /// <summary>
     /// An array to store all enemies currently on the field.
     /// </summary>
-    public GameObject[] enemies = new GameObject[0];
+    public List<EnemyBaseClass> enemies = new();
     /// <summary>
-    /// An array to store all escorts currently on the field.
+    /// An array to store all turrets currently on the field.
     /// </summary>
-    public EscortBaseClass[] escorts = new EscortBaseClass[0];
+    public List<TurretBaseClass> turrets = new();
 
-    public readonly Vector2 gridDimensions = new Vector2(20, 11);
+    public readonly Vector2 gridDimensions = new Vector2(23, 13);
 
     public int playerScrap;
-    
-    public GameObject[] bullets = new GameObject[0];
+
+    public GameObject[] allyBullets = new GameObject[0];
+    public GameObject[] enemyBullets = new GameObject[0];
 
     /// <summary>
-    /// Play Area Clamps give the boundary coordinates for where the player can move and place escorts.
+    /// Play Area Clamps give the boundary coordinates for where the player can move and place turrets.
     /// </summary>
-    public readonly Vector4 playAreaClamps = new Vector4(10, 5, -10, -5);
+    public readonly Vector4 playAreaClamps = new Vector4(9,4, -9, -4);
     /// <summary>
     /// World Clamps give the boundary for all GameObjects.
     /// </summary>
     public readonly Vector4 worldClamps = new Vector4(20, 10, -20, -10);
+    /// <summary>
+    /// Dimensions of area around player where placed turrets automatically enter the follow state.
+    /// </summary>
+    public readonly Vector2Int followGrid = new Vector2Int(1, 1);
 
-    public void checkForEnemies()
+    public void reset()
     {
-        enemies = GameObject.FindGameObjectsWithTag("Enemy");
-        enemies = enemies.Where(x => x != null).ToArray();
+        playerScrap = 10000;
+        missionProgress = 0;
+        turrets.Clear();
+        enemies.Clear();
+        allyBullets = new GameObject[0];
+        enemyBullets = new GameObject[0];
+        enemySpawnTriggers = new float[0];
     }
-    //public void checkForEscorts()
-    //{
-    //    escorts = GameObject.FindGameObjectsWithTag("Escort");
-    //    escorts = escorts.Where(x => x != null).ToArray();
-    //}
+    public void checkForAllyBullets()
+    {
+        allyBullets = GameObject.FindGameObjectsWithTag("Bullet");
+        allyBullets = allyBullets.Where(x => x != null).ToArray();
+    }
     public void checkForBullets()
     {
-        bullets = GameObject.FindGameObjectsWithTag("EnemyBullet");
-        bullets = bullets.Where(x => x != null).ToArray();
+        enemyBullets = GameObject.FindGameObjectsWithTag("EnemyBullet");
+        enemyBullets = enemyBullets.Where(x => x != null).ToArray();
     }
     public bool spendScrap(int scrap)
     {

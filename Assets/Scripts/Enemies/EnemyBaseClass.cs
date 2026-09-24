@@ -6,11 +6,10 @@ public class EnemyBaseClass : MonoBehaviour
     [SerializeField]
     [Range (0,100)]
     private int health;
-    private MissionManager missionManager;
+    public Rigidbody2D rb;
 
     private void OnEnable()
     {
-        missionManager = GameObject.FindGameObjectWithTag("MissionManager").GetComponent<MissionManager>();
     }
     private void Update()
     {
@@ -33,10 +32,7 @@ public class EnemyBaseClass : MonoBehaviour
     //Function will execute when enemy's health is below or at zero.
     private void enemyDeath()
     {
-        this.gameObject.tag = "Untagged";
-        Debug.Log(this.gameObject.tag);
-        missionManager.blackboard.checkForEnemies();
-        Debug.Log("Enemy Killed");
+        GlobalBlackboard.blackboard.enemies.Remove(this);
         Destroy(gameObject);
         return;
     }

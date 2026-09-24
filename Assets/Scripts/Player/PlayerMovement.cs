@@ -1,6 +1,9 @@
+using System.Collections;
+using System.Threading;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -8,69 +11,88 @@ public class PlayerMovement : MonoBehaviour
     //All of this should not be in one script in the final build.
     //Script 1: Movement & Health
     //Script 2: Aiming & Shooting
-    //Script 3: Escort Management
+    //Script 3: Turret Management
     public GameObject playerObject; 
     public MissionManager missionManager;
     public Blackboard blackboard;
 
     public PlayerAttackMode attackMode;
-    public PlayerBuildMode escortBuilder;
+    public PlayerBuildMode turretBuilder;
 
     public float moveSpeed;
 
     [SerializeField]
-    [Range(0, 100)]
+    [Range(0, 200)]
     private int health;
+    [SerializeField]
+    [Range(0, 200)]
+    private int maxHealth;
 
+    Coroutine moveCoroutine;
     public Vector3 movementVector;
-    public Vector3 followVector;
+    public Vector2Int currentPos;
+    private Vector3 prevPos;
+    public float moveTimer;
+    public bool playerMoving;
+
+    public Slider healthBar;
 
 
     void Start()
     {
-        blackboard = missionManager.blackboard;
+        ////Figure out how to use something other than the project default.
+        //inputs.actionMaps.P
+        //inputs.Player.Fire.Enable();
+        //inputs.Player.MoveReticle.Enable();
+        blackboard = GlobalBlackboard.blackboard;
+    }
+    private void OnEnable()
+    {
+        currentPos = new((int)transform.position.x, (int)transform.position.y);
     }
 
     void Update()
     {
-        if (movementVector != Vector3.zero)
+        if (movementVector != Vector3.zero && moveCoroutine == null)
         {
-            if (playerObject.transform.position.x > missionManager.blackboard.playAreaClamps.x)
+            if (playerObject.transform.position.x > blackboard.playAreaClamps.x)
             {
                 movementVector.x = Mathf.Min(movementVector.x, 0);
             }
-            else if (playerObject.transform.position.x < missionManager.blackboard.playAreaClamps.z)
+            else if (playerObject.transform.position.x < blackboard.playAreaClamps.z)
             {
                 movementVector.x = Mathf.Max(movementVector.x, 0);
             }
-            if (playerObject.transform.position.y > missionManager.blackboard.playAreaClamps.y)
+            if (playerObject.transform.position.y > blackboard.playAreaClamps.y)
             {
-                movementVector.y = Mathf.Min(movementVector.y,0);
+                movementVector.y = Mathf.Min(movementVector.y, 0);
             }
-            else if (playerObject.transform.position.y < missionManager.blackboard.playAreaClamps.w)
+            else if (playerObject.transform.position.y < blackboard.playAreaClamps.w)
             {
-                movementVector.y = Mathf.Max(movementVector.y,0);
+                movementVector.y = Mathf.Max(movementVector.y, 0);
             }
-            playerObject.transform.position += movementVector.normalized * moveSpeed * Time.timeScale;
-            followVector = movementVector;
 
-            if (health <= 0)
-            {
-                playerDeath();
-            }
+            if(!playerMoving) moveCoroutine = StartCoroutine(moveShip(movementVector, transform.position));
+
         }
 
-        
+        healthBar.value = (float)health / (float)maxHealth;
+        if (health <= 0)
+        {
+            playerDeath();
+        }
+
+
     }
 
     public void OnMove(InputAction.CallbackContext moveAction)
     {
         Vector2 moveVector2 = moveAction.ReadValue<Vector2>();
-        movementVector = new(moveVector2.x, moveVector2.y, 0);
+        movementVector = new(Mathf.RoundToInt(moveVector2.x), Mathf.RoundToInt(moveVector2.y), 0);
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("Bullet"))
+        if (collision.CompareTag("EnemyBullet"))
         {
             BulletScript bullet = collision.GetComponent<BulletScript>();
             if (bullet.team == BulletScript.bulletTeam.Enemy)
@@ -87,31 +109,125 @@ public class PlayerMovement : MonoBehaviour
     }
 
 
-    //Escort Related
+    //Turret Related
     //MOVE SCRIPTS
-    public void switchEscortStateFollow()
+    public void switchTurretStateFollow()
     {
-        foreach(EscortBaseClass escort in blackboard.escorts)
+        foreach(TurretBaseClass turret in blackboard.turrets)
         {
-            escort.placementState = EscortBaseClass.escortPlacementState.followPlayer;
+            turret.placementState = TurretBaseClass.turretPlacementState.followPlayer;
         }
     }
-    public void switchEscortStateStationary()
+    public void switchTurretStateStationary()
     {
-        foreach (EscortBaseClass escort in blackboard.escorts)
+        foreach (TurretBaseClass turret in blackboard.turrets)
         {
-            escort.placementState = EscortBaseClass.escortPlacementState.stationary;
+            turret.placementState = TurretBaseClass.turretPlacementState.stationary;
         }
     }
 
     public void buildModeToggle(bool toggle)
     {
-        escortBuilder.enabled = toggle;
+        turretBuilder.enabled = toggle;
     }
     public void attackModeToggle(bool toggle)
     {
         attackMode.enabled = toggle;
         attackMode.cannonPivot.SetActive(toggle);
-        attackMode.reticle.SetActive(toggle);
+        //attackMode.reticle.SetActive(toggle);
+    }
+    IEnumerator moveShip(Vector3 moveVec, Vector3 currentPos)
+    {
+        playerMoving = true;
+        prevPos = currentPos;
+        Vector3Int newMoveVec = new Vector3Int((int)moveVec.x, (int)moveVec.y, 0)+new Vector3Int((int)currentPos.x,(int)currentPos.y,0);
+        //Run collision check for ship and following ships
+        if (!checkForCollision(new Vector2Int((int)moveVec.x,(int)moveVec.y))) playerMoving = false;
+
+        while ((newMoveVec - transform.position).sqrMagnitude > Mathf.Epsilon && playerMoving)
+        {
+            //Move position of ship to new position
+            transform.position = Vector3.MoveTowards(transform.position, newMoveVec, moveSpeed * Time.deltaTime);
+            //Repeat for all following ships
+            foreach(TurretBaseClass curretTurret in blackboard.turrets)
+            {
+                if (curretTurret.placementState == TurretBaseClass.turretPlacementState.followPlayer)
+                {
+                    Vector3Int myMovePos = new Vector3Int((int)moveVec.x, (int)moveVec.y, 0) + new Vector3Int((int)curretTurret.turretPosition.x, (int)curretTurret.turretPosition.y, 0);
+                    curretTurret.transform.position = Vector3.MoveTowards(curretTurret.transform.position, myMovePos, moveSpeed * Time.deltaTime);
+                }
+            }
+            yield return null;
+        }
+        if (playerMoving)
+        {
+            transform.position = newMoveVec;
+            prevPos = transform.position;
+            this.currentPos = new((int)transform.position.x, (int)transform.position.y);
+            foreach (TurretBaseClass curretTurret in blackboard.turrets)
+            {
+                if (curretTurret.placementState == TurretBaseClass.turretPlacementState.followPlayer)
+                {
+                    Vector3Int myMovePos = new Vector3Int((int)moveVec.x, (int)moveVec.y, 0) + new Vector3Int((int)curretTurret.turretPosition.x, (int)curretTurret.turretPosition.y, 0);
+                    curretTurret.transform.position = myMovePos;
+                    curretTurret.turretPosition = new(myMovePos.x, myMovePos.y);
+                }
+            }
+        }
+        else
+        {
+            transform.position = prevPos;
+            this.currentPos = new((int)transform.position.x, (int)transform.position.y);
+        }
+        playerMoving = false;
+        moveCoroutine = null;
+    }
+
+    private bool checkForCollision(Vector2Int direction)
+    {
+        Vector2 dir = direction + new Vector2Int((int)transform.position.x, (int)transform.position.y);
+        Collider2D intersecting = Physics2D.OverlapBox(dir, new(.5f, .5f), 0);
+        //Checks to see if movement in specified direction will collide with a stationary turret. If it does, prevent moving.
+        if (intersecting != null && intersecting.CompareTag("Turret") && intersecting.GetComponent<TurretBaseClass>().placementState == TurretBaseClass.turretPlacementState.stationary)
+        {
+            return false;
+        }
+        // Repeat this for all following ships.
+        if (blackboard.turrets.Count > 0)
+        {
+            foreach (TurretBaseClass curretTurret in blackboard.turrets)
+            {
+                if (curretTurret.placementState == TurretBaseClass.turretPlacementState.followPlayer)
+                {
+                    if (!curretTurret.checkForCollision(direction))
+                    {
+                        //fix
+                        return false;
+                    }
+                }
+            }
+        }
+        return true;
+    }
+
+    //DEBUG FUNCTIONS - TEMP
+    public void switchTurret(int type)
+    {
+        turretBuilder.selectTurretType(type);
+    }
+    public void switchToAttackMode()
+    {
+        attackModeToggle(true);
+        buildModeToggle(false);
+    }
+    public void switchToBuildMode()
+    {
+        attackModeToggle(false);
+        buildModeToggle(true);
+    }
+    public void switchAttackWep(int type)
+    {
+        if (type == 0) attackMode.SwitchToAR();
+        else attackMode.SwitchToSniper();
     }
 }

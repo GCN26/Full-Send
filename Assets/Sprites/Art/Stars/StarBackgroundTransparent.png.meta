@@ -1,0 +1,546 @@
+fileFormatVersion: 2
+guid: 9df2c51ba49688345a4945caaa2252bd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6128851248467918760
+    second: StarBackgroundTransparent_0
+  - first:
+      213: -5089551530248986009
+    second: StarBackgroundTransparent_1
+  - first:
+      213: 725652739163172574
+    second: StarBackgroundTransparent_2
+  - first:
+      213: 8761886291197975836
+    second: StarBackgroundTransparent_3
+  - first:
+      213: 7127644842501944885
+    second: StarBackgroundTransparent_4
+  - first:
+      213: 620915947008573049
+    second: StarBackgroundTransparent_5
+  - first:
+      213: 3572738642865058358
+    second: StarBackgroundTransparent_6
+  - first:
+      213: -245517814351469731
+    second: StarBackgroundTransparent_7
+  - first:
+      213: -1959624241870136649
+    second: StarBackgroundTransparent_8
+  - first:
+      213: -6145987491462394998
+    second: StarBackgroundTransparent_9
+  - first:
+      213: -5079492843877600831
+    second: StarBackgroundTransparent_10
+  - first:
+      213: 2496223453166134761
+    second: StarBackgroundTransparent_11
+  - first:
+      213: -8835960832258101192
+    second: StarBackgroundTransparent_12
+  - first:
+      213: -8458116672893119237
+    second: StarBackgroundTransparent_13
+  - first:
+      213: 7250897054088016726
+    second: StarBackgroundTransparent_14
+  - first:
+      213: 8113016476170577878
+    second: StarBackgroundTransparent_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: StarBackgroundTransparent_0
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 868
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8afb32a0dbd0e0550800000000000000
+      internalID: 6128851248467918760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StarBackgroundTransparent_1
+      rect:
+        serializedVersion: 2
+        x: 1974
+        y: 868
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 762a67d49d74e59b0800000000000000
+      internalID: -5089551530248986009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StarBackgroundTransparent_2
+      rect:
+        serializedVersion: 2
+        x: 661
+        y: 748
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ede2c145259021a00800000000000000
+      internalID: 725652739163172574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StarBackgroundTransparent_3
+      rect:
+        serializedVersion: 2
+        x: 4063
+        y: 754
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1d583dc829789970800000000000000
+      internalID: 8761886291197975836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StarBackgroundTransparent_4
+      rect:
+        serializedVersion: 2
+        x: 2634
+        y: 687
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 536397a683b7ae260800000000000000
+      internalID: 7127644842501944885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StarBackgroundTransparent_5
+      rect:
+        serializedVersion: 2
+        x: 3318
+        y: 666
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97e32d893cfed9800800000000000000
+      internalID: 620915947008573049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StarBackgroundTransparent_6
+      rect:
+        serializedVersion: 2
+        x: 1236
+        y: 550
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6327843dddae49130800000000000000
+      internalID: 3572738642865058358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StarBackgroundTransparent_7
+      rect:
+        serializedVersion: 2
+        x: 2781
+        y: 470
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d53ec8149deb79cf0800000000000000
+      internalID: -245517814351469731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StarBackgroundTransparent_8
+      rect:
+        serializedVersion: 2
+        x: 2117
+        y: 411
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ba161272240ec4e0800000000000000
+      internalID: -1959624241870136649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StarBackgroundTransparent_9
+      rect:
+        serializedVersion: 2
+        x: 3705
+        y: 354
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8bc36970f015baa0800000000000000
+      internalID: -6145987491462394998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StarBackgroundTransparent_10
+      rect:
+        serializedVersion: 2
+        x: 4315
+        y: 331
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c17989bb240289b0800000000000000
+      internalID: -5079492843877600831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StarBackgroundTransparent_11
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 313
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e567fd410e54a220800000000000000
+      internalID: 2496223453166134761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StarBackgroundTransparent_12
+      rect:
+        serializedVersion: 2
+        x: 3235
+        y: 231
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 830bdff107c506580800000000000000
+      internalID: -8835960832258101192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StarBackgroundTransparent_13
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 153
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf49563f2bbbe9a80800000000000000
+      internalID: -8458116672893119237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StarBackgroundTransparent_14
+      rect:
+        serializedVersion: 2
+        x: 2494
+        y: 160
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 653b7db247c50a460800000000000000
+      internalID: 7250897054088016726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StarBackgroundTransparent_15
+      rect:
+        serializedVersion: 2
+        x: 1517
+        y: 144
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d7e90f1089379070800000000000000
+      internalID: 8113016476170577878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      StarBackgroundTransparent_0: 6128851248467918760
+      StarBackgroundTransparent_1: -5089551530248986009
+      StarBackgroundTransparent_10: -5079492843877600831
+      StarBackgroundTransparent_11: 2496223453166134761
+      StarBackgroundTransparent_12: -8835960832258101192
+      StarBackgroundTransparent_13: -8458116672893119237
+      StarBackgroundTransparent_14: 7250897054088016726
+      StarBackgroundTransparent_15: 8113016476170577878
+      StarBackgroundTransparent_2: 725652739163172574
+      StarBackgroundTransparent_3: 8761886291197975836
+      StarBackgroundTransparent_4: 7127644842501944885
+      StarBackgroundTransparent_5: 620915947008573049
+      StarBackgroundTransparent_6: 3572738642865058358
+      StarBackgroundTransparent_7: -245517814351469731
+      StarBackgroundTransparent_8: -1959624241870136649
+      StarBackgroundTransparent_9: -6145987491462394998
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

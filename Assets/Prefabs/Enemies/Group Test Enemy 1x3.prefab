@@ -47,6 +47,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21f7b56ef791fc849b10608af57ce6e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PrefabSpawnScript
+  enemyList:
+  - {fileID: 4789937377863968533}
+  - {fileID: 3084252453376737351}
+  - {fileID: 5490071189922591839}
 --- !u!1001 &1427779847362385723
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -109,6 +113,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2044491219723718529, guid: dff5326ab3968044b9472cfcf7cc122d, type: 3}
   m_PrefabInstance: {fileID: 1427779847362385723}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4789937377863968533 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5884296641079259182, guid: dff5326ab3968044b9472cfcf7cc122d, type: 3}
+  m_PrefabInstance: {fileID: 1427779847362385723}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76139a2ea36fb644f87a56b003e6ef34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyBaseClass
 --- !u!1001 &2132909856497894513
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -171,6 +186,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2044491219723718529, guid: dff5326ab3968044b9472cfcf7cc122d, type: 3}
   m_PrefabInstance: {fileID: 2132909856497894513}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5490071189922591839 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5884296641079259182, guid: dff5326ab3968044b9472cfcf7cc122d, type: 3}
+  m_PrefabInstance: {fileID: 2132909856497894513}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76139a2ea36fb644f87a56b003e6ef34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyBaseClass
 --- !u!1001 &8891319377319194729
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -228,6 +254,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: dff5326ab3968044b9472cfcf7cc122d, type: 3}
+--- !u!114 &3084252453376737351 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5884296641079259182, guid: dff5326ab3968044b9472cfcf7cc122d, type: 3}
+  m_PrefabInstance: {fileID: 8891319377319194729}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76139a2ea36fb644f87a56b003e6ef34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyBaseClass
 --- !u!4 &7438594404956372968 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2044491219723718529, guid: dff5326ab3968044b9472cfcf7cc122d, type: 3}

@@ -1,15 +1,25 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
+using static UnityEngine.GraphicsBuffer;
 
 public class PlayerBuildMode : MonoBehaviour
 {
     public MissionManager missionManager;
     public Blackboard blackboard;
+    private PlayerMovement player;
 
     public BuildModeGrid gridObject;
-    public BuildModeGrid[] buildGrid = new BuildModeGrid[220];
+    public BuildModeGrid[] buildGrid = new BuildModeGrid[299];
     public Transform buildGridParent;
+    public BuildModeGrid[] playerBuildGrid = new BuildModeGrid[25];
+    public Transform playerBuildGridParent;
 
-    public enum EscortTypes
+    public bool playerBuildMode;
+
+    [SerializeField]
+    private Reticle reticle;
+
+    public enum TurretTypes
     {
         Base,
         Turret,
@@ -18,106 +28,117 @@ public class PlayerBuildMode : MonoBehaviour
         Anti,
         Repair
     }
-    public int[] EscortCosts = { 50, 100, 150, 100, 150, 200 };
+    public int[] TurretCosts = { 50, 100, 150, 100, 150, 200 };
     [SerializeField]
-    private EscortBaseClass baseEscort;
+    private TurretBaseClass baseTurret;
     [SerializeField]
-    private EscortTurret turretEscort;
+    private TurretTurret turretTurret;
     [SerializeField]
-    private EscortTurret rocketEscort;
+    private TurretTurret rocketTurret;
     [SerializeField]
-    private EscortTurret antiAirEscort;
+    private TurretGrapple grappleTurret;
     [SerializeField]
-    private EscortRepair repairEscort;
+    private TurretAnti antiAirTurret;
+    [SerializeField]
+    private TurretRepair repairTurret;
 
-    public EscortTypes currentSelection = EscortTypes.Base;
+    public TurretTypes currentSelection = TurretTypes.Base;
     void Start()
     {
-        blackboard = missionManager.blackboard;
+        player = this.gameObject.GetComponent<PlayerMovement>();
+        blackboard = GlobalBlackboard.blackboard;
         spawnGrid();
     }
 
     private void OnEnable()
     {
-       buildGridParent.gameObject.SetActive(true);
+        buildGridParent.gameObject.SetActive(true);
     }
     private void OnDisable()
     {
         buildGridParent.gameObject.SetActive(false);
     }
 
-    public void placeEscort(EscortTypes escortType, Vector2 coordinates)
+    public void placeTurret(TurretTypes turretType, Vector2Int coordinates)
     {
-        //Iterate through all escorts in array to see if coordinates are already in use. 
+        //Iterate through all turrets in array to see if coordinates are already in use. 
         if (checkArrayForPos(coordinates))
         {
+            TurretBaseClass turretRef = null;
             Vector3 vec3Coords = new(coordinates.x, coordinates.y, 0);
-            switch (escortType)
+            switch (turretType)
             {
-                case EscortTypes.Base:
-                    if (blackboard.spendScrap(EscortCosts[0]))
+                case TurretTypes.Base:
+                    if (blackboard.spendScrap(TurretCosts[0]))
                     {
-                        EscortBaseClass escort = Instantiate(baseEscort, vec3Coords, Quaternion.identity);
-                        escort = adjustEscort(escort, "Escort_Base", coordinates);
-                        addEscortToArray(escort);
+                        TurretBaseClass turret = Instantiate(baseTurret, vec3Coords, Quaternion.identity);
+                        turret = adjustTurret(turret, "Turret_Base", coordinates);
+                        turretRef = turret;
                     }
                     break;
-                case EscortTypes.Turret:
-                    if (blackboard.spendScrap(EscortCosts[1]))
+                case TurretTypes.Turret:
+                    if (blackboard.spendScrap(TurretCosts[1]))
                     {
-                        EscortTurret escortTurret = Instantiate(turretEscort, vec3Coords, Quaternion.identity);
-                        escortTurret = (EscortTurret)adjustEscort(escortTurret, "Escort_Turret", coordinates);
-                        addEscortToArray(escortTurret);
+                        TurretTurret turretTurretR = Instantiate(turretTurret, vec3Coords, Quaternion.identity);
+                        turretTurretR = (TurretTurret)adjustTurret(turretTurretR, "Turret_Turret", coordinates);
+                        turretRef = turretTurretR;
                     }
                     break;
-                case EscortTypes.Rocket:
-                    if (blackboard.spendScrap(EscortCosts[2]))
+                case TurretTypes.Rocket:
+                    if (blackboard.spendScrap(TurretCosts[2]))
                     {
-                        EscortTurret escortRocket = Instantiate(rocketEscort, vec3Coords, Quaternion.identity);
-                        escortRocket = (EscortTurret)adjustEscort(escortRocket, "Escort_Rocket", coordinates);
-                        addEscortToArray(escortRocket);
+                        TurretTurret turretRocket = Instantiate(rocketTurret, vec3Coords, Quaternion.identity);
+                        turretRocket = (TurretTurret)adjustTurret(turretRocket, "Turret_Rocket", coordinates);
+                        turretRef = turretRocket;
                     }
                     break;
-                case EscortTypes.Anti:
-                    if (blackboard.spendScrap(EscortCosts[4]))
+                case TurretTypes.Grapple:
+                    if (blackboard.spendScrap(TurretCosts[3]))
                     {
-                        EscortTurret escortAnti = Instantiate(antiAirEscort, vec3Coords, Quaternion.identity);
-                        escortAnti = (EscortTurret)adjustEscort(escortAnti, "Escort_Anti", coordinates);
-                        addEscortToArray(escortAnti);
+                        TurretGrapple turretGrapple = Instantiate(grappleTurret, vec3Coords, Quaternion.identity);
+                        turretGrapple = (TurretGrapple)adjustTurret(turretGrapple, "Turret_Grapple", coordinates);
+                        turretRef = turretGrapple;
                     }
                     break;
-                case EscortTypes.Repair:
-                    if (blackboard.spendScrap(EscortCosts[5]))
+                case TurretTypes.Anti:
+                    if (blackboard.spendScrap(TurretCosts[4]))
                     {
-                        EscortRepair escortRepair = Instantiate(repairEscort, vec3Coords, Quaternion.identity);
-                        escortRepair = (EscortRepair)adjustEscort(escortRepair, "Escort_Repair", coordinates);
-                        addEscortToArray(escortRepair);
+                        TurretAnti turretAnti = Instantiate(antiAirTurret, vec3Coords, Quaternion.identity);
+                        turretAnti = (TurretAnti)adjustTurret(turretAnti, "Turret_Anti", coordinates);
+                        turretRef = turretAnti;
+                    }
+                    break;
+                case TurretTypes.Repair:
+                    if (blackboard.spendScrap(TurretCosts[5]))
+                    {
+                        TurretRepair turretRepair = Instantiate(repairTurret, vec3Coords, Quaternion.identity);
+                        turretRepair = (TurretRepair)adjustTurret(turretRepair, "Turret_Repair", coordinates);
+                        turretRef = turretRepair;
                     }
                     break;
                 default:
                     break;
             }
+            if (turretRef != null)
+            {
+                blackboard.turrets.Add(turretRef);
+                //If turret is placed within range of player specified in blackboard
+                if (Mathf.Abs(player.currentPos.x - turretRef.turretPosition.x) <= blackboard.followGrid.x && Mathf.Abs(player.currentPos.y - turretRef.turretPosition.y) <= blackboard.followGrid.y)
+                {
+                    turretRef.placementState = TurretBaseClass.turretPlacementState.followPlayer;
+                }
+            }
+
         }
         //Temp
         missionManager.playerScrapDisplay.text = "Scrap: " + blackboard.playerScrap;
     }
-    private EscortBaseClass[] addEscortToArray(EscortBaseClass escort)
-    {
-        EscortBaseClass[] newArray = new EscortBaseClass[blackboard.escorts.Length + 1];
-        for(int i = 0; i < blackboard.escorts.Length; i++)
-        {
-            newArray[i] = blackboard.escorts[i];
-        }
-        newArray[newArray.Length-1] = escort;
-        blackboard.escorts = newArray;
-        return blackboard.escorts;
-    }
 
-    private EscortBaseClass adjustEscort(EscortBaseClass escort, string name, Vector2 coords)
+    private TurretBaseClass adjustTurret(TurretBaseClass turret, string name, Vector2Int coords)
     {
-        escort.gameObject.name = name;
-        escort.escortPosition = coords;
-        return escort;
+        turret.gameObject.name = name;
+        turret.turretPosition = coords;
+        return turret;
     }
     public void spawnGrid()
     {
@@ -126,7 +147,7 @@ public class PlayerBuildMode : MonoBehaviour
         {
             for (int j = 0; j < blackboard.gridDimensions.y; j++)
             {
-                BuildModeGrid gridTile = Instantiate(gridObject.gameObject,buildGridParent).GetComponent<BuildModeGrid>();
+                BuildModeGrid gridTile = Instantiate(gridObject.gameObject, buildGridParent).GetComponent<BuildModeGrid>();
                 buildGrid[count] = gridTile;
                 gridTile.mainScript = this;
                 count++;
@@ -134,16 +155,49 @@ public class PlayerBuildMode : MonoBehaviour
             }
         }
     }
+    public void spawnPlayerGrid()
+    {
+        int count = 0;
+        for (int i = 0; i < 5; i++)
+        {
+            for (int j = 0; j < 5; j++)
+            {
+                BuildModeGrid gridTile = Instantiate(gridObject.gameObject, playerBuildGridParent).GetComponent<BuildModeGrid>();
+                playerBuildGrid[count] = gridTile;
+                gridTile.mainScript = this;
+                count++;
+                gridTile.transform.position = new Vector3(i - 2f, j - 2f, 0);
+            }
+        }
+        playerBuildGrid[13] = null;
+    }
     public bool checkArrayForPos(Vector2 position)
     {
-        for (int i = 0; i < blackboard.escorts.Length; i++)
+        for (int i = 0; i < blackboard.turrets.Count; i++)
         {
-            if (blackboard.escorts[i].escortPosition == position) return false;
+            if (blackboard.turrets[i].turretPosition == position) return false;
         }
         return true;
     }
-    public void selectEscortType(int type)
+    public void selectTurretType(int type)
     {
-        currentSelection = (EscortTypes)type;
+        currentSelection = (TurretTypes)type;
+        //TEMP
+        missionManager.playerTurretDisplay.text = "Current Turret: " + (TurretTypes)type;
     }
+    public void checkAllGridsForPlacement(InputAction.CallbackContext fireAction)
+    {
+        if (this.enabled && fireAction.performed)
+        {
+            foreach (BuildModeGrid gridTile in buildGrid)
+            {
+                if (gridTile.position == reticle.reticlePos)
+                {
+                    gridTile.OnReticleTrigger();
+                    return;
+                }
+            }
+        }
+    }
+
 }

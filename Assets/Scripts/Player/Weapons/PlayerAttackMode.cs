@@ -6,7 +6,7 @@ public class PlayerAttackMode : MonoBehaviour
     public PlayerMovement player;
 
     //Aiming Related 
-    public GameObject reticle;
+    public Reticle reticle;
     public Vector3 direction;
     public float angle;
     public GameObject cannonPivot;
@@ -32,8 +32,8 @@ public class PlayerAttackMode : MonoBehaviour
 
     void Update()
     {
-        reticle.transform.position = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-        reticle.transform.position = new(reticle.transform.position.x, reticle.transform.position.y, 0);
+        //reticle.transform.position = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        //reticle.transform.position = new(reticle.transform.position.x, reticle.transform.position.y, 0);
 
         var heading = reticle.transform.position - player.playerObject.transform.position;
         direction = heading / heading.magnitude;
@@ -42,10 +42,10 @@ public class PlayerAttackMode : MonoBehaviour
     }
     public void OnFire(InputAction.CallbackContext fireAction)
     {
-        if (fireAction.performed)
+        if (this.enabled && fireAction.performed)
         {
             GameObject bulletGO = Instantiate(bullet, shootPoint.transform.position, shootPoint.transform.rotation);
-
+            GlobalBlackboard.blackboard.checkForAllyBullets();
             BulletScript shotBullet = bulletGO.GetComponent<BulletScript>();
             shotBullet.shootBullet(BulletScript.bulletTeam.Player, bulletDamage, direction, bulletSpeed);
         }
