@@ -22,15 +22,20 @@ public class MissionManager : MonoBehaviour
 
     public bool missionActive;
 
-    public TextMeshProUGUI missionNameDisplay;
+    //TEMP HUD STUFF - CHECK TO SEE IF NEEDED LATER
     public TextMeshProUGUI playerScrapDisplay;
+    public TextMeshProUGUI missionNameDisplay;
+    public TextMeshProUGUI playerTurretDisplay;
     public Slider missionProgressBar;
+
 
     public List<TurretBaseClass> turrets;
 
     private float prevTimeScale;
     [SerializeField]
     private GameObject safeAreaMenu;
+    //TEMP
+    public Button safeAreaCloseButton;
 
     void Start()
     {
@@ -41,7 +46,7 @@ public class MissionManager : MonoBehaviour
         blackboard.playerObject = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerMovement>();
         blackboard.safeAreaTriggers = new float[] { 0.3f,0.6f};
         //Move scripts eventually
-        blackboard.playerScrap = 1000;
+        blackboard.playerScrap = 10000;
         safeAreaNumber = 0;
         enemySpawnNumber = 0;
     }
@@ -122,6 +127,7 @@ public class MissionManager : MonoBehaviour
 
     public void openSafeAreaMenu()
     {
+        safeAreaCloseButton.Select();
         safeAreaNumber++;
         safeAreaMenu.SetActive(true);
         prevTimeScale = Time.timeScale;

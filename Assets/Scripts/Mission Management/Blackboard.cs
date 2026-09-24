@@ -57,6 +57,7 @@ public class Blackboard
 
     public void reset()
     {
+        playerScrap = 10000;
         missionProgress = 0;
         turrets.Clear();
         enemies.Clear();

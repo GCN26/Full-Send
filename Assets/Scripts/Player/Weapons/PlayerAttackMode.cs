@@ -42,7 +42,7 @@ public class PlayerAttackMode : MonoBehaviour
     }
     public void OnFire(InputAction.CallbackContext fireAction)
     {
-        if (fireAction.performed)
+        if (this.enabled && fireAction.performed)
         {
             GameObject bulletGO = Instantiate(bullet, shootPoint.transform.position, shootPoint.transform.rotation);
             GlobalBlackboard.blackboard.checkForAllyBullets();

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8764685008439400155}
   - component: {fileID: 853370626826010294}
   - component: {fileID: -7330261370656265724}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: GridObject
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -106,6 +106,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuildModeGrid
   position: {x: 0, y: 0}
+  player: {fileID: 0}
+  mainScript: {fileID: 0}
 --- !u!61 &-7330261370656265724
 BoxCollider2D:
   m_ObjectHideFlags: 0

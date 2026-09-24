@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using static UnityEngine.GraphicsBuffer;
 
 public class PlayerBuildMode : MonoBehaviour
@@ -14,6 +15,9 @@ public class PlayerBuildMode : MonoBehaviour
     public Transform playerBuildGridParent;
 
     public bool playerBuildMode;
+
+    [SerializeField]
+    private Reticle reticle;
 
     public enum TurretTypes
     {
@@ -48,7 +52,7 @@ public class PlayerBuildMode : MonoBehaviour
 
     private void OnEnable()
     {
-       buildGridParent.gameObject.SetActive(true);
+        buildGridParent.gameObject.SetActive(true);
     }
     private void OnDisable()
     {
@@ -119,7 +123,7 @@ public class PlayerBuildMode : MonoBehaviour
             {
                 blackboard.turrets.Add(turretRef);
                 //If turret is placed within range of player specified in blackboard
-                if(Mathf.Abs(player.currentPos.x - turretRef.turretPosition.x) <= blackboard.followGrid.x && Mathf.Abs(player.currentPos.y - turretRef.turretPosition.y) <= blackboard.followGrid.y)
+                if (Mathf.Abs(player.currentPos.x - turretRef.turretPosition.x) <= blackboard.followGrid.x && Mathf.Abs(player.currentPos.y - turretRef.turretPosition.y) <= blackboard.followGrid.y)
                 {
                     turretRef.placementState = TurretBaseClass.turretPlacementState.followPlayer;
                 }
@@ -143,7 +147,7 @@ public class PlayerBuildMode : MonoBehaviour
         {
             for (int j = 0; j < blackboard.gridDimensions.y; j++)
             {
-                BuildModeGrid gridTile = Instantiate(gridObject.gameObject,buildGridParent).GetComponent<BuildModeGrid>();
+                BuildModeGrid gridTile = Instantiate(gridObject.gameObject, buildGridParent).GetComponent<BuildModeGrid>();
                 buildGrid[count] = gridTile;
                 gridTile.mainScript = this;
                 count++;
@@ -178,5 +182,22 @@ public class PlayerBuildMode : MonoBehaviour
     public void selectTurretType(int type)
     {
         currentSelection = (TurretTypes)type;
+        //TEMP
+        missionManager.playerTurretDisplay.text = "Current Turret: " + (TurretTypes)type;
     }
+    public void checkAllGridsForPlacement(InputAction.CallbackContext fireAction)
+    {
+        if (this.enabled && fireAction.performed)
+        {
+            foreach (BuildModeGrid gridTile in buildGrid)
+            {
+                if (gridTile.position == reticle.reticlePos)
+                {
+                    gridTile.OnReticleTrigger();
+                    return;
+                }
+            }
+        }
+    }
+
 }

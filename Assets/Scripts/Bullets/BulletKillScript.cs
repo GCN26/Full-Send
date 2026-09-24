@@ -1,10 +1,13 @@
+using System.Linq;
 using UnityEngine;
 
 public class BulletKillScript : MonoBehaviour
 {
+    [SerializeField]
+    private string[] KillTagList;
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("Bullet")||collision.CompareTag("EnemyBullet")||collision.CompareTag("AntiBullet"))
+        if (KillTagList.Contains(collision.tag))
         {
             Destroy(collision.gameObject);
         }

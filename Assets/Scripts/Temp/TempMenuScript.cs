@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class TempMenuScript : MonoBehaviour
 {
@@ -7,10 +8,16 @@ public class TempMenuScript : MonoBehaviour
     public PlayerMovement player;
     private bool mainMenuOpen;
 
+    [SerializeField]
+    private Button startButton;
+    [SerializeField]
+    private Button resumeButton;
+
     private void Start()
     {
-        //Time.timeScale = 0;
-        //mainMenuOpen = true;
+        startButton.Select();
+        Time.timeScale = 0;
+        mainMenuOpen = true;
     }
     public void startGame()
     {
@@ -27,6 +34,7 @@ public class TempMenuScript : MonoBehaviour
             {
                 go.SetActive(true);
             }
+            resumeButton.Select();
         }
         }
     public void resumeGame()

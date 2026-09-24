@@ -6,7 +6,7 @@ public class BuildModeGrid : MonoBehaviour
     //Controller input should be implemented as well
     //Use mouse reticle
     public Vector2Int position;
-    private bool hovering;
+    public bool hovering;
     public PlayerMovement player;
     public PlayerBuildMode mainScript;
 
@@ -15,24 +15,40 @@ public class BuildModeGrid : MonoBehaviour
         player = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerMovement>();
         position = new((int)transform.position.x, (int)transform.position.y);
     }
-    private void OnMouseOver()
+    //private void OnMouseOver()
+    //{
+    //    if (!hovering)
+    //    {
+    //        hovering = true;
+    //    }
+    //}
+    //private void OnMouseExit()
+    //{
+    //    hovering = false;
+    //}
+    public void OnReticleTrigger()
     {
-        if (!hovering)
-        {
-            hovering = true;
-        }
-    }
-    private void OnMouseExit()
-    {
-        hovering = false;
-    }
-    private void OnMouseDown()
-    {
+        //Currently linked in the player script for spacebar fire func
+        //Was on mouse down
         if(mainScript.enabled) funcClick();
     }
     private void funcClick()
     {
         Debug.Log("Click at " + position);
         mainScript.placeTurret(mainScript.currentSelection, position);
+    }
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Reticle"))
+        {
+            hovering = true;
+        }
+    }
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Reticle"))
+        {
+            hovering = false;
+        }
     }
 }

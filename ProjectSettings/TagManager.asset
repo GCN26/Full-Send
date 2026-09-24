@@ -10,6 +10,8 @@ TagManager:
   - EnemyBullet
   - AntiBullet
   - Turret
+  - Hazard
+  - Reticle
   layers:
   - Default
   - TransparentFX
@@ -17,7 +19,7 @@ TagManager:
   - 
   - Water
   - UI
-  - 
+  - Grid
   - 
   - 
   - 

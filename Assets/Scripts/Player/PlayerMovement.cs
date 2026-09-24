@@ -88,7 +88,7 @@ public class PlayerMovement : MonoBehaviour
     public void OnMove(InputAction.CallbackContext moveAction)
     {
         Vector2 moveVector2 = moveAction.ReadValue<Vector2>();
-        movementVector = new(moveVector2.x, moveVector2.y, 0);
+        movementVector = new(Mathf.RoundToInt(moveVector2.x), Mathf.RoundToInt(moveVector2.y), 0);
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -164,7 +164,6 @@ public class PlayerMovement : MonoBehaviour
             transform.position = newMoveVec;
             prevPos = transform.position;
             this.currentPos = new((int)transform.position.x, (int)transform.position.y);
-            Debug.Log("Move Done");
             foreach (TurretBaseClass curretTurret in blackboard.turrets)
             {
                 if (curretTurret.placementState == TurretBaseClass.turretPlacementState.followPlayer)
@@ -209,5 +208,26 @@ public class PlayerMovement : MonoBehaviour
             }
         }
         return true;
+    }
+
+    //DEBUG FUNCTIONS - TEMP
+    public void switchTurret(int type)
+    {
+        turretBuilder.selectTurretType(type);
+    }
+    public void switchToAttackMode()
+    {
+        attackModeToggle(true);
+        buildModeToggle(false);
+    }
+    public void switchToBuildMode()
+    {
+        attackModeToggle(false);
+        buildModeToggle(true);
+    }
+    public void switchAttackWep(int type)
+    {
+        if (type == 0) attackMode.SwitchToAR();
+        else attackMode.SwitchToSniper();
     }
 }
