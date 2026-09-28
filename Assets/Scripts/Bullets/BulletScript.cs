@@ -21,7 +21,7 @@ public class BulletScript : MonoBehaviour
         this.direction = direction;
         this.bulletSpeed = speed;
 
-        bulletRB.AddForce(direction * bulletSpeed, ForceMode2D.Impulse);
+        bulletRB.AddForce(direction.normalized * bulletSpeed, ForceMode2D.Impulse);
     }
     private void OnDestroy()
     {

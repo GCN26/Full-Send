@@ -27,6 +27,7 @@ public class TurretGrapple : TurretBaseClass
         }
         else if (target == null)
         {
+            pullCoroutine = null;
             pullingEnemy = false;
             getFireDir(targetlessDirection.position);
         }

@@ -293,7 +293,7 @@ MonoBehaviour:
   health: 100
   maxHealth: 100
   turretPosition: {x: 0, y: 0}
-  range: 3
+  range: 5
   target: {fileID: 0}
   targetlessDirection: {fileID: 3683298804219786339}
   rateOfFire: 1
@@ -302,7 +302,7 @@ MonoBehaviour:
   cannonPivot: {fileID: 2085703257923185686}
   shootPoint: {fileID: 3195556518012764569}
   bullet: {fileID: 1720223694977178309, guid: 6fea5235ae654704c98778013ef92727, type: 3}
-  bulletSpeed: 5.1
+  bulletSpeed: 7
   bulletDamage: 8
 --- !u!50 &7462449269570505442
 Rigidbody2D:

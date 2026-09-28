@@ -293,7 +293,7 @@ MonoBehaviour:
   health: 100
   maxHealth: 100
   turretPosition: {x: 0, y: 0}
-  range: 7
+  range: 8
   target: {fileID: 0}
   targetlessDirection: {fileID: 3683298804219786339}
   rateOfFire: 1
