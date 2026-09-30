@@ -130,8 +130,6 @@ public class PlayerBuildMode : MonoBehaviour
             }
 
         }
-        //Temp
-        missionManager.playerScrapDisplay.text = "Scrap: " + blackboard.playerScrap;
     }
 
     private TurretBaseClass adjustTurret(TurretBaseClass turret, string name, Vector2Int coords)

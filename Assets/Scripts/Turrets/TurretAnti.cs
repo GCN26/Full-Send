@@ -21,12 +21,13 @@ public class TurretAnti : TurretBaseClass
         base.Update();
         UpdateTargetProjectile();
 
-        if (target != null)
+        if (targetBullet != null)
         {
+            Debug.Log("A");
             getFireDir(targetBullet.position);
             shootTimer += Time.deltaTime;
         }
-        else if (target == null)
+        else if (targetBullet == null)
         {
             getFireDir(targetlessDirection.position);
             shootTimer = 0;

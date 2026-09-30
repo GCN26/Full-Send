@@ -1,4 +1,5 @@
 using System.Security.Cryptography;
+using Unity.Behavior;
 using UnityEngine;
 
 public class EnemyBaseClass : MonoBehaviour
@@ -18,8 +19,17 @@ public class EnemyBaseClass : MonoBehaviour
     private float bulletSpeed;
     public Vector3 direction;
 
+    private BehaviorGraphAgent agent;
+    public Vector3 spawnPos, spawnOffset;
+
+    [SerializeField]
+    private int scrapDrop;
+
     private void OnEnable()
     {
+        agent = GetComponent<BehaviorGraphAgent>();
+        agent.BlackboardReference.SetVariableValue("SpawnMovePos", spawnPos);
+        transform.position = spawnPos + spawnOffset;
     }
     private void Update()
     {
@@ -43,6 +53,7 @@ public class EnemyBaseClass : MonoBehaviour
     private void enemyDeath()
     {
         GlobalBlackboard.blackboard.enemies.Remove(this);
+        GlobalBlackboard.blackboard.spendScrap(-scrapDrop);
         Destroy(gameObject);
         return;
     }

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8439110676904993184}
   - component: {fileID: 4657431963704505272}
   m_Layer: 0
-  m_Name: Group Test Enemy 1x3
+  m_Name: Group Test Enemy 1x3 N
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -99,6 +99,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5884296641079259182, guid: dff5326ab3968044b9472cfcf7cc122d, type: 3}
+      propertyPath: spawnPos.y
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5884296641079259182, guid: dff5326ab3968044b9472cfcf7cc122d, type: 3}
+      propertyPath: spawnOffset.y
+      value: 36
+      objectReference: {fileID: 0}
     - target: {fileID: 7963656989346102388, guid: dff5326ab3968044b9472cfcf7cc122d, type: 3}
       propertyPath: m_Name
       value: Test Enemy
@@ -172,6 +180,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5884296641079259182, guid: dff5326ab3968044b9472cfcf7cc122d, type: 3}
+      propertyPath: spawnPos.x
+      value: -4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5884296641079259182, guid: dff5326ab3968044b9472cfcf7cc122d, type: 3}
+      propertyPath: spawnPos.y
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5884296641079259182, guid: dff5326ab3968044b9472cfcf7cc122d, type: 3}
+      propertyPath: spawnOffset.y
+      value: 36
+      objectReference: {fileID: 0}
     - target: {fileID: 7963656989346102388, guid: dff5326ab3968044b9472cfcf7cc122d, type: 3}
       propertyPath: m_Name
       value: Test Enemy (2)
@@ -244,6 +264,18 @@ PrefabInstance:
     - target: {fileID: 2044491219723718529, guid: dff5326ab3968044b9472cfcf7cc122d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5884296641079259182, guid: dff5326ab3968044b9472cfcf7cc122d, type: 3}
+      propertyPath: spawnPos.x
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5884296641079259182, guid: dff5326ab3968044b9472cfcf7cc122d, type: 3}
+      propertyPath: spawnPos.y
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5884296641079259182, guid: dff5326ab3968044b9472cfcf7cc122d, type: 3}
+      propertyPath: spawnOffset.y
+      value: 36
       objectReference: {fileID: 0}
     - target: {fileID: 7963656989346102388, guid: dff5326ab3968044b9472cfcf7cc122d, type: 3}
       propertyPath: m_Name

@@ -270,6 +270,9 @@ MonoBehaviour:
   bulletDamage: 2
   bulletSpeed: 10
   direction: {x: 0, y: 0, z: 0}
+  spawnPos: {x: 0, y: 0, z: 0}
+  spawnOffset: {x: 0, y: 0, z: 0}
+  scrapDrop: 100
 --- !u!114 &3294461293014035535
 MonoBehaviour:
   m_ObjectHideFlags: 0
