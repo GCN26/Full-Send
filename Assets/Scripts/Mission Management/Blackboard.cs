@@ -17,14 +17,18 @@ public class Blackboard
     [Range(0f, 1f)]
     public float missionProgress;
     /// <summary>
-    /// The Enemy Spawn Triggers array contains decimal values corresponding to the percent completion of a mission that waves of enemies spawn at.
+    /// The Enemy Spawn Triggers array contains values corresponding to the percent completion of a mission that waves of enemies spawn at.
     /// </summary>
-    public float[] enemySpawnTriggers = new float[0];
+    public int[] enemySpawnTriggers = new int[0];
     /// <summary>
-    /// The Safe Area Triggers array contains decimal values corresponding to the percent completion of a mission that safe areas spawn at.
+    /// The Safe Area Triggers array contains values corresponding to the percent completion of a mission that safe areas spawn at.
     /// If a player is engaged in active combat when a safe area is reached, the mission progress stops until all enemies are defeated and the player enters the safe area.
     /// </summary>
-    public float[] safeAreaTriggers = new float[0];
+    public int[] safeAreaTriggers = new int[0];
+    /// <summary>
+    /// The Debris Spawn Triggers array contains values corresponding to the percent completion of a mission that debris will spawn at.
+    /// </summary>
+    public int[] debrisSpawnTriggers = new int[0];
 
     /// <summary>
     /// An array to store all enemies currently on the field.
@@ -41,6 +45,8 @@ public class Blackboard
 
     public GameObject[] allyBullets = new GameObject[0];
     public GameObject[] enemyBullets = new GameObject[0];
+    public GameObject[] debrisBullets = new GameObject[0];
+    public GameObject[] antiTargets = new GameObject[0];
 
     /// <summary>
     /// Play Area Clamps give the boundary coordinates for where the player can move and place turrets.
@@ -63,7 +69,9 @@ public class Blackboard
         enemies.Clear();
         allyBullets = new GameObject[0];
         enemyBullets = new GameObject[0];
-        enemySpawnTriggers = new float[0];
+        enemySpawnTriggers = new int[0];
+        safeAreaTriggers = new int[0];
+        debrisSpawnTriggers = new int[0];
     }
     public void checkForAllyBullets()
     {
@@ -74,6 +82,28 @@ public class Blackboard
     {
         enemyBullets = GameObject.FindGameObjectsWithTag("EnemyBullet");
         enemyBullets = enemyBullets.Where(x => x != null).ToArray();
+        compileAntiTargets();
+    }
+    public void checkForDebris()
+    {
+        debrisBullets = GameObject.FindGameObjectsWithTag("Hazard");
+        debrisBullets = debrisBullets.Where(x => x != null).ToArray();
+        compileAntiTargets();
+    }
+    public void compileAntiTargets()
+    {
+        antiTargets = new GameObject[enemyBullets.Length+debrisBullets.Length];
+        for(int i = 0; i < enemyBullets.Length; i++)
+        {
+            antiTargets[i] = enemyBullets[i];
+        }
+        if (debrisBullets.Length > 0)
+        {
+            for (int j = enemyBullets.Length; j < antiTargets.Length; j++)
+            {
+                antiTargets[j] = debrisBullets[j - enemyBullets.Length];
+            }
+        }
     }
     public bool spendScrap(int scrap)
     {

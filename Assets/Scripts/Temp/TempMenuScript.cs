@@ -1,4 +1,6 @@
+using Unity.VectorGraphics;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class TempMenuScript : MonoBehaviour
@@ -15,7 +17,7 @@ public class TempMenuScript : MonoBehaviour
 
     private void Start()
     {
-        //startButton.Select();
+        startButton.Select();
         //Time.timeScale = 0;
         //mainMenuOpen = true;
     }
@@ -48,5 +50,10 @@ public class TempMenuScript : MonoBehaviour
     public void quitGame()
     {
         Application.Quit();
+    }
+    public void goToMenu()
+    {
+        Time.timeScale = 1;
+        SceneManager.LoadScene("MainMenu");
     }
 }

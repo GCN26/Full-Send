@@ -104,4 +104,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31d1ef5b20c79674c8fcbaaa9df6a75c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawnIndicator
-  timeToDelete: 1
+  timeToDelete: 2

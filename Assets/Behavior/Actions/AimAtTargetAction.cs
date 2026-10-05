@@ -14,6 +14,7 @@ public partial class AimAtTargetAction : Action
     [SerializeReference] public BlackboardVariable<Transform> Arm;
     [SerializeReference] public BlackboardVariable<Transform> Target;
     [SerializeReference] public BlackboardVariable<Vector3> direction;
+    [SerializeReference] public BlackboardVariable<EnemyBaseClass> SelfEnemy;
     private float angle;
 
     protected override Status OnStart()
@@ -32,10 +33,7 @@ public partial class AimAtTargetAction : Action
     }
     protected void RotateToFace()
     {
-        var heading = Target.Value.position - Self.Value.transform.position;
-        direction.Value = heading / heading.magnitude;
-        angle = Vector3.Angle(direction.Value, Vector3.up) * -(heading.x / Mathf.Abs(heading.x));
-        Arm.Value.localEulerAngles = new(0, 0, angle);
+        SelfEnemy.Value.pointPos = Target.Value.position;
     }
 }
 

@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 8545909037820647112}
   - component: {fileID: -8836946435104232909}
   - component: {fileID: -1272946384849687126}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Turret Base
   m_TagString: Turret
   m_Icon: {fileID: 0}

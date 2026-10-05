@@ -13,6 +13,7 @@ public class MissionLoader : MonoBehaviour
     public TextMeshProUGUI missionName;
     public TextMeshProUGUI missionDifficulty;
     public TextMeshProUGUI missionSpeed;
+    public TextMeshProUGUI missionScrap;
     public Image startPlanet;
     public Image endPlanet;
 
@@ -40,6 +41,7 @@ public class MissionLoader : MonoBehaviour
         missionName.text = selectedMission.name;
         missionDifficulty.text = "Difficulty: " + selectedMission.difficulty;
         missionSpeed.text = "Mission Speed: " + selectedMission.timeMultiplier;
+        missionScrap.text = "Intial Scrap #: " + selectedMission.baseScrap;
         if (ColorUtility.TryParseHtmlString(selectedMission.startPlanetHex, out Color s))
         {
             startPlanet.color = s;
@@ -60,14 +62,16 @@ public class MissionLoader : MonoBehaviour
 public class Mission
 {
     public string name;
-    public float[] enemySpawns;
-    public float[] safePoints;
+    public int[] enemySpawns;
+    public int[] safePoints;
     public float timeMultiplier;
     public string startPlanetHex;
     public string endPlanetHex;
     public string difficulty;
+    public int baseScrap;
+    public int[] debrisSpawns;
 
-    public Mission(string name, float[] enemySpawns, float[] safePoints, float timeMultiplier, string startPlanetHex, string endPlanetHex, string difficulty)
+    public Mission(string name, int[] enemySpawns, int[] safePoints, float timeMultiplier, string startPlanetHex, string endPlanetHex, string difficulty, int baseScrap)
     {
         this.name = name;
         this.enemySpawns = enemySpawns;
@@ -76,5 +80,6 @@ public class Mission
         this.startPlanetHex = startPlanetHex;
         this.endPlanetHex = endPlanetHex;
         this.difficulty = difficulty;
+        this.baseScrap = baseScrap;
     }
 }

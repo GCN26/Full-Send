@@ -1,17 +1,22 @@
 using System;
 using Unity.Behavior;
-using UnityEngine;
-using Action = Unity.Behavior.Action;
+using Unity.Burst.Intrinsics;
 using Unity.Properties;
+using UnityEngine;
+using static UnityEngine.GraphicsBuffer;
+using Action = Unity.Behavior.Action;
 
 [Serializable, GeneratePropertyBag]
 [NodeDescription(name: "MoveToPos", story: "Moves [Agent] to [Pos] at [Speed] because the normal function is borked", category: "Action", id: "79e3bde2621f76e9dfdd8a4e3c514ade")]
 public partial class MoveToPosAction : Action
 {
     [SerializeReference] public BlackboardVariable<GameObject> Agent;
+    [SerializeReference] public BlackboardVariable<Transform> Arm;
     [SerializeReference] public BlackboardVariable<Vector3> Pos;
     [SerializeReference] public BlackboardVariable<float> Speed;
-    public float minDist = .25f;
+    [SerializeReference] public BlackboardVariable<EnemyBaseClass> SelfEnemy;
+    private float angle;
+    public float minDist = 1.75f;
 
     protected override Status OnStart()
     {
@@ -20,6 +25,7 @@ public partial class MoveToPosAction : Action
 
     protected override Status OnUpdate()
     {
+        SelfEnemy.Value.movePointPos = Pos.Value;
         Vector3 Direction = Pos.Value - Agent.Value.transform.position;
         if (Mathf.Abs(Direction.x) < minDist) Direction.x = 0;
         if (Mathf.Abs(Direction.y) < minDist) Direction.y = 0;

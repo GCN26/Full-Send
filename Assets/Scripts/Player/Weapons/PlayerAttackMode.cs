@@ -38,19 +38,11 @@ public class PlayerAttackMode : MonoBehaviour
         //Slow down turing speed
         var heading = reticle.transform.position - player.playerObject.transform.position;
         direction = heading / heading.magnitude;
-        if (heading.x != 0)
-        {
-            angle = Vector3.Angle(direction, Vector3.up) * -(heading.x / Mathf.Abs(heading.x));
-        }
-        else if(heading.y > 0)
-        {
-            angle = Vector3.Angle(direction, Vector3.up);
-        }
-        else if (heading.y < 0)
-        {
-            angle = Vector3.Angle(direction*-1, Vector3.up);
-        }
-        cannonPivot.transform.localEulerAngles = new(0, 0, angle);
+
+        if (heading.x != 0) angle = Vector3.Angle(direction, Vector3.up) * -(heading.x / Mathf.Abs(heading.x));
+        else if (heading.y != 0) angle = Vector3.Angle(direction, Vector3.up) * -(heading.y / Mathf.Abs(heading.y));
+        else angle = Vector3.Angle(direction, Vector3.right);
+            cannonPivot.transform.localEulerAngles = new(0, 0, angle);
     }
     public void OnFire(InputAction.CallbackContext fireAction)
     {

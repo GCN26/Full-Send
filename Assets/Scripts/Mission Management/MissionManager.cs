@@ -1,8 +1,9 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Threading;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using System.Collections.Generic;
-using System.Collections;
 
 public class MissionManager : MonoBehaviour
 {
@@ -11,15 +12,21 @@ public class MissionManager : MonoBehaviour
     private int progress;
     public float missionTimeMultiplier = 1;
 
-    private int enemySpawnNumber;
-    private int safeAreaNumber;
-
+    //Indexes to keep track of spawns/triggers as mission progresses
+    private int enemySpawnIndex;
+    private int safeAreaIndex;
+    private int debrisSpawnIndex;
+    //Boolean to prevent multiple spawns on the same mission percent
     private bool spawnTrigger;
 
     public List<EnemyBaseClass> enemies;
-    public EnemySpawnIndicator enemyIndicator;
+    [SerializeField]
+    private EnemySpawnIndicator enemyIndicator, debrisIndicator;
+    //Temp - Change this eventually to always instantiate in center with different setups
     public Vector2[] enemySpawnPositions;
     public PrefabSpawnScript enemySpawnGroupN, enemySpawnGroupE, enemySpawnGroupS, enemySpawnGroupW;
+
+    public DebrisScript debrisPrefab;
 
     public Mission currentMission;
     public bool missionActive;
@@ -69,20 +76,31 @@ public class MissionManager : MonoBehaviour
         progress = Mathf.Min((int)(blackboard.missionProgress * 100),100);
         missionProgressBar.value = blackboard.missionProgress;
 
-        if ((int)(blackboard.safeAreaTriggers[safeAreaNumber]*100) == progress && !spawnTrigger)
+        bool safeAreaBounds = blackboard.safeAreaTriggers.Length > safeAreaIndex;
+        bool enemySpawnBounds = blackboard.enemySpawnTriggers.Length > enemySpawnIndex;
+        bool debrisSpawnBounds = blackboard.debrisSpawnTriggers.Length > debrisSpawnIndex;
+
+        if (safeAreaBounds && blackboard.safeAreaTriggers[safeAreaIndex] == progress && !spawnTrigger)
         {
             spawnTrigger = true;
             openSafeAreaMenu();
             Debug.Log("Safe Area");
         }
-        else if ((int)(blackboard.enemySpawnTriggers[enemySpawnNumber]*100) == progress && !spawnTrigger)
+        else if (enemySpawnBounds && blackboard.enemySpawnTriggers[enemySpawnIndex] == progress && !spawnTrigger)
         {
             spawnTrigger = true;
-            enemySpawnNumber++;
+            enemySpawnIndex++;
             Debug.Log("Spawn Enemy");
             addEnemies();
         }
-        else if((int)blackboard.enemySpawnTriggers[enemySpawnNumber] * 100 != progress && (int)(blackboard.safeAreaTriggers[safeAreaNumber] * 100) != progress)
+        else if (debrisSpawnBounds && blackboard.debrisSpawnTriggers[debrisSpawnIndex] == progress && !spawnTrigger)
+        {
+            spawnTrigger = true;
+            debrisSpawnIndex++;
+            Debug.Log("Spawn Debris");
+            addDebris();
+        }
+        else
         {
             spawnTrigger = false;
         }
@@ -91,6 +109,24 @@ public class MissionManager : MonoBehaviour
     public void addEnemies()
     {
         StartCoroutine(enemySpawnCo(1));
+    }
+    public void addDebris()
+    {
+        int randomPos = Random.Range(-8, 8);
+        int sign = 1;
+        if (randomPos != 0)
+        {
+            sign = randomPos / Mathf.Abs(randomPos);
+        }
+
+        float randomAngle = Random.Range(80, 100);
+        //randomAngle *= -sign;
+
+        EnemySpawnIndicator indicator = Instantiate(debrisIndicator, new Vector3(11.5f, randomPos,0), Quaternion.identity);
+
+        DebrisScript deb = Instantiate(debrisPrefab,new Vector3(50,randomPos,0), Quaternion.identity);
+        blackboard.checkForDebris();
+        deb.launchDebris(10, 90);
     }
     IEnumerator enemySpawnCo(float warningTime)
     {
@@ -122,18 +158,10 @@ public class MissionManager : MonoBehaviour
         blackboard.enemies = enemies;
         yield break;
     }
-    public void changeMission()
-    {
-        blackboard.missionProgress = 0;
-
-        //Temp
-        missionNameDisplay.text = "Current Mission: " + currentMission.name;
-    }
-
     public void openSafeAreaMenu()
     {
         safeAreaCloseButton.Select();
-        safeAreaNumber++;
+        safeAreaIndex++;
         safeAreaMenu.SetActive(true);
         prevTimeScale = Time.timeScale;
         Time.timeScale = 0;
@@ -147,15 +175,20 @@ public class MissionManager : MonoBehaviour
     public void loadMission(Mission mission)
     {
         spawnTrigger = false;
-        missionActive = true;
 
         currentMission = mission;
         blackboard.reset();
 
-        safeAreaNumber = 0;
-        enemySpawnNumber = 0;
+        safeAreaIndex = 0;
+        enemySpawnIndex = 0;
         blackboard.enemySpawnTriggers = currentMission.enemySpawns;
+        System.Array.Sort(blackboard.enemySpawnTriggers);
         blackboard.safeAreaTriggers = currentMission.safePoints;
+        System.Array.Sort(blackboard.safeAreaTriggers);
+        blackboard.debrisSpawnTriggers = currentMission.debrisSpawns;
+        System.Array.Sort(blackboard.debrisSpawnTriggers);
+        blackboard.playerScrap = currentMission.baseScrap;
+
         missionTimeMultiplier = currentMission.timeMultiplier;
         if(ColorUtility.TryParseHtmlString(currentMission.startPlanetHex, out Color s))
         {
@@ -165,5 +198,23 @@ public class MissionManager : MonoBehaviour
         {
             planetEnd.planetSprite.color = e;
         }
+        missionActive = true;
+        missionNameDisplay.text = "Current Mission: " + currentMission.name;
+    }
+    //When player dies
+    public void stopMission()
+    {
+        StartCoroutine(slowMission());
+    }
+    IEnumerator slowMission()
+    {
+        float timer = 1;
+        while (timer > 0)
+        {
+            timer -= Time.unscaledDeltaTime;
+            Time.timeScale = timer;
+            yield return null;
+        }
+        timer = 0;
     }
 }

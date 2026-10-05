@@ -8,13 +8,20 @@ public class DebrisScript : MonoBehaviour
     private float startingAngle;
     [SerializeField]
     private float speed;
+    [SerializeField]
+    private float hp;
 
-    void Start()
+    void OnEnable()
     {
-        launchDebris();
+        launchDebris(speed, startingAngle);
     }
-    private void launchDebris()
+    public void launchDebris(float speed, float startingAngle)
     {
+        GlobalBlackboard.blackboard.checkForDebris();
         rb.AddForce(new Vector2(Mathf.Sin(startingAngle)*-1, Mathf.Cos(startingAngle))*speed,ForceMode2D.Impulse);
+    }
+    private void OnDestroy()
+    {
+        GlobalBlackboard.blackboard.checkForDebris();
     }
 }

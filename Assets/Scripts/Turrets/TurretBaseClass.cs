@@ -84,6 +84,10 @@ public class TurretBaseClass : MonoBehaviour
                 Destroy(bullet.gameObject);
             }
         }
+        else if (collision.CompareTag("Hazard"))
+        {
+            TakeDamage(maxHealth/2);
+        }
     }
     //Function will execute when turret's health is below or at zero.
     protected virtual void turretDeath()

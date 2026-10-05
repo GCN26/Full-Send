@@ -59,7 +59,7 @@ public class TurretAnti : TurretBaseClass
     {
         float shortestDistance = Mathf.Infinity;
         GameObject nearestEnemy = null;
-        foreach (GameObject bullet in GlobalBlackboard.blackboard.enemyBullets)
+        foreach (GameObject bullet in GlobalBlackboard.blackboard.antiTargets)
         {
             float distanceToEnemy = Vector3.Distance(transform.position, bullet.transform.position);
             if (distanceToEnemy < shortestDistance)

@@ -2,6 +2,7 @@ using System;
 using Unity.Behavior;
 using Unity.Properties;
 using UnityEngine;
+using static UnityEditor.PlayerSettings;
 using Action = Unity.Behavior.Action;
 
 [Serializable, GeneratePropertyBag]
@@ -11,6 +12,8 @@ public partial class MoveAroundTargetAction : Action
     [SerializeReference] public BlackboardVariable<GameObject> Self;
     [SerializeReference] public BlackboardVariable<GameObject> TargetTurret;
     [SerializeReference] public BlackboardVariable<float> speed;
+    [SerializeReference] public BlackboardVariable<GameObject> shipSprite;
+    [SerializeReference] public BlackboardVariable<EnemyBaseClass> SelfEnemy;
     public float minDist = .25f;
 
     protected override Status OnStart()
@@ -21,6 +24,7 @@ public partial class MoveAroundTargetAction : Action
     protected override Status OnUpdate()
     {
         moveTowards();
+
         return Status.Success;
     }
 
@@ -35,5 +39,6 @@ public partial class MoveAroundTargetAction : Action
         if (Mathf.Abs(Direction.y) < minDist) Direction.y = 0;
         Direction.Normalize();
         Self.Value.transform.position += Direction * speed * Time.deltaTime;
+        SelfEnemy.Value.movePointPos = TargetTurret.Value.transform.position;
     }
 }
