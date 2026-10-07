@@ -195,5 +195,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DebrisScript
   rb: {fileID: 1303613842789349870}
   startingAngle: 45
-  speed: 10
-  hp: 0
+  speed: 7
+  health: 15

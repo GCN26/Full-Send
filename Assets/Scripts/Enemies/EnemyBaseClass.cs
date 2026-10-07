@@ -99,7 +99,7 @@ public class EnemyBaseClass : MonoBehaviour
         float angle = 0;
         if(heading.x != 0) angle = Vector3.Angle(pointDirection, Vector3.up) * -(heading.x / Mathf.Abs(heading.x));
         else if (heading.y != 0) angle = Vector3.Angle(pointDirection, Vector3.up) * -(heading.y / Mathf.Abs(heading.y));
-        else angle = Vector3.Angle(direction, Vector3.right);
+        else angle = Vector3.Angle(pointDirection, Vector3.right);
         obj.localEulerAngles = new(0, 0, angle);
     }
     public void rotateObjectToFaceTransform(Transform tr,GameObject go)

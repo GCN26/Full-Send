@@ -108,6 +108,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0491b0ad5be8d8c44891491283eee76d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EscortBaseClass
+  turretIndex: 0
   placementState: 0
   health: 50
   maxHealth: 50
@@ -118,6 +119,7 @@ MonoBehaviour:
   rateOfFire: 1
   shootTimer: 0
   fireCooldown: 0
+  explosion: {fileID: 8802863180094645589, guid: c58b4c18056b68247abc9c29dece98b2, type: 3}
 --- !u!222 &8545909037820647112
 CanvasRenderer:
   m_ObjectHideFlags: 0

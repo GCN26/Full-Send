@@ -24,13 +24,13 @@
         },
         {
             "name": "Test",
-            "enemySpawns": [ 1, 20, 30, 40 ],
+            "enemySpawns": [ ],
             "safePoints": [ 50 ],
-            "debrisSpawns": [ ],
+            "debrisSpawns": [ 1, 11, 21 ],
             "timeMultiplier": 1.55,
             "startPlanetHex": "#0000FF",
             "endPlanetHex": "#808080",
-            "difficulty": "AA",
+            "difficulty": "None",
             "baseScrap": 5000
         },
         {

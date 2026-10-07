@@ -23,7 +23,6 @@ public class TurretAnti : TurretBaseClass
 
         if (targetBullet != null)
         {
-            Debug.Log("A");
             getFireDir(targetBullet.position);
             shootTimer += Time.deltaTime;
         }
@@ -52,7 +51,9 @@ public class TurretAnti : TurretBaseClass
         GameObject bulletGO = Instantiate(bullet, shootPoint.transform.position, shootPoint.transform.rotation);
 
         BulletAntiProjectile shotBullet = bulletGO.GetComponent<BulletAntiProjectile>();
-        shotBullet.shootBullet(BulletScript.bulletTeam.Player, bulletDamage, direction, bulletSpeed);
+        float spd = bulletSpeed;
+        if (targetBullet.CompareTag("Hazard")) spd *= 2;
+        shotBullet.shootBullet(BulletScript.bulletTeam.Player, bulletDamage, direction, spd);
         shotBullet.target = targetBullet;
     }
     public void UpdateTargetProjectile()

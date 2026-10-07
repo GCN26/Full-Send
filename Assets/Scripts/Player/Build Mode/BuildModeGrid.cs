@@ -34,7 +34,6 @@ public class BuildModeGrid : MonoBehaviour
     }
     private void funcClick()
     {
-        Debug.Log("Click at " + position);
         mainScript.placeTurret(mainScript.currentSelection, position);
     }
     private void OnTriggerEnter2D(Collider2D collision)

@@ -209,6 +209,7 @@ public class MissionManager : MonoBehaviour
     IEnumerator slowMission()
     {
         float timer = 1;
+        prevTimeScale = Time.timeScale;
         while (timer > 0)
         {
             timer -= Time.unscaledDeltaTime;
@@ -216,5 +217,10 @@ public class MissionManager : MonoBehaviour
             yield return null;
         }
         timer = 0;
+    }
+    private void OnDestroy()
+    {
+        //should probably use prevTimeScale but I don't want to mess anything up with menus rn
+        Time.timeScale = 1;
     }
 }

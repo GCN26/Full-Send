@@ -114,4 +114,11 @@ public class Blackboard
         }
         return false;
     }
+    public void indexTurrets()
+    {
+        for(int i = 0; i < turrets.Count; i++)
+        {
+            turrets[i].turretIndex = i;
+        }
+    }
 }

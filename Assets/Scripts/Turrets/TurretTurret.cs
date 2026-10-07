@@ -43,7 +43,10 @@ public class TurretTurret : TurretBaseClass
     {
         var heading = targetPos - this.transform.position;
         direction = heading / heading.magnitude;
-        angle = Vector3.Angle(direction, Vector3.up) * -(heading.x / Mathf.Abs(heading.x));
+        float angle;
+        if (heading.x != 0) angle = Vector3.Angle(direction, Vector3.up) * -(heading.x / Mathf.Abs(heading.x));
+        else if (heading.y != 0) angle = Vector3.Angle(direction, Vector3.up) * -(heading.y / Mathf.Abs(heading.y));
+        else angle = Vector3.Angle(direction, Vector3.right);
         cannonPivot.transform.localEulerAngles = new(0, 0, angle);
     }
     IEnumerator changeTargetFireDir(Vector3 targetPos)
@@ -73,5 +76,10 @@ public class TurretTurret : TurretBaseClass
 
         BulletScript shotBullet = bulletGO.GetComponent<BulletScript>();
         shotBullet.shootBullet(BulletScript.bulletTeam.Player, bulletDamage, direction, bulletSpeed);
+    }
+
+    public void upgradeDamage(int addDmg)
+    {
+        bulletDamage += addDmg;
     }
 }

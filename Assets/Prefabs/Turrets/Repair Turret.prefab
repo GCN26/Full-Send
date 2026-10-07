@@ -428,6 +428,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b28e77123f2ccc4eba64e465706518d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EscortRepair
+  turretIndex: 0
   placementState: 0
   health: 50
   maxHealth: 50
@@ -438,6 +439,7 @@ MonoBehaviour:
   rateOfFire: 1
   shootTimer: 0
   fireCooldown: 0
+  explosion: {fileID: 8802863180094645589, guid: c58b4c18056b68247abc9c29dece98b2, type: 3}
   healAmount: 10
   turretHealTargets: []
 --- !u!50 &-7721836488039388396
