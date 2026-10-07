@@ -4,11 +4,13 @@ using UnityEngine;
 
 public class MapNode : MonoBehaviour
 {
+    public int nodeId;
     public Vector2 nodePosition;
     public int noOfConnections;
-    public int maxConnections;
+    public int minConnections,maxConnections;
     public List<MapNode> availableConnections;
     public List<MapNode> connectedNodes;
+    public List<LineRenderer> connectedLines;
     [SerializeField] private MissionSelectProcGen manager;
 
     void Start()
@@ -21,7 +23,7 @@ public class MapNode : MonoBehaviour
         if(manager == null) manager = GameObject.FindFirstObjectByType<MissionSelectProcGen>();
         if (noOfConnections < maxConnections)
         {
-            for (int i = 0; i < Random.Range(1, maxConnections); i++)
+            for (int i = 0; i < Random.Range(minConnections, maxConnections); i++)
             {
                 if (availableConnections.Count > 0)
                 {
@@ -31,14 +33,26 @@ public class MapNode : MonoBehaviour
                     if (currentNode.noOfConnections < currentNode.maxConnections)
                     {
                         connectedNodes.Add(currentNode);
+                        currentNode.nodeId = manager.currentNodeId;
+                        currentNode.transform.SetSiblingIndex(currentNode.nodeId);
+                        manager.currentNodeId++;
+                        currentNode.gameObject.name = currentNode.nodeId.ToString();
                         currentNode.connectedNodes.Add(this);
                         if (currentNode.availableConnections.Contains(this)) currentNode.availableConnections.Remove(this);
                         currentNode.noOfConnections++;
                         availableConnections.Remove(currentNode);
                         noOfConnections++;
+
+                        //Create line between nodes and save information about it
                         LineRenderer newLine = Instantiate(manager.linePrefab);
+                        newLine.gameObject.name = "Line " + nodeId + " -> " + currentNode.nodeId;
+
                         newLine.SetPosition(0, transform.position);
                         newLine.SetPosition(1, currentNode.transform.position);
+
+                        newLine.transform.parent = this.transform;
+                        connectedLines.Add(newLine);
+
                         currentNode.FindNodeConnections();
                     }
                 }

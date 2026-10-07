@@ -1,5 +1,5 @@
-using NUnit.Framework;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class MissionSelectProcGen : MonoBehaviour
@@ -10,20 +10,35 @@ public class MissionSelectProcGen : MonoBehaviour
     public List<MapNode> nodeList;
     public MapNode[] startingNodes;
 
-    public NodeGenColTest nodeGroupPrefab;
+    public NodeGenColTest[] nodeGroupPrefabs;
     public NodeGenColTest nodeGroupStart;
-    [SerializeField] private Canvas canvas;
     [SerializeField] private LayerMask overlapLayerMask,sideCheckLayerMask;
+    [SerializeField] private int idLimit = 5;
+    public int currentNodeId;
+    [SerializeField] private int seed;
 
     void Start()
     {
-        GenerateMap();
+        if (seed == -1) seed = Random.Range(0, 100000);
+        GenerateMap(seed);
     }
-    private void GenerateMap()
+    private void GenerateMap(int seed = 1)
     {
+        //Sets seed to specified seed
+        Random.InitState(seed);
+        Debug.Log(seed);
+
+        //Reset Node List
+        nodeList.Clear();
+        for (int i = 0; i < startingNodes.Length; i++)
+        {
+            nodeList.Add(startingNodes[i]);
+        }
+        currentNodeId = 2;
+
         for (int i = 0; i < 4; i++)
         {
-            spawnTile(nodeGroupStart, i);
+            spawnTile(nodeGroupStart, i,0);
         }
         foreach (MapNode node in startingNodes)
         {
@@ -31,22 +46,24 @@ public class MissionSelectProcGen : MonoBehaviour
         }
         foreach (MapNode node in nodeList)
         {
-            if(node.connectedNodes.Count == 0)
-            {
-                Destroy(node.gameObject);
-            }
+            if (node.connectedNodes.Count == 0) Destroy(node.gameObject);
+        }
+        nodeList = nodeList.Where(x => x != null).ToList();
+
+        //With connections done, we unparent all nodes from tiles
+        foreach(MapNode node in nodeList)
+        {
+            node.transform.parent = this.transform;
+            node.transform.SetSiblingIndex(node.nodeId);
+        }
+        NodeGenColTest[] tiles = FindObjectsByType<NodeGenColTest>(sortMode:FindObjectsSortMode.None);
+        foreach(NodeGenColTest tile in tiles)
+        {
+            Destroy(tile.gameObject);
         }
 
-        //foreach (MapNode node in nodeList)
-        //{
-        //    node.FindNodeConnections();
-        //    foreach (MapNode node2 in node.connectedNodes)
-        //    {
-        //        LineRenderer newLine = Instantiate(linePrefab);
-        //        newLine.SetPosition(0, node.nodePosition);
-        //        newLine.SetPosition(1, node2.nodePosition);
-        //    }
-        //}
+        //Resets seed to system clock seed
+        Random.InitState((int)System.DateTime.Now.Ticks);
     }
     private bool CheckCollisions(NodeGenColTest connectingTo, NodeGenColTest newPiece)
     {
@@ -59,10 +76,10 @@ public class MissionSelectProcGen : MonoBehaviour
         Debug.Log(collisions.Length);
         if(collisions.Length > 0)
         {
-            foreach(Collider2D collision in collisions)
-            {
-                Debug.Log("Name of Col: " + collision.gameObject.name);
-            }
+            //foreach(Collider2D collision in collisions)
+            //{
+            //    Debug.Log("Name of Col: " + collision.gameObject.name);
+            //}
         }
 
         return collisions.Length > 0;
@@ -90,30 +107,40 @@ public class MissionSelectProcGen : MonoBehaviour
             //newLine.SetPosition(1, colGen.sides[index].node.transform.position);
         }
     }
-    public void spawnTile(NodeGenColTest from, int index)
+    public void spawnTile(NodeGenColTest from, int index, int id)
     {
         if (from.sides[index].inUse == false)
         {
             Transform spawnEdge = from.sides[index].edge;
-            NodeGenColTest newGroup = Instantiate(nodeGroupPrefab, parent: canvas.transform, position: spawnEdge.transform.position, rotation: Quaternion.identity);
-            if (CheckCollisions(nodeGroupStart, newGroup)) Destroy(newGroup.gameObject);
+            NodeGenColTest newGroup = Instantiate(nodeGroupPrefabs[Random.Range(0,nodeGroupPrefabs.Length)], parent:this.transform, position: spawnEdge.transform.position, rotation: Quaternion.identity);
+            bool checkCol = CheckCollisions(from, newGroup);
+            for (int i = 0; i < newGroup.allNodes.Length; i++)
+            {
+                if (!nodeList.Contains(newGroup.allNodes[i])) nodeList.Add(newGroup.allNodes[i]);
+            }
+            if (checkCol)
+            {
+                for (int i = 0; i < newGroup.allNodes.Length; i++)
+                {
+                    if (nodeList.Contains(newGroup.allNodes[i])) nodeList.Remove(newGroup.allNodes[i]);
+                }
+                Destroy(newGroup.gameObject);
+                return;
+            }
             from.sides[index].inUse = true;
             newGroup.sides[(index + 2) % 4].inUse = true;
+            newGroup.spawnId = id + 1;
 
-            for(int i = 0; i < 4; i++)
-            {
-                if (!nodeList.Contains(newGroup.sides[i].node)) nodeList.Add(newGroup.sides[i].node);
-            }
 
             CheckSideCollisions(newGroup);
             //NOTE Figure out stuff for limiting size of map
-            //if (Mathf.Abs(newGroup.transform.position.x) < 5000 && Mathf.Abs(newGroup.transform.position.y) < 5000)
-            //{
-            //    for (int j = 0; j < 4; j++)
-            //    {
-            //        spawnTile(newGroup, j);
-            //    }
-            //}
+            if (newGroup.spawnId < idLimit && !checkCol)
+            {
+                for (int j = 0; j < 4; j++)
+                {
+                    if(!newGroup.sides[j].inUse) spawnTile(newGroup, j,id+1);
+                }
+            }
         }
     }
 }

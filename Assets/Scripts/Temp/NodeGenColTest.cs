@@ -12,9 +12,11 @@ public class NodeGenColTest : MonoBehaviour
     }
 
     public int spawnId;
+    public int typeId;
     public Collider2D colliderCheck;
     // 0 = N, 1 = E, 2 = S, 3 = W
     public tileSide[] sides;
+    public MapNode[] allNodes;
 
     private void Start()
     {
