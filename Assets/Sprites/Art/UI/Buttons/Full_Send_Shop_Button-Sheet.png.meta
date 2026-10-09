@@ -1,0 +1,442 @@
+fileFormatVersion: 2
+guid: 921486d88c8dae54db061a8b2f9ec94e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2008402804405077422
+    second: Full_Send_Shop_Button-Sheet_0
+  - first:
+      213: 946165972428144820
+    second: Full_Send_Shop_Button-Sheet_1
+  - first:
+      213: -7900922604815274221
+    second: Full_Send_Shop_Button-Sheet_2
+  - first:
+      213: 3242980435426920763
+    second: Full_Send_Shop_Button-Sheet_3
+  - first:
+      213: 388628277863730543
+    second: Full_Send_Shop_Button-Sheet_4
+  - first:
+      213: 7224940607864063448
+    second: Full_Send_Shop_Button-Sheet_5
+  - first:
+      213: 7097151560820392859
+    second: Full_Send_Shop_Button-Sheet_6
+  - first:
+      213: -883902494967417067
+    second: Full_Send_Shop_Button-Sheet_7
+  - first:
+      213: 1655233797391659912
+    second: Full_Send_Shop_Button-Sheet_8
+  - first:
+      213: -5594289831834438227
+    second: Full_Send_Shop_Button-Sheet_9
+  - first:
+      213: -1392762979592472946
+    second: Full_Send_Shop_Button-Sheet_10
+  - first:
+      213: -368256457356845335
+    second: Full_Send_Shop_Button-Sheet_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 256
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Full_Send_Shop_Button-Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 18
+        width: 62
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25a79855a48b024e0800000000000000
+      internalID: -2008402804405077422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Shop_Button-Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 18
+        width: 62
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b0442d50f4712d00800000000000000
+      internalID: 946165972428144820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Shop_Button-Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 18
+        width: 62
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31fa12670c84a5290800000000000000
+      internalID: -7900922604815274221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Shop_Button-Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 18
+        width: 62
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b39c9232681610d20800000000000000
+      internalID: 3242980435426920763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Shop_Button-Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 18
+        width: 62
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6d4db31c5fa46500800000000000000
+      internalID: 388628277863730543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Shop_Button-Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 18
+        width: 62
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d548071435244460800000000000000
+      internalID: 7224940607864063448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Shop_Button-Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 18
+        width: 62
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b930fc30eb52e7260800000000000000
+      internalID: 7097151560820392859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Shop_Button-Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 18
+        width: 62
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 517b26b2d5fbbb3f0800000000000000
+      internalID: -883902494967417067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Shop_Button-Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 18
+        width: 62
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88330c17e5298f610800000000000000
+      internalID: 1655233797391659912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Shop_Button-Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 18
+        width: 62
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da5bdeaa9071d52b0800000000000000
+      internalID: -5594289831834438227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Shop_Button-Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 18
+        width: 62
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8673110379ebace0800000000000000
+      internalID: -1392762979592472946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Shop_Button-Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 18
+        width: 62
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ee500104b0b3eaf0800000000000000
+      internalID: -368256457356845335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Full_Send_Shop_Button-Sheet_0: -2008402804405077422
+      Full_Send_Shop_Button-Sheet_1: 946165972428144820
+      Full_Send_Shop_Button-Sheet_10: -1392762979592472946
+      Full_Send_Shop_Button-Sheet_11: -368256457356845335
+      Full_Send_Shop_Button-Sheet_2: -7900922604815274221
+      Full_Send_Shop_Button-Sheet_3: 3242980435426920763
+      Full_Send_Shop_Button-Sheet_4: 388628277863730543
+      Full_Send_Shop_Button-Sheet_5: 7224940607864063448
+      Full_Send_Shop_Button-Sheet_6: 7097151560820392859
+      Full_Send_Shop_Button-Sheet_7: -883902494967417067
+      Full_Send_Shop_Button-Sheet_8: 1655233797391659912
+      Full_Send_Shop_Button-Sheet_9: -5594289831834438227
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

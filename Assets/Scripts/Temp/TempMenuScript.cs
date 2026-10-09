@@ -5,6 +5,7 @@ using UnityEngine.UI;
 
 public class TempMenuScript : MonoBehaviour
 {
+    //NOTE - Move to mission manager
     public GameObject[] pauseObjects;
     public GameObject mainMenu;
     public PlayerMovement player;

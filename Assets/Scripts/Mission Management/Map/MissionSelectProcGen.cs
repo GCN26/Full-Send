@@ -12,8 +12,8 @@ public class MissionSelectProcGen : MonoBehaviour
     public List<MapNode> nodeList;
     public MapNode[] startingNodes;
 
-    public NodeGenColTest[] nodeGroupPrefabs;
-    public NodeGenColTest nodeGroupStart;
+    public NodeGenCol[] nodeGroupPrefabs;
+    public NodeGenCol nodeGroupStart;
     [SerializeField] private LayerMask overlapLayerMask,sideCheckLayerMask;
     [SerializeField] private int idLimit = 5;
     public int currentNodeId;
@@ -41,9 +41,13 @@ public class MissionSelectProcGen : MonoBehaviour
     }
     private void Update()
     {
-        if(cam.transform.position != cameraTarget)
+        if(((Vector2)cameraTarget - (Vector2)cam.transform.position).sqrMagnitude > Mathf.Epsilon)
         {
             cam.transform.position = Vector3.Lerp(cam.transform.position, cameraTarget, Time.timeScale*vectorLerpSpeed);
+        }
+        else
+        {
+            cam.transform.position = cameraTarget;
         }
     }
     private void GenerateMap(int seed = 1)
@@ -79,13 +83,13 @@ public class MissionSelectProcGen : MonoBehaviour
         {
             node.transform.parent = this.transform;
         }
-        NodeGenColTest[] tiles = FindObjectsByType<NodeGenColTest>(sortMode:FindObjectsSortMode.None);
-        foreach(NodeGenColTest tile in tiles)
+        NodeGenCol[] tiles = FindObjectsByType<NodeGenCol>(sortMode:FindObjectsSortMode.None);
+        foreach(NodeGenCol tile in tiles)
         {
             Destroy(tile.gameObject);
         }
     }
-    private bool CheckCollisions(NodeGenColTest connectingTo, NodeGenColTest newPiece)
+    private bool CheckCollisions(NodeGenCol connectingTo, NodeGenCol newPiece)
     {
         newPiece.colliderCheck.enabled = false;
         connectingTo.colliderCheck.enabled = false;
@@ -104,7 +108,7 @@ public class MissionSelectProcGen : MonoBehaviour
 
         return collisions.Length > 0;
     }
-    private void CheckSideCollisions(NodeGenColTest connectingTo)
+    private void CheckSideCollisions(NodeGenCol connectingTo)
     {
         Collider2D[] collisions = Physics2D.OverlapBoxAll(connectingTo.colliderCheck.bounds.center, connectingTo.colliderCheck.bounds.size/2, 0, sideCheckLayerMask);
         foreach(Collider2D collision in collisions)
@@ -117,7 +121,7 @@ public class MissionSelectProcGen : MonoBehaviour
                 case "EdgeSouth": index = 2; break;
                 case "EdgeWest": index = 3; break;
             }
-            NodeGenColTest colGen = collision.GetComponentInParent<NodeGenColTest>();
+            NodeGenCol colGen = collision.GetComponentInParent<NodeGenCol>();
             colGen.sides[index].inUse = true;
             connectingTo.sides[(index+2)%4].inUse = true;
             connectingTo.sides[(index + 2) % 4].node.availableConnections.Add(colGen.sides[index].node);
@@ -127,12 +131,12 @@ public class MissionSelectProcGen : MonoBehaviour
             //newLine.SetPosition(1, colGen.sides[index].node.transform.position);
         }
     }
-    public void spawnTile(NodeGenColTest from, int index, int id)
+    public void spawnTile(NodeGenCol from, int index, int id)
     {
         if (from.sides[index].inUse == false)
         {
             Transform spawnEdge = from.sides[index].edge;
-            NodeGenColTest newGroup = Instantiate(nodeGroupPrefabs[Random.Range(0,nodeGroupPrefabs.Length)], parent:this.transform, position: spawnEdge.transform.position, rotation: Quaternion.identity);
+            NodeGenCol newGroup = Instantiate(nodeGroupPrefabs[Random.Range(0,nodeGroupPrefabs.Length)], parent:this.transform, position: spawnEdge.transform.position, rotation: Quaternion.identity);
             bool checkCol = CheckCollisions(from, newGroup);
             for (int i = 0; i < newGroup.allNodes.Length; i++)
             {
@@ -165,7 +169,10 @@ public class MissionSelectProcGen : MonoBehaviour
     }
     public void openMenu(MapNode node)
     {
+        if(selectedNode != null) selectedNode.transform.localScale = selectedNode.transform.localScale / 1.5f;
         selectedNode = node;
+        selectedNode.transform.localScale = selectedNode.transform.localScale * 1.5f;
+
         camXOffset = 10.5f;
         panel.SetActive(true);
         missionLoader.selectMission(node.missionId);
@@ -173,6 +180,7 @@ public class MissionSelectProcGen : MonoBehaviour
     }
     public void closeMenu()
     {
+        if (selectedNode != null) selectedNode.transform.localScale = selectedNode.transform.localScale / 1.5f;
         selectedNode = null;
         panel.SetActive(false);
         cameraTarget = new Vector3(0, 0, -10);

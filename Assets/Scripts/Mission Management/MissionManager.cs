@@ -267,6 +267,7 @@ public class MissionManager : MonoBehaviour
     }
     public void quitToMenu()
     {
+        Random.InitState(GlobalBlackboard.seed);
         SceneManager.LoadScene("MissionSelect");
     }
 }

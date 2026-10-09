@@ -69,7 +69,7 @@ public class MapNode : MonoBehaviour
                         newLine.SetPosition(0, transform.position);
                         newLine.SetPosition(1, currentNode.transform.position);
 
-                        newLine.transform.parent = this.transform;
+                        //newLine.transform.parent = this.transform;
                         connectedLines.Add(newLine);
 
                         currentNode.FindNodeConnections();

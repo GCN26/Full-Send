@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class NodeGenColTest : MonoBehaviour
+public class NodeGenCol : MonoBehaviour
 {
     [System.Serializable]
     public class tileSide
@@ -24,6 +24,6 @@ public class NodeGenColTest : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        //if(collision.GetComponent<NodeGenColTest>().spawnId > spawnId) Destroy(collision.gameObject.transform.parent.gameObject);
+        //if(collision.GetComponent<NodeGenCol>().spawnId > spawnId) Destroy(collision.gameObject.transform.parent.gameObject);
     }
 }
