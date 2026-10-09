@@ -1,10 +1,12 @@
 using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class MapNode : MonoBehaviour
 {
     public int nodeId;
+    public int missionId;
     public Vector2 nodePosition;
     public int noOfConnections;
     public int minConnections,maxConnections;
@@ -12,11 +14,28 @@ public class MapNode : MonoBehaviour
     public List<MapNode> connectedNodes;
     public List<LineRenderer> connectedLines;
     [SerializeField] private MissionSelectProcGen manager;
+    [SerializeField] private Image nodeImage;
 
     void Start()
     {
-        manager = GameObject.FindFirstObjectByType<MissionSelectProcGen>();
+        manager = FindFirstObjectByType<MissionSelectProcGen>();
+        missionId = Random.Range(0, manager.missionLoader.mis.missions.Length);
         nodePosition = transform.position;
+        if (missionId != -1)
+        {
+            nodeImage.sprite = manager.iconSprites[missionId];
+        }
+    }
+    public void clickOnMe()
+    {
+        if (manager.selectedNode == this)
+        {
+            manager.closeMenu();
+        }
+        else
+        {
+            manager.openMenu(this);
+        }
     }
     public void FindNodeConnections()
     {

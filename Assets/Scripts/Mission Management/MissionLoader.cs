@@ -27,6 +27,10 @@ public class MissionLoader : MonoBehaviour
     {
         file = Resources.Load("TestMissionFile") as TextAsset;
         mis = JsonUtility.FromJson<Missions>(file.text);
+        for(int i = 0; i < mis.missions.Length; i++)
+        {
+            mis.missions[i].missionId = i;
+        }
     }
 
     // Update is called once per frame
@@ -53,6 +57,9 @@ public class MissionLoader : MonoBehaviour
     }
     public void startMission()
     {
+        //Resets seed to system clock seed
+        Random.InitState((int)System.DateTime.Now.Ticks);
+
         if (selectedMission == null) selectMission(0);
         SceneManager.LoadScene("MissionScene");
     }
@@ -62,6 +69,7 @@ public class MissionLoader : MonoBehaviour
 public class Mission
 {
     public string name;
+    public int missionId;
     public int[] enemySpawns;
     public int[] safePoints;
     public float timeMultiplier;

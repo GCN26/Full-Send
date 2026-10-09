@@ -75,6 +75,7 @@ public class EnemyBaseClass : MonoBehaviour
     //Function will execute when enemy's health is below or at zero.
     private void enemyDeath()
     {
+        GlobalBlackboard.blackboard.kills++;
         GlobalBlackboard.blackboard.enemies.Remove(this);
         GlobalBlackboard.blackboard.spendScrap(-scrapDrop);
         Destroy(gameObject);

@@ -17,7 +17,7 @@ public class TempMenuScript : MonoBehaviour
 
     private void Start()
     {
-        startButton.Select();
+        if(startButton != null)startButton.Select();
         //Time.timeScale = 0;
         //mainMenuOpen = true;
     }

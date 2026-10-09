@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
+using static MissionLoader;
 
 public class MissionSelectProcGen : MonoBehaviour
 {
@@ -17,10 +19,32 @@ public class MissionSelectProcGen : MonoBehaviour
     public int currentNodeId;
     [SerializeField] private int seed;
 
+    //Hud stuff
+    public MissionLoader missionLoader;
+    public Camera cam;
+    public GameObject panel;
+    [SerializeField] private TextMeshProUGUI seedText;
+
+    public float camXOffset;
+    public MapNode selectedNode;
+    private Vector3 cameraTarget = new(0,0,-10);
+    [SerializeField] private float vectorLerpSpeed = .05f;
+
+    public Sprite[] iconSprites;
+
     void Start()
     {
-        if (seed == -1) seed = Random.Range(0, 100000);
+        missionLoader = GetComponent<MissionLoader>();
+        seed = GlobalBlackboard.seed;
         GenerateMap(seed);
+        seedText.text = "Seed: " + seed.ToString();
+    }
+    private void Update()
+    {
+        if(cam.transform.position != cameraTarget)
+        {
+            cam.transform.position = Vector3.Lerp(cam.transform.position, cameraTarget, Time.timeScale*vectorLerpSpeed);
+        }
     }
     private void GenerateMap(int seed = 1)
     {
@@ -54,16 +78,12 @@ public class MissionSelectProcGen : MonoBehaviour
         foreach(MapNode node in nodeList)
         {
             node.transform.parent = this.transform;
-            node.transform.SetSiblingIndex(node.nodeId);
         }
         NodeGenColTest[] tiles = FindObjectsByType<NodeGenColTest>(sortMode:FindObjectsSortMode.None);
         foreach(NodeGenColTest tile in tiles)
         {
             Destroy(tile.gameObject);
         }
-
-        //Resets seed to system clock seed
-        Random.InitState((int)System.DateTime.Now.Ticks);
     }
     private bool CheckCollisions(NodeGenColTest connectingTo, NodeGenColTest newPiece)
     {
@@ -142,5 +162,19 @@ public class MissionSelectProcGen : MonoBehaviour
                 }
             }
         }
+    }
+    public void openMenu(MapNode node)
+    {
+        selectedNode = node;
+        camXOffset = 10.5f;
+        panel.SetActive(true);
+        missionLoader.selectMission(node.missionId);
+        cameraTarget = new Vector3(node.nodePosition.x,node.nodePosition.y,-10) + new Vector3(camXOffset,0,0);
+    }
+    public void closeMenu()
+    {
+        selectedNode = null;
+        panel.SetActive(false);
+        cameraTarget = new Vector3(0, 0, -10);
     }
 }

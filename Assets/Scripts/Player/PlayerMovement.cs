@@ -110,7 +110,7 @@ public class PlayerMovement : MonoBehaviour
     private void playerDeath()
     {
         missionManager.missionActive = false;
-        missionManager.stopMission();
+        missionManager.stopMission("Destroyed");
         Destroy(gameObject);
     }
 

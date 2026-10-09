@@ -14,8 +14,7 @@ public class Blackboard
     /// <summary>
     /// Mission Progress is tracked through this variable. 0 means the mission start point. 1 means the mission end point.
     /// </summary>
-    [Range(0f, 1f)]
-    public float missionProgress;
+    [Range(0f, 1f)] public float missionProgress;
     /// <summary>
     /// The Enemy Spawn Triggers array contains values corresponding to the percent completion of a mission that waves of enemies spawn at.
     /// </summary>
@@ -38,7 +37,9 @@ public class Blackboard
     /// An array to store all turrets currently on the field.
     /// </summary>
     public List<TurretBaseClass> turrets = new();
-
+    /// <summary>
+    /// Dimensions of the turret build grid.
+    /// </summary>
     public readonly Vector2 gridDimensions = new Vector2(23, 13);
 
     public int playerScrap;
@@ -61,17 +62,28 @@ public class Blackboard
     /// </summary>
     public readonly Vector2Int followGrid = new Vector2Int(1, 1);
 
+    //Result Screen variables
+    public int kills;
+    public int builds;
+    public int scrapSpent;
+
+
     public void reset()
     {
         playerScrap = 10000;
         missionProgress = 0;
         turrets.Clear();
         enemies.Clear();
+
         allyBullets = new GameObject[0];
         enemyBullets = new GameObject[0];
         enemySpawnTriggers = new int[0];
         safeAreaTriggers = new int[0];
         debrisSpawnTriggers = new int[0];
+
+        kills = 0;
+        builds = 0;
+        scrapSpent = 0;
     }
     public void checkForAllyBullets()
     {
@@ -110,6 +122,7 @@ public class Blackboard
         if(playerScrap - scrap >= 0)
         {
             playerScrap -= scrap;
+            scrapSpent += scrap;
             return true;
         }
         return false;

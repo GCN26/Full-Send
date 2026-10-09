@@ -121,6 +121,7 @@ public class PlayerBuildMode : MonoBehaviour
             }
             if (turretRef != null)
             {
+                blackboard.builds++;
                 blackboard.turrets.Add(turretRef);
                 blackboard.indexTurrets();
                 //If turret is placed within range of player specified in blackboard
