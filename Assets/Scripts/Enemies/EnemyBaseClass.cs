@@ -1,11 +1,6 @@
 using System;
-using System.Collections;
-using System.Security.Cryptography;
 using Unity.Behavior;
-using Unity.Burst.Intrinsics;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
 
 public class EnemyBaseClass : MonoBehaviour
 {

@@ -2,7 +2,6 @@ using System;
 using Unity.Behavior;
 using Unity.Properties;
 using UnityEngine;
-using static UnityEditor.PlayerSettings;
 using Action = Unity.Behavior.Action;
 
 [Serializable, GeneratePropertyBag]
