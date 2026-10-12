@@ -6,7 +6,7 @@ using UnityEngine.UI;
 public class MissionLoader : MonoBehaviour
 {
     public static Mission selectedMission;
-    public TextAsset file;
+    public TextAsset missionFile,waveFile;
     public Scene missionScene;
 
     //Temp Stuff
@@ -22,14 +22,28 @@ public class MissionLoader : MonoBehaviour
     {
         public Mission[] missions;
     }
-    public Missions mis;
+    [System.Serializable]
+    public class Waves
+    {
+        public Wave[] waves;
+    }
+    public static Missions mis;
+    public static Waves wav;
+
     void Start()
     {
-        file = Resources.Load("TestMissionFile") as TextAsset;
-        mis = JsonUtility.FromJson<Missions>(file.text);
+        missionFile = Resources.Load("TestMissionFile") as TextAsset;
+        mis = JsonUtility.FromJson<Missions>(missionFile.text);
         for(int i = 0; i < mis.missions.Length; i++)
         {
             mis.missions[i].missionId = i;
+        }
+
+        waveFile = Resources.Load("WaveFile") as TextAsset;
+        wav = JsonUtility.FromJson<Waves>(waveFile.text);
+        for(int i = 0; i < wav.waves.Length; i++)
+        {
+            wav.waves[i].waveId = i;
         }
     }
 
@@ -44,7 +58,7 @@ public class MissionLoader : MonoBehaviour
 
         missionName.text = selectedMission.name;
         missionDifficulty.text = "Difficulty: " + selectedMission.difficulty;
-        missionSpeed.text = "Mission Speed: " + selectedMission.timeMultiplier;
+        //missionSpeed.text = "Mission Speed: " + selectedMission.timeMultiplier;
         missionScrap.text = "Intial Scrap #: " + selectedMission.baseScrap;
         if (ColorUtility.TryParseHtmlString(selectedMission.startPlanetHex, out Color s))
         {
@@ -70,24 +84,34 @@ public class Mission
 {
     public string name;
     public int missionId;
-    public int[] enemySpawns;
-    public int[] safePoints;
-    public float timeMultiplier;
+    public int[] actions;
     public string startPlanetHex;
     public string endPlanetHex;
     public string difficulty;
     public int baseScrap;
-    public int[] debrisSpawns;
 
-    public Mission(string name, int[] enemySpawns, int[] safePoints, float timeMultiplier, string startPlanetHex, string endPlanetHex, string difficulty, int baseScrap)
+    public Mission(string name, int[] actions, string startPlanetHex, string endPlanetHex, string difficulty, int baseScrap)
     {
         this.name = name;
-        this.enemySpawns = enemySpawns;
-        this.safePoints = safePoints;
-        this.timeMultiplier = timeMultiplier;
+        this.actions = actions;
         this.startPlanetHex = startPlanetHex;
         this.endPlanetHex = endPlanetHex;
         this.difficulty = difficulty;
         this.baseScrap = baseScrap;
+    }
+}
+[System.Serializable]
+public class Wave
+{
+    public int waveId;
+    public int[] enemySpawns;
+    public int[] debrisSpawns;
+    public float timeMult;
+
+    public Wave(int[] enemySpawns, int[] debrisSpawns, float timeMult)
+    {
+        this.enemySpawns = enemySpawns;
+        this.debrisSpawns = debrisSpawns;
+        this.timeMult = timeMult;
     }
 }

@@ -12,6 +12,7 @@ TagManager:
   - Turret
   - Hazard
   - Reticle
+  - Cursor
   layers:
   - Default
   - TransparentFX

@@ -19,7 +19,7 @@ public class MapNode : MonoBehaviour
     void Start()
     {
         manager = FindFirstObjectByType<MissionSelectProcGen>();
-        missionId = Random.Range(0, manager.missionLoader.mis.missions.Length);
+        missionId = Random.Range(0, MissionLoader.mis.missions.Length);
         nodePosition = transform.position;
         if (missionId != -1)
         {

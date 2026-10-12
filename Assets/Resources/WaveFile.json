@@ -1,0 +1,19 @@
+{
+    "waves": [
+        {
+            "enemySpawns": [ 10, 11, 20, 30, 40, 60, 70, 80, 90 ],
+            "debrisSpawns": [ 15, 30, 60, 75 ],
+            "timeMult": 10
+        },
+        {
+            "enemySpawns": [ 15 ],
+            "debrisSpawns": [ 10 ],
+            "timeMult": 20
+        },
+        {
+            "enemySpawns": [ 20 ],
+            "debrisSpawns": [ 15, 30, 60, 75 ],
+            "timeMult": 20
+        }
+    ]
+}

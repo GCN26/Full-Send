@@ -1,5 +1,6 @@
 using Unity.VectorGraphics;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -28,10 +29,11 @@ public class TempMenuScript : MonoBehaviour
         mainMenuOpen = false;
         Time.timeScale = 1;
     }
-    public void pauseGame()
+    public void pauseGame(InputAction.CallbackContext action)
     {
         if (!mainMenuOpen)
         {
+            //SceneManager.LoadScene("MissionSelect");
             Time.timeScale = 0;
             foreach (GameObject go in pauseObjects)
             {

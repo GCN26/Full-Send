@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class StartEndBackgrounds : MonoBehaviour
 {
-    Blackboard blackboard = GlobalBlackboard.blackboard;
+    public MissionManager manager;
     private Vector3 startPos;
     public SpriteRenderer planetSprite;
 
@@ -12,6 +12,6 @@ public class StartEndBackgrounds : MonoBehaviour
     }
     public void FixedUpdate()
     {
-        transform.position = new Vector3(startPos.x - Mathf.Min((blackboard.missionProgress*100),100), 0, 0);
+        transform.position = new Vector3(startPos.x - Mathf.Min((manager.planetProgress),100), 0, 0);
     }
 }

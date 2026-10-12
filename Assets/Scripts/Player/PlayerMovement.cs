@@ -37,13 +37,25 @@ public class PlayerMovement : MonoBehaviour
 
     public Slider healthBar;
 
+    private PlayerInputMaps inputs;
+    [SerializeField] private Reticle reticle;
+    private TempMenuScript menu;
+    
 
     void Start()
     {
-        ////Figure out how to use something other than the project default.
-        //inputs.actionMaps.P
-        //inputs.Player.Fire.Enable();
-        //inputs.Player.MoveReticle.Enable();
+        menu = FindFirstObjectByType<TempMenuScript>();
+
+        inputs = new();
+        inputs.Enable();
+
+        inputs.Player.Move.performed += OnMove;
+        inputs.Player.Fire.performed += attackMode.OnFire;
+        //inputs.Player.Fire.performed += turretBuilder.checkAllGridsForPlacement;
+        inputs.Player.AttackMode.performed += switchToAttackMode;
+        inputs.Player.BuildMode.performed += switchToBuildMode;
+        inputs.Menu.Pause.performed += menu.pauseGame;
+
         blackboard = GlobalBlackboard.blackboard;
     }
     private void OnEnable()
@@ -53,6 +65,11 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
+        if (inputs.Player.Move.WasReleasedThisFrame())
+        {
+            movementVector = Vector3.zero;
+        }
+
         if (movementVector != Vector3.zero && moveCoroutine == null)
         {
             if (playerObject.transform.position.x > blackboard.playAreaClamps.x)
@@ -75,6 +92,12 @@ public class PlayerMovement : MonoBehaviour
             if(!playerMoving) moveCoroutine = StartCoroutine(moveShip(movementVector, transform.position));
 
         }
+
+        if (inputs.Player.Turret1.IsPressed()) switchTurret(1);
+        else if(inputs.Player.Turret2.IsPressed()) switchTurret(2);
+        else if (inputs.Player.Turret3.IsPressed()) switchTurret(3);
+        else if (inputs.Player.Turret4.IsPressed()) switchTurret(4);
+        else if (inputs.Player.Turret5.IsPressed()) switchTurret(5);
 
         healthBar.value = (float)health / (float)maxHealth;
         if (health <= 0)
@@ -221,13 +244,17 @@ public class PlayerMovement : MonoBehaviour
     {
         turretBuilder.selectTurretType(type);
     }
-    public void switchToAttackMode()
+    public void switchToAttackMode(InputAction.CallbackContext action)
     {
+        inputs.Player.Fire.performed += attackMode.OnFire;
+        inputs.Player.Fire.performed -= turretBuilder.checkAllGridsForPlacement;
         attackModeToggle(true);
         buildModeToggle(false);
     }
-    public void switchToBuildMode()
+    public void switchToBuildMode(InputAction.CallbackContext action)
     {
+        inputs.Player.Fire.performed -= attackMode.OnFire;
+        inputs.Player.Fire.performed += turretBuilder.checkAllGridsForPlacement;
         attackModeToggle(false);
         buildModeToggle(true);
     }

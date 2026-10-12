@@ -11,23 +11,6 @@ public class Blackboard
     /// Player Ship Object reference
     /// </summary>
     public PlayerMovement playerObject;
-    /// <summary>
-    /// Mission Progress is tracked through this variable. 0 means the mission start point. 1 means the mission end point.
-    /// </summary>
-    [Range(0f, 1f)] public float missionProgress;
-    /// <summary>
-    /// The Enemy Spawn Triggers array contains values corresponding to the percent completion of a mission that waves of enemies spawn at.
-    /// </summary>
-    public int[] enemySpawnTriggers = new int[0];
-    /// <summary>
-    /// The Safe Area Triggers array contains values corresponding to the percent completion of a mission that safe areas spawn at.
-    /// If a player is engaged in active combat when a safe area is reached, the mission progress stops until all enemies are defeated and the player enters the safe area.
-    /// </summary>
-    public int[] safeAreaTriggers = new int[0];
-    /// <summary>
-    /// The Debris Spawn Triggers array contains values corresponding to the percent completion of a mission that debris will spawn at.
-    /// </summary>
-    public int[] debrisSpawnTriggers = new int[0];
 
     /// <summary>
     /// An array to store all enemies currently on the field.
@@ -67,19 +50,14 @@ public class Blackboard
     public int builds;
     public int scrapSpent;
 
-
     public void reset()
     {
         playerScrap = 10000;
-        missionProgress = 0;
         turrets.Clear();
         enemies.Clear();
 
         allyBullets = new GameObject[0];
         enemyBullets = new GameObject[0];
-        enemySpawnTriggers = new int[0];
-        safeAreaTriggers = new int[0];
-        debrisSpawnTriggers = new int[0];
 
         kills = 0;
         builds = 0;
