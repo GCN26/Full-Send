@@ -1,8 +1,11 @@
+using Unity.VectorGraphics;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class TempMenuScript : MonoBehaviour
 {
+    //NOTE - Move to mission manager
     public GameObject[] pauseObjects;
     public GameObject mainMenu;
     public PlayerMovement player;
@@ -15,9 +18,9 @@ public class TempMenuScript : MonoBehaviour
 
     private void Start()
     {
-        startButton.Select();
-        Time.timeScale = 0;
-        mainMenuOpen = true;
+        if(startButton != null)startButton.Select();
+        //Time.timeScale = 0;
+        //mainMenuOpen = true;
     }
     public void startGame()
     {
@@ -48,5 +51,10 @@ public class TempMenuScript : MonoBehaviour
     public void quitGame()
     {
         Application.Quit();
+    }
+    public void goToMenu()
+    {
+        Time.timeScale = 1;
+        SceneManager.LoadScene("MainMenu");
     }
 }

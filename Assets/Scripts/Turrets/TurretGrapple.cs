@@ -1,4 +1,6 @@
+using NUnit.Framework;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class TurretGrapple : TurretBaseClass
@@ -14,6 +16,9 @@ public class TurretGrapple : TurretBaseClass
     private float pullSpeed;
     private Coroutine pullCoroutine;
     private bool pullingEnemy;
+    //List of targets - Min: 1, Max: 3
+    [SerializeField]
+    private List<GameObject> targets;
 
     public override void Update()
     {
@@ -27,6 +32,7 @@ public class TurretGrapple : TurretBaseClass
         }
         else if (target == null)
         {
+            pullCoroutine = null;
             pullingEnemy = false;
             getFireDir(targetlessDirection.position);
         }
@@ -71,8 +77,7 @@ public class TurretGrapple : TurretBaseClass
     IEnumerator pullEnemyEnumerator()
     {;
         pullingEnemy = true;
-        Debug.Log((transform.position - target.transform.position).sqrMagnitude);
-        while ((transform.position-target.transform.position).sqrMagnitude > 1 && pullingEnemy)
+        while (target != null && (transform.position-target.transform.position).sqrMagnitude > 1 && pullingEnemy)
         {
             //Move position of ship to new position
             target.transform.position = Vector3.MoveTowards(target.transform.position, transform.position, pullSpeed * Time.deltaTime);

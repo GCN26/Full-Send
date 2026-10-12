@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class TurretBaseClass : MonoBehaviour
 {
+    public int turretIndex;
     protected MissionManager missionManager;
     public enum turretPlacementState
     {
@@ -32,6 +33,9 @@ public class TurretBaseClass : MonoBehaviour
     protected float shootTimer;
     [SerializeField]
     protected float fireCooldown;
+
+    [SerializeField]
+    protected ShipExplode explosion;
 
     private void OnEnable()
     {
@@ -84,11 +88,19 @@ public class TurretBaseClass : MonoBehaviour
                 Destroy(bullet.gameObject);
             }
         }
+        else if (collision.CompareTag("Hazard"))
+        {
+            TakeDamage(maxHealth/2);
+        }
     }
     //Function will execute when turret's health is below or at zero.
     protected virtual void turretDeath()
     {
+        ShipExplode kaboom = Instantiate(explosion, transform.position, transform.rotation);
+        kaboom.scaleVec = transform.localScale * 3f;
+
         GlobalBlackboard.blackboard.turrets.Remove(this);
+        GlobalBlackboard.blackboard.indexTurrets();
         Destroy(gameObject);
         return;
     }

@@ -21,12 +21,12 @@ public class TurretAnti : TurretBaseClass
         base.Update();
         UpdateTargetProjectile();
 
-        if (target != null)
+        if (targetBullet != null)
         {
             getFireDir(targetBullet.position);
             shootTimer += Time.deltaTime;
         }
-        else if (target == null)
+        else if (targetBullet == null)
         {
             getFireDir(targetlessDirection.position);
             shootTimer = 0;
@@ -51,14 +51,16 @@ public class TurretAnti : TurretBaseClass
         GameObject bulletGO = Instantiate(bullet, shootPoint.transform.position, shootPoint.transform.rotation);
 
         BulletAntiProjectile shotBullet = bulletGO.GetComponent<BulletAntiProjectile>();
-        shotBullet.shootBullet(BulletScript.bulletTeam.Player, bulletDamage, direction, bulletSpeed);
+        float spd = bulletSpeed;
+        if (targetBullet.CompareTag("Hazard")) spd *= 2;
+        shotBullet.shootBullet(BulletScript.bulletTeam.Player, bulletDamage, direction, spd);
         shotBullet.target = targetBullet;
     }
     public void UpdateTargetProjectile()
     {
         float shortestDistance = Mathf.Infinity;
         GameObject nearestEnemy = null;
-        foreach (GameObject bullet in GlobalBlackboard.blackboard.enemyBullets)
+        foreach (GameObject bullet in GlobalBlackboard.blackboard.antiTargets)
         {
             float distanceToEnemy = Vector3.Distance(transform.position, bullet.transform.position);
             if (distanceToEnemy < shortestDistance)

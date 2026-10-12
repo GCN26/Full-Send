@@ -102,9 +102,15 @@ public class PlayerMovement : MonoBehaviour
                 Destroy(bullet.gameObject);
             }
         }
+        else if (collision.CompareTag("Hazard"))
+        {
+            health -= maxHealth / 4;
+        }
     }
     private void playerDeath()
     {
+        missionManager.missionActive = false;
+        missionManager.stopMission("Destroyed");
         Destroy(gameObject);
     }
 

@@ -121,7 +121,9 @@ public class PlayerBuildMode : MonoBehaviour
             }
             if (turretRef != null)
             {
+                blackboard.builds++;
                 blackboard.turrets.Add(turretRef);
+                blackboard.indexTurrets();
                 //If turret is placed within range of player specified in blackboard
                 if (Mathf.Abs(player.currentPos.x - turretRef.turretPosition.x) <= blackboard.followGrid.x && Mathf.Abs(player.currentPos.y - turretRef.turretPosition.y) <= blackboard.followGrid.y)
                 {
@@ -130,8 +132,6 @@ public class PlayerBuildMode : MonoBehaviour
             }
 
         }
-        //Temp
-        missionManager.playerScrapDisplay.text = "Scrap: " + blackboard.playerScrap;
     }
 
     private TurretBaseClass adjustTurret(TurretBaseClass turret, string name, Vector2Int coords)

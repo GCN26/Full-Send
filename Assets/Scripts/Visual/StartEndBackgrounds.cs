@@ -4,6 +4,7 @@ public class StartEndBackgrounds : MonoBehaviour
 {
     Blackboard blackboard = GlobalBlackboard.blackboard;
     private Vector3 startPos;
+    public SpriteRenderer planetSprite;
 
     private void Start()
     {
