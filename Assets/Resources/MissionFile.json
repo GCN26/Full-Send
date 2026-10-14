@@ -29,7 +29,7 @@
         },
         {
             "name": "Test",
-            "actions": [ 3,3],
+            "actions": [ 3, 3 ],
             "timeMultiplier": 1.25,
             "startPlanetHex": "#FFFFFF",
             "endPlanetHex": "#FF8000",

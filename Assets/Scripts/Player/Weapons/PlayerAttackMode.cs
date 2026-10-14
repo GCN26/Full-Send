@@ -25,6 +25,23 @@ public class PlayerAttackMode : MonoBehaviour
     public PlayerWeaponAR weapon_AR = new();
     public PlayerWeaponSniper weapon_Sniper = new();
 
+
+    [SerializeField]
+    protected float range;
+    public EnemyBaseClass target;
+
+    [SerializeField]
+    protected Transform targetlessDirection;
+    [SerializeField]
+    protected float rateOfFire;
+    [SerializeField]
+    protected float shootTimer;
+    [SerializeField]
+    protected float fireCooldown;
+
+    private float turnTimer;
+    private Quaternion currentRot;
+
     void Start()
     {
         
@@ -32,21 +49,69 @@ public class PlayerAttackMode : MonoBehaviour
 
     void Update()
     {
-        //reticle.transform.position = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-        //reticle.transform.position = new(reticle.transform.position.x, reticle.transform.position.y, 0);
+        UpdateTarget();
 
-        //Slow down turing speed
-        var heading = reticle.transform.position - player.playerObject.transform.position;
+        if (target != null)
+        {
+            getFireDir(target.transform.position);
+            shootTimer += Time.deltaTime;
+        }
+        else if (target == null)
+        {
+            getFireDir(targetlessDirection.position);
+            shootTimer = 0;
+        }
+
+        if (shootTimer >= 1 / rateOfFire)
+        {
+            shootTimer = 0 - fireCooldown;
+            OnFire();
+        }
+    }
+    public virtual void UpdateTarget()
+    {
+        if (target == null)
+        {
+            float shortestDistance = Mathf.Infinity;
+            EnemyBaseClass nearestEnemy = null;
+            foreach (EnemyBaseClass enemy in GlobalBlackboard.blackboard.enemies)
+            {
+                float distanceToEnemy = Vector3.Distance(transform.position, enemy.transform.position);
+                if (distanceToEnemy < shortestDistance)
+                {
+                    shortestDistance = distanceToEnemy;
+                    nearestEnemy = enemy;
+                }
+            }
+
+            if (nearestEnemy != null && shortestDistance <= range)
+            {
+                target = nearestEnemy;
+                turnTimer = 0;
+                currentRot = cannonPivot.transform.rotation;
+            }
+            else
+            {
+                target = null;
+            }
+        }
+    }
+    public void getFireDir(Vector3 targetPos)
+    {
+        turnTimer += Time.deltaTime;
+        var heading = targetPos - cannonPivot.transform.position;
         direction = heading / heading.magnitude;
-
+        float angle;
         if (heading.x != 0) angle = Vector3.Angle(direction, Vector3.up) * -(heading.x / Mathf.Abs(heading.x));
         else if (heading.y != 0) angle = Vector3.Angle(direction, Vector3.up) * -(heading.y / Mathf.Abs(heading.y));
         else angle = Vector3.Angle(direction, Vector3.right);
-            cannonPivot.transform.localEulerAngles = new(0, 0, angle);
+        Quaternion newRot = Quaternion.Euler(0, 0, angle);
+        if (target == null) currentRot = cannonPivot.transform.rotation;
+        cannonPivot.transform.rotation = Quaternion.Lerp(currentRot, newRot, turnTimer);
     }
-    public void OnFire(InputAction.CallbackContext fireAction)
+    public void OnFire()
     {
-        if (this.enabled && fireAction.performed && Time.timeScale != 0)
+        if (this.enabled && Time.timeScale != 0)
         {
             GameObject bulletGO = Instantiate(bullet, shootPoint.transform.position, shootPoint.transform.rotation);
             GlobalBlackboard.blackboard.checkForAllyBullets();

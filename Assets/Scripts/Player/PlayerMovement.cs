@@ -40,8 +40,8 @@ public class PlayerMovement : MonoBehaviour
     private PlayerInputMaps inputs;
     [SerializeField] private Reticle reticle;
     private TempMenuScript menu;
-    
 
+    [System.NonSerialized] public Vector2Int playerShipOffset = new(-1, 0);
     void Start()
     {
         menu = FindFirstObjectByType<TempMenuScript>();
@@ -50,7 +50,6 @@ public class PlayerMovement : MonoBehaviour
         inputs.Enable();
 
         inputs.Player.Move.performed += OnMove;
-        inputs.Player.Fire.performed += attackMode.OnFire;
         //inputs.Player.Fire.performed += turretBuilder.checkAllGridsForPlacement;
         inputs.Player.AttackMode.performed += switchToAttackMode;
         inputs.Player.BuildMode.performed += switchToBuildMode;
@@ -120,15 +119,20 @@ public class PlayerMovement : MonoBehaviour
             BulletScript bullet = collision.GetComponent<BulletScript>();
             if (bullet.team == BulletScript.bulletTeam.Enemy)
             {
-                health -= bullet.damage;
+                takeDamage(bullet.damage);
 
                 Destroy(bullet.gameObject);
             }
         }
         else if (collision.CompareTag("Hazard"))
         {
-            health -= maxHealth / 4;
+            takeDamage(maxHealth / 4);
         }
+    }
+
+    public void takeDamage(int damage)
+    {
+        health -= damage;
     }
     private void playerDeath()
     {
@@ -211,15 +215,18 @@ public class PlayerMovement : MonoBehaviour
         playerMoving = false;
         moveCoroutine = null;
     }
-
     private bool checkForCollision(Vector2Int direction)
     {
-        Vector2 dir = direction + new Vector2Int((int)transform.position.x, (int)transform.position.y);
-        Collider2D intersecting = Physics2D.OverlapBox(dir, new(.5f, .5f), 0);
+        Vector2 dir = direction + new Vector2Int((int)transform.position.x, (int)transform.position.y) + playerShipOffset;
+        Debug.Log(dir);
+        Collider2D[] intersectingArr = Physics2D.OverlapBoxAll(dir, new(2.5f, .5f), 0);
         //Checks to see if movement in specified direction will collide with a stationary turret. If it does, prevent moving.
-        if (intersecting != null && intersecting.CompareTag("Turret") && intersecting.GetComponent<TurretBaseClass>().placementState == TurretBaseClass.turretPlacementState.stationary)
+        foreach (Collider2D intersecting in intersectingArr)
         {
-            return false;
+            if (intersecting != null && intersecting.CompareTag("Turret") && intersecting.GetComponent<TurretBaseClass>().placementState == TurretBaseClass.turretPlacementState.stationary)
+            {
+                return false;
+            }
         }
         // Repeat this for all following ships.
         if (blackboard.turrets.Count > 0)
@@ -238,7 +245,6 @@ public class PlayerMovement : MonoBehaviour
         }
         return true;
     }
-
     //DEBUG FUNCTIONS - TEMP
     public void switchTurret(int type)
     {
@@ -246,14 +252,12 @@ public class PlayerMovement : MonoBehaviour
     }
     public void switchToAttackMode(InputAction.CallbackContext action)
     {
-        inputs.Player.Fire.performed += attackMode.OnFire;
         inputs.Player.Fire.performed -= turretBuilder.checkAllGridsForPlacement;
         attackModeToggle(true);
         buildModeToggle(false);
     }
     public void switchToBuildMode(InputAction.CallbackContext action)
     {
-        inputs.Player.Fire.performed -= attackMode.OnFire;
         inputs.Player.Fire.performed += turretBuilder.checkAllGridsForPlacement;
         attackModeToggle(false);
         buildModeToggle(true);
