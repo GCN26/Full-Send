@@ -32,22 +32,16 @@ public class BuildModeGrid : MonoBehaviour
         //Was on mouse down
         if(mainScript.enabled) funcClick();
     }
-    private void funcClick()
+    public void funcClick()
     {
         mainScript.placeTurret(mainScript.currentSelection, position);
     }
-    private void OnTriggerEnter2D(Collider2D collision)
+    private void OnMouseEnter()
     {
-        if (collision.CompareTag("Reticle"))
-        {
-            hovering = true;
-        }
+        hovering = true;
     }
-    private void OnTriggerExit2D(Collider2D collision)
+    private void OnMouseExit()
     {
-        if (collision.CompareTag("Reticle"))
-        {
-            hovering = false;
-        }
+        hovering = false;
     }
 }

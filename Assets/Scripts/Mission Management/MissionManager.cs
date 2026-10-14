@@ -14,14 +14,25 @@ public class MissionManager : MonoBehaviour
     public float missionTimeMultiplier = 1;
 
     public Mission currentMission;
+    public Wave currentWave;
+
+
+    public int waveIndex = 0;
+
     public bool missionActive;
+    public float waveProgress;
+    public int waveProgInt;
+
+    public bool blockSpawn;
 
     //Indexes to keep track of spawns/triggers as mission progresses
     private int enemySpawnIndex;
-    private int safeAreaIndex;
     private int debrisSpawnIndex;
     //Boolean to prevent multiple spawns on the same mission percent
     private bool spawnTrigger;
+
+    public float planetProgress;
+    private int totalWaves;
 
     private float prevTimeScale;
 
@@ -43,6 +54,7 @@ public class MissionManager : MonoBehaviour
     public TextMeshProUGUI missionNameDisplay;
     public TextMeshProUGUI playerTurretDisplay;
     public Slider missionProgressBar;
+    public GameObject nextWaveButton;
 
 
     [Header("Turrets")]
@@ -73,7 +85,7 @@ public class MissionManager : MonoBehaviour
 
     void Update()
     {
-        if(missionActive) missionProgressFunc();
+        if(missionActive) missionProgressFuncWaveVer();
         turrets = blackboard.turrets;
 
         //Temp
@@ -81,37 +93,75 @@ public class MissionManager : MonoBehaviour
     }
 
     //Temporary - Gives mission 100 second timer and spawns enemies every 10 seconds
-    private void missionProgressFunc()
+    //private void missionProgressFunc()
+    //{
+    //    blackboard.missionProgress += Time.deltaTime * .01f * missionTimeMultiplier;
+    //    progress = Mathf.Min((int)(blackboard.missionProgress * 100),100);
+    //    missionProgressBar.value = blackboard.missionProgress;
+
+    //    bool safeAreaBounds = blackboard.safeAreaTriggers.Length > safeAreaIndex;
+    //    bool enemySpawnBounds = blackboard.enemySpawnTriggers.Length > enemySpawnIndex;
+    //    bool debrisSpawnBounds = blackboard.debrisSpawnTriggers.Length > debrisSpawnIndex;
+
+    //    if (safeAreaBounds && blackboard.safeAreaTriggers[safeAreaIndex] == progress && !spawnTrigger)
+    //    {
+    //        spawnTrigger = true;
+    //        openSafeAreaMenu();
+    //        Debug.Log("Safe Area");
+    //    }
+    //    else if (enemySpawnBounds && blackboard.enemySpawnTriggers[enemySpawnIndex] == progress && !spawnTrigger)
+    //    {
+    //        spawnTrigger = true;
+    //        enemySpawnIndex++;
+    //        Debug.Log("Spawn Enemy");
+    //        addEnemies();
+    //    }
+    //    else if (debrisSpawnBounds && blackboard.debrisSpawnTriggers[debrisSpawnIndex] == progress && !spawnTrigger)
+    //    {
+    //        spawnTrigger = true;
+    //        debrisSpawnIndex++;
+    //        Debug.Log("Spawn Debris");
+    //        addDebris();
+    //    }
+    //    else
+    //    {
+    //        spawnTrigger = false;
+    //    }
+    //    if(progress == 100)
+    //    {
+    //        stopMission("Delivery Successful");
+    //    }
+    //}
+
+    public void startNextWave()
     {
-        blackboard.missionProgress += Time.deltaTime * .01f * missionTimeMultiplier;
-        progress = Mathf.Min((int)(blackboard.missionProgress * 100),100);
-        missionProgressBar.value = blackboard.missionProgress;
+        nextWaveButton.SetActive(false);
+        totalWaves = currentMission.actions.Length;
 
-        bool safeAreaBounds = blackboard.safeAreaTriggers.Length > safeAreaIndex;
-        bool enemySpawnBounds = blackboard.enemySpawnTriggers.Length > enemySpawnIndex;
-        bool debrisSpawnBounds = blackboard.debrisSpawnTriggers.Length > debrisSpawnIndex;
-
-        if (safeAreaBounds && blackboard.safeAreaTriggers[safeAreaIndex] == progress && !spawnTrigger)
+        waveProgress = 0;
+        waveProgInt = 0;
+        enemySpawnIndex = 0;
+        debrisSpawnIndex = 0;
+        Debug.Log("Wave #" + waveIndex.ToString());
+        if (currentMission.actions[waveIndex] != -1)
         {
-            spawnTrigger = true;
-            openSafeAreaMenu();
-            Debug.Log("Safe Area");
+            currentWave = MissionLoader.wav.waves[currentMission.actions[waveIndex]];
+            missionTimeMultiplier = currentWave.timeMult;
+            missionActive = true;
         }
-<<<<<<< Updated upstream
-        else if (enemySpawnBounds && blackboard.enemySpawnTriggers[enemySpawnIndex] == progress && !spawnTrigger)
+        else
         {
-            spawnTrigger = true;
-=======
+            //Safe Area
+            Debug.Log("SafeArea");
+            openSafeAreaMenu();
+        }
         waveIndex++;
     }
     private void missionProgressFuncWaveVer()
     {
+        Debug.Log("AA");
         waveProgress += Time.deltaTime * .01f * missionTimeMultiplier;
         waveProgInt = (int)(waveProgress * 100);
-
-        //NOTE - is broken :(
-        progress = ((waveIndex * 100) + waveProgInt) / (totalWaves * 100);
-
         if (waveIndex == 1)
         {
             planetProgress = Mathf.Min(50, waveProgress*100);
@@ -126,39 +176,27 @@ public class MissionManager : MonoBehaviour
         }
         else
         {
-            if (waveIndex != totalWaves)
-            {
-                nextWaveButton.SetActive(true);
-                Debug.Log("Wave Ended");
-            }
-            else
-            {
-                stopMission("Delivery Successful");
-            }
+            nextWaveButton.SetActive(true);
+            Debug.Log("Wave Ended");
         }
 
         if (currentWave.enemySpawns.Length > 0 && enemySpawnIndex < currentWave.enemySpawns.Length && currentWave.enemySpawns[enemySpawnIndex] == waveProgInt && !blockSpawn)
         {
             blockSpawn = true;
->>>>>>> Stashed changes
             enemySpawnIndex++;
             Debug.Log("Spawn Enemy");
             addEnemies();
         }
-        else if (debrisSpawnBounds && blackboard.debrisSpawnTriggers[debrisSpawnIndex] == progress && !spawnTrigger)
+        else if (currentWave.debrisSpawns.Length > 0 && debrisSpawnIndex < currentWave.debrisSpawns.Length && currentWave.debrisSpawns[debrisSpawnIndex] == waveProgInt && !blockSpawn)
         {
-            spawnTrigger = true;
+            blockSpawn = true;
             debrisSpawnIndex++;
             Debug.Log("Spawn Debris");
             addDebris();
         }
         else
         {
-            spawnTrigger = false;
-        }
-        if(progress == 100)
-        {
-            stopMission("Delivery Successful");
+            blockSpawn = false;
         }
     }
 
@@ -217,7 +255,7 @@ public class MissionManager : MonoBehaviour
     public void openSafeAreaMenu()
     {
         safeAreaCloseButton.Select();
-        safeAreaIndex++;
+        //safeAreaIndex++;
         safeAreaMenu.SetActive(true);
         prevTimeScale = Time.timeScale;
         Time.timeScale = 0;
@@ -225,6 +263,7 @@ public class MissionManager : MonoBehaviour
     public void closeSafeAreaMenu()
     {
         safeAreaMenu.SetActive(false);
+        startNextWave();
         Time.timeScale = prevTimeScale;
     }
 
@@ -235,17 +274,13 @@ public class MissionManager : MonoBehaviour
         currentMission = mission;
         blackboard.reset();
 
-        safeAreaIndex = 0;
         enemySpawnIndex = 0;
-        blackboard.enemySpawnTriggers = currentMission.enemySpawns;
-        System.Array.Sort(blackboard.enemySpawnTriggers);
-        blackboard.safeAreaTriggers = currentMission.safePoints;
-        System.Array.Sort(blackboard.safeAreaTriggers);
-        blackboard.debrisSpawnTriggers = currentMission.debrisSpawns;
-        System.Array.Sort(blackboard.debrisSpawnTriggers);
+        debrisSpawnIndex = 0;
+        //System.Array.Sort(blackboard.enemySpawnTriggers);
+       // System.Array.Sort(blackboard.safeAreaTriggers);
+        //System.Array.Sort(blackboard.debrisSpawnTriggers);
         blackboard.playerScrap = currentMission.baseScrap;
 
-        missionTimeMultiplier = currentMission.timeMultiplier;
         if(ColorUtility.TryParseHtmlString(currentMission.startPlanetHex, out Color s))
         {
             planetStart.planetSprite.color = s;
@@ -256,6 +291,7 @@ public class MissionManager : MonoBehaviour
         }
         missionActive = true;
         missionNameDisplay.text = "Current Mission: " + currentMission.name;
+        startNextWave();
     }
 
     //The following functions all deal with player death and mission ending. 

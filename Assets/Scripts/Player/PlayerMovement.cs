@@ -35,22 +35,12 @@ public class PlayerMovement : MonoBehaviour
     public float moveTimer;
     public bool playerMoving;
 
-    [System.NonSerialized] public Vector2Int playerShipOffset = new(-1, 0);
-
     public Slider healthBar;
 
-<<<<<<< Updated upstream
-
-    void Start()
-    {
-        ////Figure out how to use something other than the project default.
-        //inputs.actionMaps.P
-        //inputs.Player.Fire.Enable();
-        //inputs.Player.MoveReticle.Enable();
-=======
     private PlayerInputMaps inputs;
     [SerializeField] private Reticle reticle;
-    private TempMenuScript menu;    
+    private TempMenuScript menu;
+    
 
     void Start()
     {
@@ -60,13 +50,12 @@ public class PlayerMovement : MonoBehaviour
         inputs.Enable();
 
         inputs.Player.Move.performed += OnMove;
-        //inputs.Player.Fire.performed += attackMode.OnFire;
+        inputs.Player.Fire.performed += attackMode.OnFire;
         //inputs.Player.Fire.performed += turretBuilder.checkAllGridsForPlacement;
         inputs.Player.AttackMode.performed += switchToAttackMode;
         inputs.Player.BuildMode.performed += switchToBuildMode;
         inputs.Menu.Pause.performed += menu.pauseGame;
 
->>>>>>> Stashed changes
         blackboard = GlobalBlackboard.blackboard;
     }
     private void OnEnable()
@@ -76,6 +65,11 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
+        if (inputs.Player.Move.WasReleasedThisFrame())
+        {
+            movementVector = Vector3.zero;
+        }
+
         if (movementVector != Vector3.zero && moveCoroutine == null)
         {
             if (playerObject.transform.position.x > blackboard.playAreaClamps.x)
@@ -99,6 +93,12 @@ public class PlayerMovement : MonoBehaviour
 
         }
 
+        if (inputs.Player.Turret1.IsPressed()) switchTurret(1);
+        else if(inputs.Player.Turret2.IsPressed()) switchTurret(2);
+        else if (inputs.Player.Turret3.IsPressed()) switchTurret(3);
+        else if (inputs.Player.Turret4.IsPressed()) switchTurret(4);
+        else if (inputs.Player.Turret5.IsPressed()) switchTurret(5);
+
         healthBar.value = (float)health / (float)maxHealth;
         if (health <= 0)
         {
@@ -120,14 +120,14 @@ public class PlayerMovement : MonoBehaviour
             BulletScript bullet = collision.GetComponent<BulletScript>();
             if (bullet.team == BulletScript.bulletTeam.Enemy)
             {
-                takeDamage(bullet.damage);
+                health -= bullet.damage;
 
                 Destroy(bullet.gameObject);
             }
         }
         else if (collision.CompareTag("Hazard"))
         {
-            takeDamage(maxHealth / 4);
+            health -= maxHealth / 4;
         }
     }
     private void playerDeath()
@@ -214,16 +214,12 @@ public class PlayerMovement : MonoBehaviour
 
     private bool checkForCollision(Vector2Int direction)
     {
-        Vector2 dir = direction + new Vector2Int((int)transform.position.x, (int)transform.position.y) + playerShipOffset;
-        Debug.Log(dir);
-        Collider2D[] intersectingArr = Physics2D.OverlapBoxAll(dir, new(2.5f, .5f), 0);
+        Vector2 dir = direction + new Vector2Int((int)transform.position.x, (int)transform.position.y);
+        Collider2D intersecting = Physics2D.OverlapBox(dir, new(.5f, .5f), 0);
         //Checks to see if movement in specified direction will collide with a stationary turret. If it does, prevent moving.
-        foreach (Collider2D intersecting in intersectingArr)
-        { 
-            if (intersecting != null && intersecting.CompareTag("Turret") && intersecting.GetComponent<TurretBaseClass>().placementState == TurretBaseClass.turretPlacementState.stationary)
-            {
-                return false;
-            }
+        if (intersecting != null && intersecting.CompareTag("Turret") && intersecting.GetComponent<TurretBaseClass>().placementState == TurretBaseClass.turretPlacementState.stationary)
+        {
+            return false;
         }
         // Repeat this for all following ships.
         if (blackboard.turrets.Count > 0)
@@ -248,23 +244,17 @@ public class PlayerMovement : MonoBehaviour
     {
         turretBuilder.selectTurretType(type);
     }
-    public void switchToAttackMode()
+    public void switchToAttackMode(InputAction.CallbackContext action)
     {
-<<<<<<< Updated upstream
-=======
-        //inputs.Player.Fire.performed += attackMode.OnFire;
+        inputs.Player.Fire.performed += attackMode.OnFire;
         inputs.Player.Fire.performed -= turretBuilder.checkAllGridsForPlacement;
->>>>>>> Stashed changes
         attackModeToggle(true);
         buildModeToggle(false);
     }
-    public void switchToBuildMode()
+    public void switchToBuildMode(InputAction.CallbackContext action)
     {
-<<<<<<< Updated upstream
-=======
-        //inputs.Player.Fire.performed -= attackMode.OnFire;
+        inputs.Player.Fire.performed -= attackMode.OnFire;
         inputs.Player.Fire.performed += turretBuilder.checkAllGridsForPlacement;
->>>>>>> Stashed changes
         attackModeToggle(false);
         buildModeToggle(true);
     }
@@ -272,9 +262,5 @@ public class PlayerMovement : MonoBehaviour
     {
         if (type == 0) attackMode.SwitchToAR();
         else attackMode.SwitchToSniper();
-    }
-    public void takeDamage(int damage)
-    {
-        health -= damage;
     }
 }

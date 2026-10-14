@@ -22,32 +22,16 @@ public class Reticle : MonoBehaviour
     private float holdTime = 0;
     public Coroutine moveCoroutine;
 
+    public FSMouse mouse;
+
     private void Start()
     {
         blackboard = GlobalBlackboard.blackboard;
     }
     private void Update()
     {
-        if (moveVec != Vector2.zero && moveCoroutine == null)
-        {
-            if (transform.position.x > blackboard.playAreaClamps.x)
-            {
-                moveVec.x = Mathf.Min(moveVec.x, 0);
-            }
-            else if (transform.position.x < blackboard.playAreaClamps.z)
-            {
-                moveVec.x = Mathf.Max(moveVec.x, 0);
-            }
-            if (transform.position.y > blackboard.playAreaClamps.y)
-            {
-                moveVec.y = Mathf.Min(moveVec.y, 0);
-            }
-            else if (transform.position.y < blackboard.playAreaClamps.w)
-            {
-                moveVec.y = Mathf.Max(moveVec.y, 0);
-            }
-            if (!retMoving) moveCoroutine = StartCoroutine(moveReticleCo(new Vector3(moveVec.x, moveVec.y, 0), this.transform.position));
-        }
+        transform.position = Camera.main.ScreenToWorldPoint(mouse.transform.position);
+        transform.position = new Vector3(transform.position.x, transform.position.y, 0);
     }
     public void moveReticle(InputAction.CallbackContext moveReticle)
     {

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering.Universal;
 using static UnityEngine.GraphicsBuffer;
 
 public class PlayerBuildMode : MonoBehaviour
@@ -16,8 +17,7 @@ public class PlayerBuildMode : MonoBehaviour
 
     public bool playerBuildMode;
 
-    [SerializeField]
-    private Reticle reticle;
+    //[SerializeField] private Reticle reticle;
 
     public enum TurretTypes
     {
@@ -194,9 +194,14 @@ public class PlayerBuildMode : MonoBehaviour
         {
             foreach (BuildModeGrid gridTile in buildGrid)
             {
-                if (gridTile.position == reticle.reticlePos)
+                //if (gridTile.position == reticle.reticlePos)
+                //{
+                //    gridTile.OnReticleTrigger();
+                //    return;
+                //}
+                if (gridTile.hovering)
                 {
-                    gridTile.OnReticleTrigger();
+                    gridTile.funcClick();
                     return;
                 }
             }

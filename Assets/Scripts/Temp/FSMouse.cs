@@ -1,20 +1,18 @@
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
-public class TestMouselessMouse : MonoBehaviour
+public class FSMouse : MonoBehaviour
 {
     public float speed = 1;
     private bool moving;
-    public Vector2 moveVec;
-    [SerializeField] private EventSystem eventSystem;
+    private Vector2 moveVec;
     private PlayerInputMaps inputs;
     private InputAction moveInput;
     void Start()
     {
         inputs = new();
         inputs.Enable();
-        moveInput = inputs.Player.Move;
+        moveInput = inputs.Player.MoveReticle;
         moveInput.performed += OnMove;
         Cursor.visible = false;
     }
@@ -34,7 +32,7 @@ public class TestMouselessMouse : MonoBehaviour
         }
         else
         {
-            transform.position += new Vector3(moveVec.x, moveVec.y, 0) * speed * Time.timeScale;
+            transform.position += new Vector3(moveVec.x, moveVec.y, 0) * speed;
             Mouse.current.WarpCursorPosition(transform.position);
         }
     }
