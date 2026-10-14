@@ -25,8 +25,13 @@ public class MissionLoader : MonoBehaviour
     public Missions mis;
     void Start()
     {
+<<<<<<< Updated upstream
         file = Resources.Load("TestMissionFile") as TextAsset;
         mis = JsonUtility.FromJson<Missions>(file.text);
+=======
+        missionFile = Resources.Load("MissionFile") as TextAsset;
+        mis = JsonUtility.FromJson<Missions>(missionFile.text);
+>>>>>>> Stashed changes
         for(int i = 0; i < mis.missions.Length; i++)
         {
             mis.missions[i].missionId = i;

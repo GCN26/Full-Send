@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class TurretBaseClass : MonoBehaviour
 {
@@ -23,6 +24,7 @@ public class TurretBaseClass : MonoBehaviour
 
     [SerializeField]
     protected float range;
+    protected float baseRange;
     public EnemyBaseClass target;
 
     [SerializeField]
@@ -37,26 +39,69 @@ public class TurretBaseClass : MonoBehaviour
     [SerializeField]
     protected ShipExplode explosion;
 
+    protected float turnTimer;
+    protected Quaternion currentRot;
+    public float turnSpeed = 1;
+
+    [SerializeField] private Slider healthBar;
+    private float hpLerpTimer;
+    private bool tookDamage;
+    private int currentHP;
+
+    private Vector3 spawnOffset = new(25,0,0);
+    private Vector3 spawnPos;
+
+    [System.NonSerialized] public bool spawnProc = true;
+    private bool spawned = false;
+
     private void OnEnable()
     {
-        health = maxHealth;
-        if (rateOfFire <= 0) rateOfFire = 1;
         missionManager = GameObject.FindGameObjectWithTag("MissionManager").GetComponent<MissionManager>();
+        if (spawnProc)
+        {
+            spawnPos = transform.position;
+            transform.position -= spawnOffset;
+        }
+        health = maxHealth;
+        baseRange = range;
+        if (rateOfFire <= 0) rateOfFire = 1;
     }
     public virtual void Update()
     {
-        //UpdateTarget();
-
-        if(placementState == turretPlacementState.stationary)
+        if (spawnProc)
         {
-            if(turretPosition != new Vector2(transform.position.x, transform.position.y))
+            if (turretPosition != new Vector2(transform.position.x, transform.position.y) && !spawned)
             {
                 StartCoroutine(LerpShipToPos(.15f));
+                spawnProc = false;
+                spawned = true;
             }
         }
-        else if(placementState == turretPlacementState.followPlayer)
+        else
         {
-            //replace move code
+            if (!spawned)
+            {
+                transform.position = spawnPos;
+                spawned = true;
+            }
+        }
+
+
+        if (hpLerpTimer < 1.5 && tookDamage)
+        {
+            hpLerpTimer += Time.deltaTime;
+            healthBar.gameObject.SetActive(true);
+            healthBar.value = Mathf.Lerp(currentHP, health, hpLerpTimer) / maxHealth;
+        }
+        else if (hpLerpTimer >= 1.5 && tookDamage)
+        {
+            tookDamage = false;
+            healthBar.gameObject.SetActive(false);
+        }
+
+        if(placementState == turretPlacementState.followPlayer)
+        {
+            range = baseRange * 2;
         }
         if (health <= 0)
         {
@@ -66,11 +111,19 @@ public class TurretBaseClass : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
+        tookDamage = true;
+        hpLerpTimer = 0;
+        currentHP = health;
+
         health -= damage;
         health = Mathf.Max(health, 0);
     }
     public void Heal(int amount)
     {
+        tookDamage = true;
+        hpLerpTimer = 0;
+        currentHP = health;
+
         health += amount;
         health = Mathf.Min(health, maxHealth);
     }
@@ -127,25 +180,30 @@ public class TurretBaseClass : MonoBehaviour
 
     public virtual void UpdateTarget()
     {
-        float shortestDistance = Mathf.Infinity;
-        EnemyBaseClass nearestEnemy = null;
-        foreach (EnemyBaseClass enemy in GlobalBlackboard.blackboard.enemies)
+        if (target == null)
         {
-            float distanceToEnemy = Vector3.Distance(transform.position, enemy.transform.position);
-            if (distanceToEnemy < shortestDistance)
+            float shortestDistance = Mathf.Infinity;
+            EnemyBaseClass nearestEnemy = null;
+            foreach (EnemyBaseClass enemy in GlobalBlackboard.blackboard.enemies)
             {
-                shortestDistance = distanceToEnemy;
-                nearestEnemy = enemy;
+                float distanceToEnemy = Vector3.Distance(transform.position, enemy.transform.position);
+                if (distanceToEnemy < shortestDistance)
+                {
+                    shortestDistance = distanceToEnemy;
+                    nearestEnemy = enemy;
+                }
             }
-        }
 
-        if (nearestEnemy != null && shortestDistance <= range)
-        {
-            target = nearestEnemy;
-        }
-        else
-        {
-            target = null;
+            if (nearestEnemy != null && shortestDistance <= range)
+            {
+                target = nearestEnemy;
+                turnTimer = 0;
+                //currentRot = cannonPivot.transform.rotation;
+            }
+            else
+            {
+                target = null;
+            }
         }
     }
     public bool checkForCollision(Vector2Int direction)
@@ -157,5 +215,13 @@ public class TurretBaseClass : MonoBehaviour
             return false;
         }
         return true;
+    }
+    private void OnMouseOver()
+    {
+        healthBar.gameObject.SetActive(true);
+    }
+    private void OnMouseExit()
+    {
+        healthBar.gameObject.SetActive(false);
     }
 }

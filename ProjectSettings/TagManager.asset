@@ -24,8 +24,8 @@ TagManager:
   - Turret
   - UINodeCheck
   - UISideCheck
-  - 
-  - 
+  - RadarLayer
+  - RadarMask
   - 
   - 
   - 

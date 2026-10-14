@@ -272,6 +272,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 288284427511746175, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
   m_PrefabInstance: {fileID: 7433948527878110393}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7215028686324602833 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 219091511530744680, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+  m_PrefabInstance: {fileID: 7433948527878110393}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1 &7254142165599161328 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 252574387395295049, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
@@ -291,16 +302,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EscortTurret
   turretIndex: 0
   placementState: 0
-  health: 100
-  maxHealth: 100
+  health: 50
+  maxHealth: 50
   turretPosition: {x: 0, y: 0}
-  range: 8
+  range: 15
   target: {fileID: 0}
   targetlessDirection: {fileID: 3683298804219786339}
-  rateOfFire: 1
+  rateOfFire: 0.2
   shootTimer: 0
   fireCooldown: 0
   explosion: {fileID: 8802863180094645589, guid: c58b4c18056b68247abc9c29dece98b2, type: 3}
+  turnSpeed: 5
+  healthBar: {fileID: 7215028686324602833}
   cannonPivot: {fileID: 2085703257923185686}
   shootPoint: {fileID: 3195556518012764569}
   bullet: {fileID: 1720223694977178309, guid: 1b24fd51daf5d0a479dc85d568a09f89, type: 3}

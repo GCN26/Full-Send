@@ -125,8 +125,9 @@ public class PlayerBuildMode : MonoBehaviour
                 blackboard.turrets.Add(turretRef);
                 blackboard.indexTurrets();
                 //If turret is placed within range of player specified in blackboard
-                if (Mathf.Abs(player.currentPos.x - turretRef.turretPosition.x) <= blackboard.followGrid.x && Mathf.Abs(player.currentPos.y - turretRef.turretPosition.y) <= blackboard.followGrid.y)
+                if (turretRef.turretPosition-player.currentPos == player.playerShipOffset)
                 {
+                    turretRef.spawnProc = false;
                     turretRef.placementState = TurretBaseClass.turretPlacementState.followPlayer;
                 }
             }
@@ -173,6 +174,8 @@ public class PlayerBuildMode : MonoBehaviour
     }
     public bool checkArrayForPos(Vector2 position)
     {
+        if (position == player.currentPos) return false;
+        if (position == player.currentPos + (player.playerShipOffset * 2)) return false;
         for (int i = 0; i < blackboard.turrets.Count; i++)
         {
             if (blackboard.turrets[i].turretPosition == position) return false;

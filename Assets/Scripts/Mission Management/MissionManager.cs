@@ -97,9 +97,50 @@ public class MissionManager : MonoBehaviour
             openSafeAreaMenu();
             Debug.Log("Safe Area");
         }
+<<<<<<< Updated upstream
         else if (enemySpawnBounds && blackboard.enemySpawnTriggers[enemySpawnIndex] == progress && !spawnTrigger)
         {
             spawnTrigger = true;
+=======
+        waveIndex++;
+    }
+    private void missionProgressFuncWaveVer()
+    {
+        waveProgress += Time.deltaTime * .01f * missionTimeMultiplier;
+        waveProgInt = (int)(waveProgress * 100);
+
+        //NOTE - is broken :(
+        progress = ((waveIndex * 100) + waveProgInt) / (totalWaves * 100);
+
+        if (waveIndex == 1)
+        {
+            planetProgress = Mathf.Min(50, waveProgress*100);
+        }
+        else if (waveIndex == totalWaves)
+        {
+            planetProgress = Mathf.Max(50, waveProgress * 100);
+        }
+
+        if (waveProgInt < 100)
+        {
+        }
+        else
+        {
+            if (waveIndex != totalWaves)
+            {
+                nextWaveButton.SetActive(true);
+                Debug.Log("Wave Ended");
+            }
+            else
+            {
+                stopMission("Delivery Successful");
+            }
+        }
+
+        if (currentWave.enemySpawns.Length > 0 && enemySpawnIndex < currentWave.enemySpawns.Length && currentWave.enemySpawns[enemySpawnIndex] == waveProgInt && !blockSpawn)
+        {
+            blockSpawn = true;
+>>>>>>> Stashed changes
             enemySpawnIndex++;
             Debug.Log("Spawn Enemy");
             addEnemies();

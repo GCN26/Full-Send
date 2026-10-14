@@ -25,7 +25,7 @@ public class TurretTurret : TurretBaseClass
         if (target != null)
         {
             getFireDir(target.transform.position);
-            shootTimer += Time.deltaTime;
+            shootTimer += Time.deltaTime * turnSpeed;
         }
         else if (target == null)
         {
@@ -41,13 +41,16 @@ public class TurretTurret : TurretBaseClass
     }
     public void getFireDir(Vector3 targetPos)
     {
+        turnTimer += Time.deltaTime;
         var heading = targetPos - this.transform.position;
         direction = heading / heading.magnitude;
         float angle;
         if (heading.x != 0) angle = Vector3.Angle(direction, Vector3.up) * -(heading.x / Mathf.Abs(heading.x));
         else if (heading.y != 0) angle = Vector3.Angle(direction, Vector3.up) * -(heading.y / Mathf.Abs(heading.y));
         else angle = Vector3.Angle(direction, Vector3.right);
-        cannonPivot.transform.localEulerAngles = new(0, 0, angle);
+        Quaternion newRot = Quaternion.Euler(0, 0, angle);
+        if (target == null) currentRot = cannonPivot.transform.rotation;
+        cannonPivot.transform.rotation = Quaternion.Lerp(currentRot, newRot, turnTimer);
     }
     IEnumerator changeTargetFireDir(Vector3 targetPos)
     {
@@ -81,5 +84,34 @@ public class TurretTurret : TurretBaseClass
     public void upgradeDamage(int addDmg)
     {
         bulletDamage += addDmg;
+    }
+
+    public override void UpdateTarget()
+    {
+        if (target == null)
+        {
+            float shortestDistance = Mathf.Infinity;
+            EnemyBaseClass nearestEnemy = null;
+            foreach (EnemyBaseClass enemy in GlobalBlackboard.blackboard.enemies)
+            {
+                float distanceToEnemy = Vector3.Distance(transform.position, enemy.transform.position);
+                if (distanceToEnemy < shortestDistance)
+                {
+                    shortestDistance = distanceToEnemy;
+                    nearestEnemy = enemy;
+                }
+            }
+
+            if (nearestEnemy != null && shortestDistance <= range)
+            {
+                target = nearestEnemy;
+                turnTimer = 0;
+                currentRot = cannonPivot.transform.rotation;
+            }
+            else
+            {
+                target = null;
+            }
+        }
     }
 }

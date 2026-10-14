@@ -1,0 +1,40 @@
+{
+    "missions": [
+        {
+            "name": "Mission A",
+            "actions": [ 0, 1, 2, -1, 2, 1, 0 ],
+            "timeMultiplier": 1.25,
+            "startPlanetHex": "#FF1340",
+            "endPlanetHex": "#FF8000",
+            "difficulty": "Normal",
+            "baseScrap": 10000
+        },
+        {
+            "name": "Mission B",
+            "actions": [ 0, 1, 2, -1, 2, 1, -1, 1, 1 ],
+            "timeMultiplier": 1.25,
+            "startPlanetHex": "#FF1340",
+            "endPlanetHex": "#FF8000",
+            "difficulty": "Normal",
+            "baseScrap": 8000
+        },
+        {
+            "name": "Mission C",
+            "actions": [ 0, 1, 2, -1, 2, 1, 0 ],
+            "timeMultiplier": 1.25,
+            "startPlanetHex": "#FF1340",
+            "endPlanetHex": "#FF8000",
+            "difficulty": "Normal",
+            "baseScrap": 10000
+        },
+        {
+            "name": "Test",
+            "actions": [ 3,3],
+            "timeMultiplier": 1.25,
+            "startPlanetHex": "#FFFFFF",
+            "endPlanetHex": "#FF8000",
+            "difficulty": "Easy",
+            "baseScrap": 10000
+        }
+    ]
+}

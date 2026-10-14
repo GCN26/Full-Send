@@ -30,8 +30,6 @@ public class EnemyBaseClass : MonoBehaviour
     public Vector3 pointPos, movePointPos;
     public GameObject pivot, shipSprite;
 
-    private Coroutine rotateCo1, rotateCo2;
-
     private void OnEnable()
     {
         agent = GetComponent<BehaviorGraphAgent>();
