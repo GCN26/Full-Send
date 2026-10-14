@@ -32,7 +32,7 @@ public class MissionLoader : MonoBehaviour
 
     void Start()
     {
-        missionFile = Resources.Load("TestMissionFile") as TextAsset;
+        missionFile = Resources.Load("MissionFile") as TextAsset;
         mis = JsonUtility.FromJson<Missions>(missionFile.text);
         for(int i = 0; i < mis.missions.Length; i++)
         {

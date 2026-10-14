@@ -231,6 +231,26 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""NextTurret"",
+                    ""type"": ""Button"",
+                    ""id"": ""378b60e0-d236-4409-9fae-0366391c1038"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""PrevTurret"",
+                    ""type"": ""Button"",
+                    ""id"": ""dfc645f6-30d8-421a-a6f7-a2ae5caa9761"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -290,7 +310,7 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": true
                 },
                 {
-                    ""name"": ""Controller"",
+                    ""name"": ""Left Stick"",
                     ""id"": ""7f069cce-3ddc-4079-8132-60cac53daadf"",
                     ""path"": ""2DVector"",
                     ""interactions"": """",
@@ -303,10 +323,10 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
                 {
                     ""name"": ""up"",
                     ""id"": ""f01457d6-e1c7-4b5d-bbaf-eb264f1503b4"",
-                    ""path"": ""<Keyboard>/w"",
+                    ""path"": ""<Gamepad>/leftStick/up"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": "";Keyboard;Keyboard & Mouse"",
+                    ""groups"": "";Gamepad"",
                     ""action"": ""Move"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
@@ -314,10 +334,10 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
                 {
                     ""name"": ""down"",
                     ""id"": ""4d2ca7e3-d912-461f-902b-acb8b397d769"",
-                    ""path"": ""<Keyboard>/s"",
+                    ""path"": ""<Gamepad>/leftStick/down"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": "";Keyboard;Keyboard & Mouse"",
+                    ""groups"": "";Gamepad"",
                     ""action"": ""Move"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
@@ -325,10 +345,10 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
                 {
                     ""name"": ""left"",
                     ""id"": ""ce01d764-25d8-4623-8f97-49b17bb17d5a"",
-                    ""path"": ""<Keyboard>/a"",
+                    ""path"": ""<Gamepad>/leftStick/left"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": "";Keyboard;Keyboard & Mouse"",
+                    ""groups"": "";Gamepad"",
                     ""action"": ""Move"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
@@ -336,10 +356,65 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
                 {
                     ""name"": ""right"",
                     ""id"": ""2126690a-6c3b-442b-865e-04ef16c30976"",
-                    ""path"": ""<Keyboard>/d"",
+                    ""path"": ""<Gamepad>/leftStick/right"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": "";Keyboard;Keyboard & Mouse"",
+                    ""groups"": "";Gamepad"",
+                    ""action"": ""Move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""D-Pad"",
+                    ""id"": ""14bce6e9-68a7-48f8-86a7-fa71c6cb52b7"",
+                    ""path"": ""2DVector"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Move"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""up"",
+                    ""id"": ""6dc7f77f-2051-4830-ad50-a9daca4784ba"",
+                    ""path"": ""<Gamepad>/dpad/up"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
+                    ""action"": ""Move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""down"",
+                    ""id"": ""987f0dbd-929a-4ddd-a8ff-4c1ab1948e36"",
+                    ""path"": ""<Gamepad>/dpad/down"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
+                    ""action"": ""Move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""left"",
+                    ""id"": ""992e97ae-1cad-4438-83fb-c8e77eef21c4"",
+                    ""path"": ""<Gamepad>/dpad/left"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
+                    ""action"": ""Move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""right"",
+                    ""id"": ""731bb6c2-e4b3-4741-8f26-a0e15e02f243"",
+                    ""path"": ""<Gamepad>/dpad/right"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
                     ""action"": ""Move"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
@@ -361,13 +436,24 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
                     ""path"": ""<Mouse>/leftButton"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": """",
+                    ""groups"": "";Keyboard & Mouse"",
                     ""action"": ""Fire"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
                 {
-                    ""name"": ""2D Vector"",
+                    ""name"": """",
+                    ""id"": ""2edf6423-5f17-4a18-b737-a5c5443634e0"",
+                    ""path"": ""<Gamepad>/rightTrigger"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
+                    ""action"": ""Fire"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""Keys"",
                     ""id"": ""5b4fabca-de0b-4ea8-8c8d-1d9a99c93473"",
                     ""path"": ""2DVector"",
                     ""interactions"": """",
@@ -417,6 +503,61 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";Keyboard"",
+                    ""action"": ""MoveReticle"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""Right Stick"",
+                    ""id"": ""96b156ab-0744-4935-b70f-6906551448db"",
+                    ""path"": ""2DVector"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MoveReticle"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""up"",
+                    ""id"": ""d076c5d2-29fe-4c45-bb40-e0f68bd31045"",
+                    ""path"": ""<Gamepad>/rightStick/up"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
+                    ""action"": ""MoveReticle"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""down"",
+                    ""id"": ""4e4dc063-0401-4446-9a25-aa39c31fcd4f"",
+                    ""path"": ""<Gamepad>/rightStick/down"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
+                    ""action"": ""MoveReticle"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""left"",
+                    ""id"": ""77c0b893-6517-478b-938c-0023ed4e5e01"",
+                    ""path"": ""<Gamepad>/rightStick/left"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
+                    ""action"": ""MoveReticle"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""right"",
+                    ""id"": ""f02971c1-1669-4cfa-aca0-009507ec4784"",
+                    ""path"": ""<Gamepad>/rightStick/right"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
                     ""action"": ""MoveReticle"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
@@ -533,12 +674,56 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
+                    ""id"": ""e0b33e2e-b807-4247-b3e9-8fc6c55275f2"",
+                    ""path"": ""<Gamepad>/buttonWest"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
+                    ""action"": ""AttackMode"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
                     ""id"": ""3ad8679b-7b13-489b-a9c8-8227d1161c2b"",
                     ""path"": ""<Keyboard>/p"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";Keyboard & Mouse;Keyboard"",
                     ""action"": ""BuildMode"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""09496fe7-59de-4587-bc10-4e74f5366c1a"",
+                    ""path"": ""<Gamepad>/buttonNorth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
+                    ""action"": ""BuildMode"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""08ed7ae2-3964-4407-b67a-babca065b9d7"",
+                    ""path"": ""<Gamepad>/rightShoulder"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
+                    ""action"": ""NextTurret"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""0234349f-de4b-489a-915e-50f056e2cb2a"",
+                    ""path"": ""<Gamepad>/leftShoulder"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
+                    ""action"": ""PrevTurret"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -566,7 +751,18 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
                     ""path"": ""<Keyboard>/escape"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": """",
+                    ""groups"": "";Keyboard;Keyboard & Mouse"",
+                    ""action"": ""Pause"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""1a1be7e6-667a-4a87-9443-8cee3de25dba"",
+                    ""path"": ""<Gamepad>/start"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
                     ""action"": ""Pause"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
@@ -591,7 +787,7 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
                     ""name"": ""Submit"",
                     ""type"": ""Button"",
                     ""id"": ""54c7f5b9-7dbb-4520-8cfd-16e963e8accb"",
-                    ""expectedControlType"": ""Button"",
+                    ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false,
@@ -601,7 +797,7 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
                     ""name"": ""Cancel"",
                     ""type"": ""Button"",
                     ""id"": ""b88a6099-56a4-441f-a5a1-9e75039260bc"",
-                    ""expectedControlType"": ""Button"",
+                    ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false,
@@ -949,7 +1145,7 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
                     ""path"": ""*/{Submit}"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": ""Keyboard&Mouse;Gamepad;Touch;Joystick;XR"",
+                    ""groups"": ""Keyboard&Mouse;Gamepad;Touch;Joystick;XR;Keyboard & Mouse;Keyboard"",
                     ""action"": ""Submit"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
@@ -1055,6 +1251,17 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
+                    ""id"": ""5387f9dc-4cb1-4b14-af74-6f5829c77fe3"",
+                    ""path"": ""<Gamepad>/rightTrigger"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
+                    ""action"": ""Click"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
                     ""id"": ""49b77eb9-d629-4d08-a792-6fd200ff0b7e"",
                     ""path"": ""<Mouse>/scroll"",
                     ""interactions"": """",
@@ -1138,6 +1345,17 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
                     ""isOR"": false
                 }
             ]
+        },
+        {
+            ""name"": ""Gamepad"",
+            ""bindingGroup"": ""Gamepad"",
+            ""devices"": [
+                {
+                    ""devicePath"": ""<Gamepad>"",
+                    ""isOptional"": false,
+                    ""isOR"": false
+                }
+            ]
         }
     ]
 }");
@@ -1157,6 +1375,8 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
         m_Player_DEBUGSwitchSniper = m_Player.FindAction("DEBUG SwitchSniper", throwIfNotFound: true);
         m_Player_AttackMode = m_Player.FindAction("AttackMode", throwIfNotFound: true);
         m_Player_BuildMode = m_Player.FindAction("BuildMode", throwIfNotFound: true);
+        m_Player_NextTurret = m_Player.FindAction("NextTurret", throwIfNotFound: true);
+        m_Player_PrevTurret = m_Player.FindAction("PrevTurret", throwIfNotFound: true);
         // Menu
         m_Menu = asset.FindActionMap("Menu", throwIfNotFound: true);
         m_Menu_Pause = m_Menu.FindAction("Pause", throwIfNotFound: true);
@@ -1268,6 +1488,8 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_DEBUGSwitchSniper;
     private readonly InputAction m_Player_AttackMode;
     private readonly InputAction m_Player_BuildMode;
+    private readonly InputAction m_Player_NextTurret;
+    private readonly InputAction m_Player_PrevTurret;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -1336,6 +1558,14 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @BuildMode => m_Wrapper.m_Player_BuildMode;
         /// <summary>
+        /// Provides access to the underlying input action "Player/NextTurret".
+        /// </summary>
+        public InputAction @NextTurret => m_Wrapper.m_Player_NextTurret;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/PrevTurret".
+        /// </summary>
+        public InputAction @PrevTurret => m_Wrapper.m_Player_PrevTurret;
+        /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
         public InputActionMap Get() { return m_Wrapper.m_Player; }
@@ -1403,6 +1633,12 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
             @BuildMode.started += instance.OnBuildMode;
             @BuildMode.performed += instance.OnBuildMode;
             @BuildMode.canceled += instance.OnBuildMode;
+            @NextTurret.started += instance.OnNextTurret;
+            @NextTurret.performed += instance.OnNextTurret;
+            @NextTurret.canceled += instance.OnNextTurret;
+            @PrevTurret.started += instance.OnPrevTurret;
+            @PrevTurret.performed += instance.OnPrevTurret;
+            @PrevTurret.canceled += instance.OnPrevTurret;
         }
 
         /// <summary>
@@ -1456,6 +1692,12 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
             @BuildMode.started -= instance.OnBuildMode;
             @BuildMode.performed -= instance.OnBuildMode;
             @BuildMode.canceled -= instance.OnBuildMode;
+            @NextTurret.started -= instance.OnNextTurret;
+            @NextTurret.performed -= instance.OnNextTurret;
+            @NextTurret.canceled -= instance.OnNextTurret;
+            @PrevTurret.started -= instance.OnPrevTurret;
+            @PrevTurret.performed -= instance.OnPrevTurret;
+            @PrevTurret.canceled -= instance.OnPrevTurret;
         }
 
         /// <summary>
@@ -1806,6 +2048,19 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
             return asset.controlSchemes[m_KeyboardMouseSchemeIndex];
         }
     }
+    private int m_GamepadSchemeIndex = -1;
+    /// <summary>
+    /// Provides access to the input control scheme.
+    /// </summary>
+    /// <seealso cref="UnityEngine.InputSystem.InputControlScheme" />
+    public InputControlScheme GamepadScheme
+    {
+        get
+        {
+            if (m_GamepadSchemeIndex == -1) m_GamepadSchemeIndex = asset.FindControlSchemeIndex("Gamepad");
+            return asset.controlSchemes[m_GamepadSchemeIndex];
+        }
+    }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Player" which allows adding and removing callbacks.
     /// </summary>
@@ -1911,6 +2166,20 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnBuildMode(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "NextTurret" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnNextTurret(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "PrevTurret" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnPrevTurret(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Menu" which allows adding and removing callbacks.

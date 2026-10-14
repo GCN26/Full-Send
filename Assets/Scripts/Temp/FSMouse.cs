@@ -19,6 +19,7 @@ public class FSMouse : MonoBehaviour
 
     void Update()
     {
+        //NOTE - FIX STUTTERING
         if (moveInput.WasReleasedThisFrame() && !moveInput.WasPerformedThisFrame())
         {
             moving = false;

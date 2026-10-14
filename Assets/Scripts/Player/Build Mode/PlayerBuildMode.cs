@@ -46,6 +46,11 @@ public class PlayerBuildMode : MonoBehaviour
     void Start()
     {
         player = this.gameObject.GetComponent<PlayerMovement>();
+
+        //PLAYER INPUT
+        player.inputs.Player.PrevTurret.performed += prevTurret;
+        player.inputs.Player.NextTurret.performed += nextTurret;
+
         blackboard = GlobalBlackboard.blackboard;
         spawnGrid();
     }
@@ -206,6 +211,16 @@ public class PlayerBuildMode : MonoBehaviour
                 }
             }
         }
+    }
+    public void nextTurret(InputAction.CallbackContext action)
+    {
+
+        //NOTE - FIX SWITCHING TO BASE CLASS
+        selectTurretType(((int)currentSelection + 1) % sizeof(TurretTypes));
+    }
+    public void prevTurret(InputAction.CallbackContext action)
+    {
+        selectTurretType(((int)currentSelection - 1) % sizeof(TurretTypes));
     }
 
 }

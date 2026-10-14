@@ -10,7 +10,6 @@ public class TempMenuScript : MonoBehaviour
     public GameObject[] pauseObjects;
     public GameObject mainMenu;
     public PlayerMovement player;
-    private bool mainMenuOpen;
 
     [SerializeField]
     private Button startButton;
@@ -20,18 +19,18 @@ public class TempMenuScript : MonoBehaviour
     private void Start()
     {
         if(startButton != null)startButton.Select();
-        //Time.timeScale = 0;
-        //mainMenuOpen = true;
+
+        //PLAYER INPUT
+        player.inputs.Menu.Pause.performed += pauseGame;
     }
     public void startGame()
     {
         mainMenu.SetActive(false);
-        mainMenuOpen = false;
         Time.timeScale = 1;
     }
     public void pauseGame(InputAction.CallbackContext action)
     {
-        if (!mainMenuOpen)
+        if (Time.timeScale != 0)
         {
             //SceneManager.LoadScene("MissionSelect");
             Time.timeScale = 0;
@@ -40,6 +39,10 @@ public class TempMenuScript : MonoBehaviour
                 go.SetActive(true);
             }
             resumeButton.Select();
+        }
+        else
+        {
+            resumeGame();
         }
         }
     public void resumeGame()

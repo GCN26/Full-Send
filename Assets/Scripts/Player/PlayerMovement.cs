@@ -37,7 +37,7 @@ public class PlayerMovement : MonoBehaviour
 
     public Slider healthBar;
 
-    private PlayerInputMaps inputs;
+    public PlayerInputMaps inputs;
     [SerializeField] private Reticle reticle;
     private TempMenuScript menu;
 
@@ -49,6 +49,7 @@ public class PlayerMovement : MonoBehaviour
         inputs = new();
         inputs.Enable();
 
+        //PLAYER INPUT
         inputs.Player.Move.performed += OnMove;
         //inputs.Player.Fire.performed += turretBuilder.checkAllGridsForPlacement;
         inputs.Player.AttackMode.performed += switchToAttackMode;
