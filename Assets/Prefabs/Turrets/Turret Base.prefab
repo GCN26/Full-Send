@@ -110,14 +110,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EscortBaseClass
   turretIndex: 0
+  turretTypeStr: 
   placementState: 0
   health: 25
   maxHealth: 25
   turretPosition: {x: 0, y: 0}
   range: 0
+  baseRange: 0
   target: {fileID: 0}
-  targetlessDirection: {fileID: 6068323919059896538}
   rateOfFire: 1
+  targetlessDirection: {fileID: 6068323919059896538}
   shootTimer: 0
   fireCooldown: 0
   explosion: {fileID: 8802863180094645589, guid: c58b4c18056b68247abc9c29dece98b2, type: 3}
@@ -414,7 +416,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 1, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 1, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &6830622505994073349
 GameObject:

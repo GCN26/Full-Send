@@ -12,10 +12,8 @@ public class TurretTurret : TurretBaseClass
 
     [SerializeField]
     protected GameObject bullet;
-    [SerializeField]
-    protected float bulletSpeed;
-    [SerializeField]
-    protected int bulletDamage;
+    public float bulletSpeed;
+    public int bulletDamage;
 
     public override void Update()
     {

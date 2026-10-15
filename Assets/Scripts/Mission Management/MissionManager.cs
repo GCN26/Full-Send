@@ -1,8 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Threading;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -53,7 +53,8 @@ public class MissionManager : MonoBehaviour
     public TextMeshProUGUI playerScrapDisplay;
     public TextMeshProUGUI missionNameDisplay;
     public TextMeshProUGUI playerTurretDisplay;
-    public Slider missionProgressBar;
+    public TextMeshProUGUI playerMoneyDisplay;
+    public TextMeshProUGUI waveProgressDisplay;
     public GameObject nextWaveButton;
 
 
@@ -71,7 +72,8 @@ public class MissionManager : MonoBehaviour
     //TEMP
     [SerializeField] private Button resultsButtonFocus;
 
-
+    [SerializeField] private ScreenTransition screenTrans;
+    [SerializeField] private FSSceneLoad sceneLoader;
     void Start()
     {
         blackboard = GlobalBlackboard.blackboard;
@@ -90,48 +92,8 @@ public class MissionManager : MonoBehaviour
 
         //Temp
         playerScrapDisplay.text = "Scrap: " + blackboard.playerScrap;
+        playerMoneyDisplay.text = "Money: " + GlobalBlackboard.money;
     }
-
-    //Temporary - Gives mission 100 second timer and spawns enemies every 10 seconds
-    //private void missionProgressFunc()
-    //{
-    //    blackboard.missionProgress += Time.deltaTime * .01f * missionTimeMultiplier;
-    //    progress = Mathf.Min((int)(blackboard.missionProgress * 100),100);
-    //    missionProgressBar.value = blackboard.missionProgress;
-
-    //    bool safeAreaBounds = blackboard.safeAreaTriggers.Length > safeAreaIndex;
-    //    bool enemySpawnBounds = blackboard.enemySpawnTriggers.Length > enemySpawnIndex;
-    //    bool debrisSpawnBounds = blackboard.debrisSpawnTriggers.Length > debrisSpawnIndex;
-
-    //    if (safeAreaBounds && blackboard.safeAreaTriggers[safeAreaIndex] == progress && !spawnTrigger)
-    //    {
-    //        spawnTrigger = true;
-    //        openSafeAreaMenu();
-    //        Debug.Log("Safe Area");
-    //    }
-    //    else if (enemySpawnBounds && blackboard.enemySpawnTriggers[enemySpawnIndex] == progress && !spawnTrigger)
-    //    {
-    //        spawnTrigger = true;
-    //        enemySpawnIndex++;
-    //        Debug.Log("Spawn Enemy");
-    //        addEnemies();
-    //    }
-    //    else if (debrisSpawnBounds && blackboard.debrisSpawnTriggers[debrisSpawnIndex] == progress && !spawnTrigger)
-    //    {
-    //        spawnTrigger = true;
-    //        debrisSpawnIndex++;
-    //        Debug.Log("Spawn Debris");
-    //        addDebris();
-    //    }
-    //    else
-    //    {
-    //        spawnTrigger = false;
-    //    }
-    //    if(progress == 100)
-    //    {
-    //        stopMission("Delivery Successful");
-    //    }
-    //}
 
     public void startNextWave()
     {
@@ -159,8 +121,11 @@ public class MissionManager : MonoBehaviour
     }
     private void missionProgressFuncWaveVer()
     {
-        Debug.Log("AA");
+        waveProgressDisplay.text = "Wave #" + waveIndex + " - " + waveProgInt + "%";
         waveProgress += Time.deltaTime * .01f * missionTimeMultiplier;
+
+        waveProgress = Mathf.Min(1, waveProgress);
+
         waveProgInt = (int)(waveProgress * 100);
         if (waveIndex == 1)
         {
@@ -176,8 +141,11 @@ public class MissionManager : MonoBehaviour
         }
         else
         {
-            nextWaveButton.SetActive(true);
-            Debug.Log("Wave Ended");
+            if (blackboard.enemies.Count == 0)
+            {
+                nextWaveButton.SetActive(true);
+                Debug.Log("Wave Ended");
+            }
         }
 
         if (currentWave.enemySpawns.Length > 0 && enemySpawnIndex < currentWave.enemySpawns.Length && currentWave.enemySpawns[enemySpawnIndex] == waveProgInt && !blockSpawn)
@@ -254,17 +222,25 @@ public class MissionManager : MonoBehaviour
     }
     public void openSafeAreaMenu()
     {
-        safeAreaCloseButton.Select();
+        blackboard.playerObject.switchToAttackMode(new InputAction.CallbackContext());
+
+        //safeAreaCloseButton.Select();
         //safeAreaIndex++;
-        safeAreaMenu.SetActive(true);
+        //safeAreaMenu.SetActive(true);
+        screenTrans.gameObject.SetActive(true);
         prevTimeScale = Time.timeScale;
         Time.timeScale = 0;
     }
     public void closeSafeAreaMenu()
     {
-        safeAreaMenu.SetActive(false);
+        screenTrans.gameObject.SetActive(true);
+        //safeAreaMenu.SetActive(false);
         startNextWave();
         Time.timeScale = prevTimeScale;
+    }
+    public void safeAreaFunc(bool b)
+    {
+        safeAreaMenu.SetActive(b);
     }
 
     public void loadMission(Mission mission)
@@ -340,11 +316,11 @@ public class MissionManager : MonoBehaviour
     }
     public void restartMission()
     {
-        SceneManager.LoadScene("MissionScene");
+        sceneLoader.fsLoadScene("MissionScene");
     }
     public void quitToMenu()
     {
         Random.InitState(GlobalBlackboard.seed);
-        SceneManager.LoadScene("MissionSelect");
+        sceneLoader.fsLoadScene("MissionSelect");
     }
 }

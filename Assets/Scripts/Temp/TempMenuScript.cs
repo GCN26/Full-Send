@@ -16,12 +16,14 @@ public class TempMenuScript : MonoBehaviour
     [SerializeField]
     private Button resumeButton;
 
+    [SerializeField] private FSSceneLoad sceneLoader;
+
     private void Start()
     {
         if(startButton != null)startButton.Select();
 
         //PLAYER INPUT
-        player.inputs.Menu.Pause.performed += pauseGame;
+        if(player != null)player.inputs.Menu.Pause.performed += pauseGame;
     }
     public void startGame()
     {
@@ -60,6 +62,6 @@ public class TempMenuScript : MonoBehaviour
     public void goToMenu()
     {
         Time.timeScale = 1;
-        SceneManager.LoadScene("MainMenu");
+        sceneLoader.fsLoadScene("MainMenu");
     }
 }

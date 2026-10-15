@@ -15,23 +15,6 @@ public class BuildModeGrid : MonoBehaviour
         player = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerMovement>();
         position = new((int)transform.position.x, (int)transform.position.y);
     }
-    //private void OnMouseOver()
-    //{
-    //    if (!hovering)
-    //    {
-    //        hovering = true;
-    //    }
-    //}
-    //private void OnMouseExit()
-    //{
-    //    hovering = false;
-    //}
-    public void OnReticleTrigger()
-    {
-        //Currently linked in the player script for spacebar fire func
-        //Was on mouse down
-        if(mainScript.enabled) funcClick();
-    }
     public void funcClick()
     {
         mainScript.placeTurret(mainScript.currentSelection, position);

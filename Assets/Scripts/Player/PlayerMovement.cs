@@ -62,6 +62,10 @@ public class PlayerMovement : MonoBehaviour
     {
         currentPos = new((int)transform.position.x, (int)transform.position.y);
     }
+    private void OnDisable()
+    {
+        inputs.Disable();
+    }
 
     void Update()
     {
@@ -219,7 +223,6 @@ public class PlayerMovement : MonoBehaviour
     private bool checkForCollision(Vector2Int direction)
     {
         Vector2 dir = direction + new Vector2Int((int)transform.position.x, (int)transform.position.y) + playerShipOffset;
-        Debug.Log(dir);
         Collider2D[] intersectingArr = Physics2D.OverlapBoxAll(dir, new(2.5f, .5f), 0);
         //Checks to see if movement in specified direction will collide with a stationary turret. If it does, prevent moving.
         foreach (Collider2D intersecting in intersectingArr)

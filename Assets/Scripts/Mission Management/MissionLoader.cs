@@ -17,6 +17,9 @@ public class MissionLoader : MonoBehaviour
     public Image startPlanet;
     public Image endPlanet;
 
+
+    [SerializeField] private FSSceneLoad sceneLoader;
+
     [System.Serializable]
     public class Missions
     {
@@ -75,7 +78,7 @@ public class MissionLoader : MonoBehaviour
         Random.InitState((int)System.DateTime.Now.Ticks);
 
         if (selectedMission == null) selectMission(0);
-        SceneManager.LoadScene("MissionScene");
+        sceneLoader.fsLoadScene("MissionScene");
     }
 }
 

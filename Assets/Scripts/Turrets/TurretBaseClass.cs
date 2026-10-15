@@ -5,6 +5,7 @@ using UnityEngine.UI;
 public class TurretBaseClass : MonoBehaviour
 {
     public int turretIndex;
+    public string turretTypeStr;
     protected MissionManager missionManager;
     public enum turretPlacementState
     {
@@ -15,22 +16,20 @@ public class TurretBaseClass : MonoBehaviour
 
     [SerializeField]
     [Range(0, 100)]
-    private int health;
+    public int health;
     [SerializeField]
     [Range(0, 100)]
-    private int maxHealth;
+    public int maxHealth;
 
     public Vector2Int turretPosition;
 
-    [SerializeField]
-    protected float range;
-    protected float baseRange;
+    public float range;
+    public float baseRange;
     public EnemyBaseClass target;
+    public float rateOfFire;
 
     [SerializeField]
     protected Transform targetlessDirection;
-    [SerializeField]
-    protected float rateOfFire;
     [SerializeField]
     protected float shootTimer;
     [SerializeField]

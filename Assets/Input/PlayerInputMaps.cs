@@ -173,46 +173,6 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
                     ""priority"": 0
                 },
                 {
-                    ""name"": ""DEBUG SwitchFollow"",
-                    ""type"": ""Button"",
-                    ""id"": ""df41c017-d44d-49d0-ad4a-804b1d7d57cb"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false,
-                    ""priority"": 0
-                },
-                {
-                    ""name"": ""DEBUG SwitchStationary"",
-                    ""type"": ""Button"",
-                    ""id"": ""45057a86-adf0-46b1-b2f8-2223d81781b2"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false,
-                    ""priority"": 0
-                },
-                {
-                    ""name"": ""DEBUG SwitchAR"",
-                    ""type"": ""Button"",
-                    ""id"": ""5b4b7be9-5f72-40e7-a1aa-32c59f2ff80a"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false,
-                    ""priority"": 0
-                },
-                {
-                    ""name"": ""DEBUG SwitchSniper"",
-                    ""type"": ""Button"",
-                    ""id"": ""08df729e-c093-49aa-b022-4e1fd299daf2"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false,
-                    ""priority"": 0
-                },
-                {
                     ""name"": ""AttackMode"",
                     ""type"": ""Button"",
                     ""id"": ""1e98b4d9-7954-47eb-b192-38efb24fbfda"",
@@ -614,50 +574,6 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": "";Keyboard;Keyboard & Mouse"",
                     ""action"": ""Turret 5"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""46d7ba09-ffaf-43e5-a277-c32047c7f728"",
-                    ""path"": ""<Keyboard>/f"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": "";Keyboard;Keyboard & Mouse"",
-                    ""action"": ""DEBUG SwitchFollow"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""24ea1c68-b6e5-4aac-a6c0-852895f82d9f"",
-                    ""path"": ""<Keyboard>/g"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": "";Keyboard;Keyboard & Mouse"",
-                    ""action"": ""DEBUG SwitchStationary"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""b9d54117-b191-40cb-8eeb-b0e6fce75cd6"",
-                    ""path"": ""<Keyboard>/9"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": "";Keyboard;Keyboard & Mouse"",
-                    ""action"": ""DEBUG SwitchAR"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""1ea27427-7670-4cc3-9267-8991ed346e7b"",
-                    ""path"": ""<Keyboard>/0"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": "";Keyboard;Keyboard & Mouse"",
-                    ""action"": ""DEBUG SwitchSniper"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -1369,10 +1285,6 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
         m_Player_Turret3 = m_Player.FindAction("Turret 3", throwIfNotFound: true);
         m_Player_Turret4 = m_Player.FindAction("Turret 4", throwIfNotFound: true);
         m_Player_Turret5 = m_Player.FindAction("Turret 5", throwIfNotFound: true);
-        m_Player_DEBUGSwitchFollow = m_Player.FindAction("DEBUG SwitchFollow", throwIfNotFound: true);
-        m_Player_DEBUGSwitchStationary = m_Player.FindAction("DEBUG SwitchStationary", throwIfNotFound: true);
-        m_Player_DEBUGSwitchAR = m_Player.FindAction("DEBUG SwitchAR", throwIfNotFound: true);
-        m_Player_DEBUGSwitchSniper = m_Player.FindAction("DEBUG SwitchSniper", throwIfNotFound: true);
         m_Player_AttackMode = m_Player.FindAction("AttackMode", throwIfNotFound: true);
         m_Player_BuildMode = m_Player.FindAction("BuildMode", throwIfNotFound: true);
         m_Player_NextTurret = m_Player.FindAction("NextTurret", throwIfNotFound: true);
@@ -1482,10 +1394,6 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Turret3;
     private readonly InputAction m_Player_Turret4;
     private readonly InputAction m_Player_Turret5;
-    private readonly InputAction m_Player_DEBUGSwitchFollow;
-    private readonly InputAction m_Player_DEBUGSwitchStationary;
-    private readonly InputAction m_Player_DEBUGSwitchAR;
-    private readonly InputAction m_Player_DEBUGSwitchSniper;
     private readonly InputAction m_Player_AttackMode;
     private readonly InputAction m_Player_BuildMode;
     private readonly InputAction m_Player_NextTurret;
@@ -1533,22 +1441,6 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/Turret5".
         /// </summary>
         public InputAction @Turret5 => m_Wrapper.m_Player_Turret5;
-        /// <summary>
-        /// Provides access to the underlying input action "Player/DEBUGSwitchFollow".
-        /// </summary>
-        public InputAction @DEBUGSwitchFollow => m_Wrapper.m_Player_DEBUGSwitchFollow;
-        /// <summary>
-        /// Provides access to the underlying input action "Player/DEBUGSwitchStationary".
-        /// </summary>
-        public InputAction @DEBUGSwitchStationary => m_Wrapper.m_Player_DEBUGSwitchStationary;
-        /// <summary>
-        /// Provides access to the underlying input action "Player/DEBUGSwitchAR".
-        /// </summary>
-        public InputAction @DEBUGSwitchAR => m_Wrapper.m_Player_DEBUGSwitchAR;
-        /// <summary>
-        /// Provides access to the underlying input action "Player/DEBUGSwitchSniper".
-        /// </summary>
-        public InputAction @DEBUGSwitchSniper => m_Wrapper.m_Player_DEBUGSwitchSniper;
         /// <summary>
         /// Provides access to the underlying input action "Player/AttackMode".
         /// </summary>
@@ -1615,18 +1507,6 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
             @Turret5.started += instance.OnTurret5;
             @Turret5.performed += instance.OnTurret5;
             @Turret5.canceled += instance.OnTurret5;
-            @DEBUGSwitchFollow.started += instance.OnDEBUGSwitchFollow;
-            @DEBUGSwitchFollow.performed += instance.OnDEBUGSwitchFollow;
-            @DEBUGSwitchFollow.canceled += instance.OnDEBUGSwitchFollow;
-            @DEBUGSwitchStationary.started += instance.OnDEBUGSwitchStationary;
-            @DEBUGSwitchStationary.performed += instance.OnDEBUGSwitchStationary;
-            @DEBUGSwitchStationary.canceled += instance.OnDEBUGSwitchStationary;
-            @DEBUGSwitchAR.started += instance.OnDEBUGSwitchAR;
-            @DEBUGSwitchAR.performed += instance.OnDEBUGSwitchAR;
-            @DEBUGSwitchAR.canceled += instance.OnDEBUGSwitchAR;
-            @DEBUGSwitchSniper.started += instance.OnDEBUGSwitchSniper;
-            @DEBUGSwitchSniper.performed += instance.OnDEBUGSwitchSniper;
-            @DEBUGSwitchSniper.canceled += instance.OnDEBUGSwitchSniper;
             @AttackMode.started += instance.OnAttackMode;
             @AttackMode.performed += instance.OnAttackMode;
             @AttackMode.canceled += instance.OnAttackMode;
@@ -1674,18 +1554,6 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
             @Turret5.started -= instance.OnTurret5;
             @Turret5.performed -= instance.OnTurret5;
             @Turret5.canceled -= instance.OnTurret5;
-            @DEBUGSwitchFollow.started -= instance.OnDEBUGSwitchFollow;
-            @DEBUGSwitchFollow.performed -= instance.OnDEBUGSwitchFollow;
-            @DEBUGSwitchFollow.canceled -= instance.OnDEBUGSwitchFollow;
-            @DEBUGSwitchStationary.started -= instance.OnDEBUGSwitchStationary;
-            @DEBUGSwitchStationary.performed -= instance.OnDEBUGSwitchStationary;
-            @DEBUGSwitchStationary.canceled -= instance.OnDEBUGSwitchStationary;
-            @DEBUGSwitchAR.started -= instance.OnDEBUGSwitchAR;
-            @DEBUGSwitchAR.performed -= instance.OnDEBUGSwitchAR;
-            @DEBUGSwitchAR.canceled -= instance.OnDEBUGSwitchAR;
-            @DEBUGSwitchSniper.started -= instance.OnDEBUGSwitchSniper;
-            @DEBUGSwitchSniper.performed -= instance.OnDEBUGSwitchSniper;
-            @DEBUGSwitchSniper.canceled -= instance.OnDEBUGSwitchSniper;
             @AttackMode.started -= instance.OnAttackMode;
             @AttackMode.performed -= instance.OnAttackMode;
             @AttackMode.canceled -= instance.OnAttackMode;
@@ -2124,34 +1992,6 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnTurret5(InputAction.CallbackContext context);
-        /// <summary>
-        /// Method invoked when associated input action "DEBUG SwitchFollow" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnDEBUGSwitchFollow(InputAction.CallbackContext context);
-        /// <summary>
-        /// Method invoked when associated input action "DEBUG SwitchStationary" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnDEBUGSwitchStationary(InputAction.CallbackContext context);
-        /// <summary>
-        /// Method invoked when associated input action "DEBUG SwitchAR" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnDEBUGSwitchAR(InputAction.CallbackContext context);
-        /// <summary>
-        /// Method invoked when associated input action "DEBUG SwitchSniper" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnDEBUGSwitchSniper(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "AttackMode" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>

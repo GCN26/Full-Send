@@ -143,6 +143,7 @@ public class PlayerBuildMode : MonoBehaviour
     private TurretBaseClass adjustTurret(TurretBaseClass turret, string name, Vector2Int coords)
     {
         turret.gameObject.name = name;
+        turret.turretTypeStr = name;
         turret.turretPosition = coords;
         return turret;
     }
@@ -199,11 +200,6 @@ public class PlayerBuildMode : MonoBehaviour
         {
             foreach (BuildModeGrid gridTile in buildGrid)
             {
-                //if (gridTile.position == reticle.reticlePos)
-                //{
-                //    gridTile.OnReticleTrigger();
-                //    return;
-                //}
                 if (gridTile.hovering)
                 {
                     gridTile.funcClick();

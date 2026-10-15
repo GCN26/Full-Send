@@ -4,9 +4,10 @@ using UnityEngine.SceneManagement;
 
 public class MainMenuScript : MonoBehaviour
 {
+    [SerializeField] private FSSceneLoad sceneLoader;
     public void StartGame()
     {
         GlobalBlackboard.seed = (int)System.DateTime.Now.Ticks;
-        SceneManager.LoadScene("MissionSelect");
+        sceneLoader.fsLoadScene("MissionSelect");
     }
 }

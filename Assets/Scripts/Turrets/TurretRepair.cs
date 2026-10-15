@@ -6,6 +6,7 @@ public class TurretRepair : TurretBaseClass
     [SerializeField]
     private int healAmount;
     public List<TurretBaseClass> turretHealTargets;
+    public RepairRadius radius;
 
     void Start()
     {
