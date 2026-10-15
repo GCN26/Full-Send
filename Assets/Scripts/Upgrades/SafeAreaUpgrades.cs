@@ -89,11 +89,11 @@ public class SafeAreaUpgrades : MonoBehaviour
             manager.playerMoneyDisplay.text = "Money: " + GlobalBlackboard.money;
             switch (type)
             {
-                case 1: upgradeFireRate("Turret_Turret", 1); break;
-                case 2: upgradeFireRate("Turret_Rocket", 1); break;
+                case 1: upgradeFireRate("Turret_Turret", 0.2f); break;
+                case 2: upgradeFireRate("Turret_Rocket", 0.2f); break;
                 //No grapple upgrades
-                case 4: upgradeFireRate("Turret_Anti", 1); break;
-                case 5: upgradeFireRate("Turret_Repair", 1); break;
+                case 4: upgradeFireRate("Turret_Anti", 0.2f); break;
+                case 5: upgradeFireRate("Turret_Repair", 0.2f); break;
             }
         }
     }

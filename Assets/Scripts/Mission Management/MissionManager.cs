@@ -74,6 +74,7 @@ public class MissionManager : MonoBehaviour
 
     [SerializeField] private ScreenTransition screenTrans;
     [SerializeField] private FSSceneLoad sceneLoader;
+    private bool triggerSetResults = false;
     void Start()
     {
         blackboard = GlobalBlackboard.blackboard;
@@ -143,8 +144,12 @@ public class MissionManager : MonoBehaviour
         {
             if (blackboard.enemies.Count == 0)
             {
-                nextWaveButton.SetActive(true);
-                Debug.Log("Wave Ended");
+                if(waveIndex != totalWaves) nextWaveButton.SetActive(true);
+                else
+                {
+                    stopMission("Delivery Successful");
+                }
+                    Debug.Log("Wave Ended");
             }
         }
 
@@ -281,8 +286,9 @@ public class MissionManager : MonoBehaviour
         prevTimeScale = Time.timeScale;
         while (timer > 0)
         {
-            if (Time.timeScale - Time.unscaledDeltaTime <= 0)
+            if (Time.timeScale - Time.unscaledDeltaTime <= 0 && !triggerSetResults)
             {
+                triggerSetResults = true;
                 setResults(status);
             }
             timer -= Time.unscaledDeltaTime;
@@ -300,11 +306,16 @@ public class MissionManager : MonoBehaviour
     public void setResults(string status)
     {
         resultsMenu.SetActive(true);
+        //add money visuals
         progressBox.text = "Progress: " + progress.ToString() +"%";
         scrapBox.text = "Scrap Spent: " + (blackboard.scrapSpent *-1).ToString();
         buildBox.text = "Turrets Placed: "+blackboard.builds.ToString();
         killsBox.text = "Enemies Killed: "+blackboard.kills.ToString();
         statusBox.text = "Status: " + status;
+        if(status == "Delivery Successful")
+        {
+            GlobalBlackboard.money += currentMission.rewardMoney;
+        }
     }
     private int getGraded(string status)
     {
