@@ -7,7 +7,9 @@ public class MainMenuScript : MonoBehaviour
     [SerializeField] private FSSceneLoad sceneLoader;
     public void StartGame()
     {
+        GlobalBlackboard.money = 1000;//TEMP
         GlobalBlackboard.seed = (int)System.DateTime.Now.Ticks;
+        GlobalBlackboard.savedActiveStates.Clear();
         sceneLoader.fsLoadScene("MissionSelect");
     }
 }

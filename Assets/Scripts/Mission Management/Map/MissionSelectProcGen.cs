@@ -8,8 +8,9 @@ public class MissionSelectProcGen : MonoBehaviour
 {
     [SerializeField] private RectTransform rootNode;
     //[SerializeField] private MapNode nodePrefab;
-    public LineRenderer linePrefab;
+    public MapLine linePrefab;
     public List<MapNode> nodeList;
+    public List<bool> nodeActiveStates;
     public MapNode[] startingNodes;
 
     public NodeGenCol[] nodeGroupPrefabs;
@@ -34,6 +35,7 @@ public class MissionSelectProcGen : MonoBehaviour
 
     void Start()
     {
+        nodeActiveStates = GlobalBlackboard.savedActiveStates;
         missionLoader = GetComponent<MissionLoader>();
         seed = GlobalBlackboard.seed;
         GenerateMap(seed);
@@ -82,6 +84,7 @@ public class MissionSelectProcGen : MonoBehaviour
         foreach(MapNode node in nodeList)
         {
             node.transform.parent = this.transform;
+            nodeActiveStates.Add(node.active);
         }
         NodeGenCol[] tiles = FindObjectsByType<NodeGenCol>(sortMode:FindObjectsSortMode.None);
         foreach(NodeGenCol tile in tiles)

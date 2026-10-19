@@ -815,7 +815,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76139a2ea36fb644f87a56b003e6ef34, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBaseClass
-  health: 3
+  health: 10
   rb: {fileID: -470000825341721539}
   bullet: {fileID: 1720223694977178309, guid: f2be1212450c0ce47b7a05b60192c67e, type: 3}
   shootPoint: {fileID: 2552486725582275199}
@@ -831,6 +831,7 @@ MonoBehaviour:
   movePointPos: {x: 0, y: 0, z: 0}
   pivot: {fileID: 7663547948268727808}
   shipSprite: {fileID: 920520260833549116}
+  scrapObject: {fileID: 7208995553872548384, guid: e4ce96b36235d324ab45d2740f1e315f, type: 3}
 --- !u!114 &3294461293014035535
 MonoBehaviour:
   m_ObjectHideFlags: 0

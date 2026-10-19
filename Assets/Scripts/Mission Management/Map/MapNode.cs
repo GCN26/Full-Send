@@ -12,9 +12,10 @@ public class MapNode : MonoBehaviour
     public int minConnections,maxConnections;
     public List<MapNode> availableConnections;
     public List<MapNode> connectedNodes;
-    public List<LineRenderer> connectedLines;
+    public List<MapLine> connectedLines;
     [SerializeField] private MissionSelectProcGen manager;
     [SerializeField] private Image nodeImage;
+    public bool active;
 
     void Start()
     {
@@ -35,6 +36,8 @@ public class MapNode : MonoBehaviour
         else
         {
             manager.openMenu(this);
+            GlobalBlackboard.savedId = nodeId;
+            GlobalBlackboard.savedActiveStates = manager.nodeActiveStates;
         }
     }
     public void FindNodeConnections()
@@ -63,11 +66,13 @@ public class MapNode : MonoBehaviour
                         noOfConnections++;
 
                         //Create line between nodes and save information about it
-                        LineRenderer newLine = Instantiate(manager.linePrefab);
+                        MapLine newLine = Instantiate(manager.linePrefab);
+                        newLine.node1 = this;
+                        newLine.node2 = currentNode;
                         newLine.gameObject.name = "Line " + nodeId + " -> " + currentNode.nodeId;
 
-                        newLine.SetPosition(0, transform.position);
-                        newLine.SetPosition(1, currentNode.transform.position);
+                        newLine.lineRenderer.SetPosition(0, transform.position);
+                        newLine.lineRenderer.SetPosition(1, currentNode.transform.position);
 
                         //newLine.transform.parent = this.transform;
                         connectedLines.Add(newLine);

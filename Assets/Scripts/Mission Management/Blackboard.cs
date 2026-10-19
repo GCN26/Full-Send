@@ -105,6 +105,10 @@ public class Blackboard
         }
         return false;
     }
+    public void getScrap(int scrap)
+    {
+        playerScrap += scrap;
+    }
     public void indexTurrets()
     {
         for(int i = 0; i < turrets.Count; i++)

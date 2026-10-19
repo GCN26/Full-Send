@@ -212,11 +212,15 @@ public class PlayerBuildMode : MonoBehaviour
     {
 
         //NOTE - FIX SWITCHING TO BASE CLASS
-        selectTurretType(((int)currentSelection + 1) % sizeof(TurretTypes));
+        int type = ((int)currentSelection + 1);
+        if (type == 6) type = 1;
+        selectTurretType(type);
     }
     public void prevTurret(InputAction.CallbackContext action)
     {
-        selectTurretType(((int)currentSelection - 1) % sizeof(TurretTypes));
+        int type = ((int)currentSelection - 1);
+        if (type == 0) type = 5;
+        selectTurretType(type);
     }
 
 }

@@ -23,10 +23,13 @@ public class TurretBaseClass : MonoBehaviour
 
     public Vector2Int turretPosition;
 
+    public EnemyBaseClass target;
+
     public float range;
     public float baseRange;
-    public EnemyBaseClass target;
+
     public float rateOfFire;
+    public float baseROF;
 
     [SerializeField]
     protected Transform targetlessDirection;

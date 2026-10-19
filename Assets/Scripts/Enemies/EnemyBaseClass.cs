@@ -29,6 +29,7 @@ public class EnemyBaseClass : MonoBehaviour
     private Transform pointTrans, movePointTrans;
     public Vector3 pointPos, movePointPos;
     public GameObject pivot, shipSprite;
+    [SerializeField] ScrapBurst scrapObject;
 
     private void OnEnable()
     {
@@ -70,7 +71,13 @@ public class EnemyBaseClass : MonoBehaviour
     {
         GlobalBlackboard.blackboard.kills++;
         GlobalBlackboard.blackboard.enemies.Remove(this);
-        GlobalBlackboard.blackboard.spendScrap(-scrapDrop);
+        //GlobalBlackboard.blackboard.getScrap(scrapDrop);
+        ScrapBurst s1 = Instantiate(scrapObject, transform.position, Quaternion.identity);
+        s1.direction = new Vector2(0, 1);
+        ScrapBurst s2 = Instantiate(scrapObject, transform.position, Quaternion.identity);
+        s2.direction = new Vector2(.7f, -.7f);
+        ScrapBurst s3 = Instantiate(scrapObject, transform.position, Quaternion.identity);
+        s3.direction = new Vector2(-.7f, -.7f);
         Destroy(gameObject);
         return;
     }

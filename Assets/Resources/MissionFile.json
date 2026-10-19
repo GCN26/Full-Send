@@ -6,7 +6,7 @@
             "startPlanetHex": "#FF1340",
             "endPlanetHex": "#FF8000",
             "difficulty": "Easy",
-            "baseScrap": 10000,
+            "baseScrap": 1000,
             "rewardMoney": 2000
         },
         {
@@ -15,7 +15,7 @@
             "startPlanetHex": "#FF1340",
             "endPlanetHex": "#FF8000",
             "difficulty": "Normal",
-            "baseScrap": 8000,
+            "baseScrap": 800,
             "rewardMoney": 5000
         },
         {
@@ -24,8 +24,17 @@
             "startPlanetHex": "#FF1340",
             "endPlanetHex": "#FF8000",
             "difficulty": "Hard",
-            "baseScrap": 4000,
+            "baseScrap": 400,
             "rewardMoney": 10000
+        },
+        {
+            "name": "Short Mission",
+            "actions": [ 0, -1, 0 ],
+            "startPlanetHex": "#0000FF",
+            "endPlanetHex": "#0F0F0F",
+            "difficulty": "Easy",
+            "baseScrap": 700,
+            "rewardMoney": 1000
         }
     ]
 }
