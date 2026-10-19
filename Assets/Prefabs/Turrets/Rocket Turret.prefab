@@ -301,14 +301,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EscortTurret
   turretIndex: 0
+  turretTypeStr: 
   placementState: 0
   health: 50
   maxHealth: 50
   turretPosition: {x: 0, y: 0}
-  range: 15
   target: {fileID: 0}
-  targetlessDirection: {fileID: 3683298804219786339}
+  range: 15
+  baseRange: 15
   rateOfFire: 0.2
+  baseROF: 0
+  targetlessDirection: {fileID: 3683298804219786339}
   shootTimer: 0
   fireCooldown: 0
   explosion: {fileID: 8802863180094645589, guid: c58b4c18056b68247abc9c29dece98b2, type: 3}

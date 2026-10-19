@@ -84,4 +84,39 @@ public class GlobalBlackboard : MonoBehaviour
             }
         }
     }
+    public class BaseTurretValues
+    {
+        public int hp;
+        public float range; //Range if normal turret, AoE Scale if Repair
+
+        public float rateOfFire;
+
+        public float bulletSpeed; //Bullet speed if projectile turret, pull speed if grapple
+        public float bulletDamage; //Damage if attacking turret, healing if repair
+
+        public int targetCount; //Ignore if unaffected by upgrade
+        public float stunTimer; //Ignore if unable to stun
+
+        public int cost;
+
+        public BaseTurretValues(int hp, float range, float rateOfFire, float bulletSpeed, float bulletDamage, int targetCount, float stunTimer, int cost)
+        {
+            this.hp = hp;
+            this.range = range;
+            this.rateOfFire = rateOfFire;
+            this.bulletSpeed = bulletSpeed;
+            this.bulletDamage = bulletDamage;
+            this.targetCount = targetCount;
+            this.stunTimer = stunTimer;
+            this.cost = cost;
+        }
+    }
+    public BaseTurretValues[] baseTurrets = {
+        new(25,5,0.33f,7,8,0,0,50), //Base - Just to not break shit
+        new(25,5,0.33f,7,8,0,0,100), //Gunner
+        new(50,15,0.2f,9.9f,10,0,0,150), //Rocket
+        new(25,10,0,0,0,1,0,100), //Grapple
+        new(35,15,5,10,5,1,0,150), //Anti
+        new(25,3.7f,1,10,0,0,0,200) //Repair
+    };
 }
