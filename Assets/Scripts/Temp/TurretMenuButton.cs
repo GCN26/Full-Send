@@ -36,6 +36,10 @@ public class TurretMenuButton : MonoBehaviour
             thisButton.interactable = false;
             text.text = "";
         }
+
+        //Dismissed turrets should be re-enabled after wave completion
+        if (card.deployed) thisButton.interactable = false;
+        else thisButton.interactable = true;
     }
 
     public void clickMe()

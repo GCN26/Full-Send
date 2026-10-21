@@ -13,8 +13,7 @@ public class TurretAnti : TurretBaseClass
     protected GameObject bullet;
     [SerializeField]
     protected float bulletSpeed;
-    [SerializeField]
-    protected int bulletDamage;
+    public int bulletDamage;
     public Transform targetBullet;
     public override void Update()
     {

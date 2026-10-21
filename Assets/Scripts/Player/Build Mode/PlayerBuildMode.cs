@@ -33,13 +33,17 @@ public class PlayerBuildMode : MonoBehaviour
     [SerializeField]  private TurretRepair repairTurret;
 
     public TurretTypes currentSelection = TurretTypes.Base;
+
+    public GlobalBlackboard.ShipCard currentShip;
+    public TurretMenu tMenu;
+
     void Start()
     {
         player = this.gameObject.GetComponent<PlayerMovement>();
 
-        //PLAYER INPUT
-        player.inputs.Player.PrevTurret.performed += prevTurret;
-        player.inputs.Player.NextTurret.performed += nextTurret;
+        ////PLAYER INPUT
+        //player.inputs.Player.PrevTurret.performed += prevTurret;
+        //player.inputs.Player.NextTurret.performed += nextTurret;
 
         blackboard = GlobalBlackboard.blackboard;
         spawnGrid();
@@ -127,6 +131,9 @@ public class PlayerBuildMode : MonoBehaviour
                 }
             }
 
+            currentShip.deployed = true;
+            currentShip = null;
+            tMenu.cancelTurretPlacement();
         }
     }
 
@@ -135,6 +142,41 @@ public class PlayerBuildMode : MonoBehaviour
         turret.gameObject.name = name;
         turret.turretTypeStr = name;
         turret.turretPosition = coords;
+
+        //Get values from ship deck selection
+        turret.health = currentShip.hp;
+        turret.maxHealth = currentShip.hp;
+        turret.baseRange = GlobalBlackboard.baseTurrets[currentShip.typeInt].range;
+        turret.range = currentShip.range;
+        turret.baseROF = GlobalBlackboard.baseTurrets[currentShip.typeInt].rateOfFire;
+        turret.rateOfFire = currentShip.rateOfFire;
+
+        if(turret is TurretTurret)
+        {
+            TurretTurret tTurret = (TurretTurret)turret;
+            tTurret.bulletDamage = Mathf.CeilToInt(currentShip.bulletDamage);
+            turret = tTurret;
+        }
+        else if(turret is TurretGrapple)
+        {
+            TurretGrapple gTurret = (TurretGrapple)turret;
+            gTurret.targetCount = currentShip.targetCount;
+            //Pull speed?
+            turret = gTurret;
+        }
+        else if(turret is TurretAnti)
+        {
+            TurretAnti aTurret = (TurretAnti)turret;
+            aTurret.bulletDamage = Mathf.CeilToInt(currentShip.bulletDamage);
+            turret = aTurret;
+        }
+        else if(turret is TurretRepair)
+        {
+            TurretRepair rTurret = (TurretRepair)turret;
+            rTurret.radius.gameObject.transform.localScale = new Vector3(3.6f, 3.6f, 1) * currentShip.range;
+            turret = rTurret;
+        }
+
         return turret;
     }
     public void spawnGrid()
@@ -174,7 +216,11 @@ public class PlayerBuildMode : MonoBehaviour
         if (position == player.currentPos + (player.playerShipOffset * 2)) return false;
         for (int i = 0; i < blackboard.turrets.Count; i++)
         {
-            if (blackboard.turrets[i].turretPosition == position) return false;
+            if (blackboard.turrets[i].turretPosition == position)
+            {
+                Debug.Log(blackboard.turrets[i].name + " already exists at " + blackboard.turrets[i].turretPosition);
+                return false;
+            }
         }
         return true;
     }
@@ -198,19 +244,19 @@ public class PlayerBuildMode : MonoBehaviour
             }
         }
     }
-    public void nextTurret(InputAction.CallbackContext action)
-    {
+    //public void nextTurret(InputAction.CallbackContext action)
+    //{
 
-        //NOTE - FIX SWITCHING TO BASE CLASS
-        int type = ((int)currentSelection + 1);
-        if (type == 6) type = 1;
-        selectTurretType(type);
-    }
-    public void prevTurret(InputAction.CallbackContext action)
-    {
-        int type = ((int)currentSelection - 1);
-        if (type == 0) type = 5;
-        selectTurretType(type);
-    }
+    //    //NOTE - FIX SWITCHING TO BASE CLASS
+    //    int type = ((int)currentSelection + 1);
+    //    if (type == 6) type = 1;
+    //    selectTurretType(type);
+    //}
+    //public void prevTurret(InputAction.CallbackContext action)
+    //{
+    //    int type = ((int)currentSelection - 1);
+    //    if (type == 0) type = 5;
+    //    selectTurretType(type);
+    //}
 
 }

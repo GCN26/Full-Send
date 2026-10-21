@@ -18,6 +18,7 @@ public class BuildModeGrid : MonoBehaviour
     public void funcClick()
     {
         mainScript.placeTurret(mainScript.currentSelection, position);
+        hovering = false;
     }
     private void OnMouseEnter()
     {

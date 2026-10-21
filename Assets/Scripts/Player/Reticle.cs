@@ -4,7 +4,6 @@ using UnityEngine.InputSystem;
 
 public class Reticle : MonoBehaviour
 {
-    public GameObject reticle;
     public bool usingMouse;
     public Vector2Int reticlePos;
 

@@ -97,11 +97,11 @@ public class PlayerMovement : MonoBehaviour
 
         }
 
-        if (inputs.Player.Turret1.IsPressed()) switchTurret(1);
-        else if(inputs.Player.Turret2.IsPressed()) switchTurret(2);
-        else if (inputs.Player.Turret3.IsPressed()) switchTurret(3);
-        else if (inputs.Player.Turret4.IsPressed()) switchTurret(4);
-        else if (inputs.Player.Turret5.IsPressed()) switchTurret(5);
+        //if (inputs.Player.Turret1.IsPressed()) switchTurret(1);
+        //else if(inputs.Player.Turret2.IsPressed()) switchTurret(2);
+        //else if (inputs.Player.Turret3.IsPressed()) switchTurret(3);
+        //else if (inputs.Player.Turret4.IsPressed()) switchTurret(4);
+        //else if (inputs.Player.Turret5.IsPressed()) switchTurret(5);
 
         healthBar.value = (float)health / (float)maxHealth;
         if (health <= 0)

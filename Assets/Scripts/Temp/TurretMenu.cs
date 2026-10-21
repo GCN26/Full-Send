@@ -2,6 +2,7 @@ using NUnit.Framework;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class TurretMenu : MonoBehaviour
@@ -20,6 +21,8 @@ public class TurretMenu : MonoBehaviour
     public List<GlobalBlackboard.ShipCard> shipCards;
 
     public PlayerBuildMode playerBuild;
+    public PlayerMovement playerInput;
+    public GameObject thisMenu;
 
     private void OnEnable()
     {
@@ -27,6 +30,11 @@ public class TurretMenu : MonoBehaviour
             playerBuild = FindFirstObjectByType<PlayerBuildMode>();
         }
         catch{ }
+        try
+        {
+            playerInput = FindFirstObjectByType<PlayerMovement>();
+        }
+        catch { }
         GlobalBlackboard.newDeck();
         pageCount = (GlobalBlackboard.shipDeck.Count-1) / itemsPerPage;
     }
@@ -57,15 +65,26 @@ public class TurretMenu : MonoBehaviour
             }
         }
     }
-
+    //Enables placement of selected turret
     public void placeTurret()
     {
-        if(selectedId != -1 && !GlobalBlackboard.shipDeck[selectedId].deployed)
+        if(selectedId != -1 && playerBuild != null && playerInput != null && !GlobalBlackboard.shipDeck[selectedId].deployed)
         {
+            thisMenu.SetActive(false);
+            playerBuild.selectTurretType(GlobalBlackboard.shipDeck[selectedId].typeInt);
+            playerBuild.currentShip = GlobalBlackboard.shipDeck[selectedId];
+            playerInput.switchToBuildMode(new InputAction.CallbackContext());
             //GlobalBlackboard.shipDeck[selectedId].deployed = true;
 
             //Enter a placement mode with player build mode
         }
+    }
+    public void cancelTurretPlacement()
+    {
+        thisMenu.SetActive(true);
+        playerInput.switchToAttackMode(new InputAction.CallbackContext());
+        playerBuild.currentShip = null;
+        updateAllButtons();
     }
 
     public void removeSelectedTurret()
@@ -114,5 +133,12 @@ public class TurretMenu : MonoBehaviour
         rString += "Stun Timer: " + ship.stunTimer + "\n";
         rString += "Cost: " + ship.value;
         return rString;
+    }
+    public void updateAllButtons()
+    {
+        foreach (TurretMenuButton button in buttons)
+        {
+            button.updateButton();
+        }
     }
 }
