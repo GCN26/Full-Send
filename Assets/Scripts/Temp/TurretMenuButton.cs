@@ -1,0 +1,75 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class TurretMenuButton : MonoBehaviour
+{
+    public Button thisButton;
+    [SerializeField] private TextMeshProUGUI text;
+    [System.NonSerialized] public int slotId;
+    [SerializeField] private int baseSlotId;
+    private GlobalBlackboard.ShipCard card;
+
+    public TurretMenu menu;
+    private void Start()
+    {
+        slotId = baseSlotId;
+        updateButton();
+    }
+    public void setPage(int page)
+    {
+        slotId = baseSlotId + (page*menu.itemsPerPage);
+        updateButton();
+    }
+
+    public void updateButton()
+    {
+        if (slotId < GlobalBlackboard.shipDeck.Count)
+        {
+            card = GlobalBlackboard.shipDeck[slotId];
+            thisButton.interactable = true;
+            text.text = card.shipTypeName;
+        }
+        else
+        {
+            card = null;
+            thisButton.interactable = false;
+            text.text = "";
+        }
+    }
+
+    public void clickMe()
+    {
+        menu.selectedId = slotId;
+        menu.turretStats.text = menu.returnData(GlobalBlackboard.shipDeck[slotId]);
+    }
+
+    public void shiftUp()
+    {
+        if (slotId > 0)
+        {
+            GlobalBlackboard.ShipCard temp = GlobalBlackboard.shipDeck[slotId];
+            GlobalBlackboard.shipDeck[slotId] = GlobalBlackboard.shipDeck[slotId - 1];
+            GlobalBlackboard.shipDeck[slotId - 1] = temp;
+            updateButton();
+            if(baseSlotId > 0)
+            {
+                menu.buttons[baseSlotId-1].updateButton();
+            }
+        }
+    }
+    public void shiftDown()
+    {
+        if (slotId < GlobalBlackboard.shipDeck.Count-2)
+        {
+            GlobalBlackboard.ShipCard temp = GlobalBlackboard.shipDeck[slotId];
+            GlobalBlackboard.shipDeck[slotId] = GlobalBlackboard.shipDeck[slotId + 1];
+            GlobalBlackboard.shipDeck[slotId + 1] = temp;
+            updateButton();
+            if (baseSlotId < menu.itemsPerPage-1)
+            {
+                menu.buttons[baseSlotId + 1].updateButton();
+            }
+        }
+    }
+}

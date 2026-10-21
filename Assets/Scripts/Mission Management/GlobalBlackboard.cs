@@ -1,41 +1,126 @@
 using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
-
+/// <summary>
+/// Global Blackboard keeps track of information required between multiple scenes such as player owned turrets, money, and map generation seed.
+/// </summary>
 public class GlobalBlackboard : MonoBehaviour
 {
+
     //Mission Blackboard
     public static Blackboard blackboard = new Blackboard();
     public static int seed = 0;
     public static int money = 1000;
     public static int savedId = 0;
-    public static List<bool> savedActiveStates;
+    public static List<bool> savedActiveStates = new();
 
-    public static List<ShipCard> shipDeck;
+    public static List<ShipCard> shipDeck = new();
     
     public ShipCard buyShip(int type)
     {
         return new ShipCard(type);
     }
-    public void upgradeShip(out ShipCard ship, int upgradeIndex)
+    public bool spendMoney(int amount)
+    {
+        if(money >= amount)
+        {
+            money -= amount;
+            return true;
+        }
+        return false;
+    }
+    public void upgradeShip(ShipCard ship, int upgradeIndex)
     {
         switch (upgradeIndex)
         {
+            case 0: //health
+                if (ship.healthUpgradeCount < 3 && spendMoney(BaseTurretValues.healthUpgradeCost))
+                {
+                    ship.upgradeHealth();
+                }
+                break;
+            case 1:
+                if(ship.damageUpgradeCount < 3 && spendMoney(BaseTurretValues.damageUpgradeCost))
+                {
+                    ship.upgradeDamage();
+                }
+                break;
+            case 2:
+                if(ship.rangeUpgradeCount < 3 && spendMoney(BaseTurretValues.rangeUpgradeCost))
+                {
+                    ship.upgradeRange();
+                }
+                break;
+            case 3:
+                if(ship.rofUpgradeCount < 3 && spendMoney(BaseTurretValues.rofUpgradeCost))
+                {
+                    ship.upgradeROF();
+                }
+                break;
+            case 4:
+                if(ship.aoeUpgradeCount < 3 && spendMoney(BaseTurretValues.aoeUpgradeCost))
+                {
+                    ship.upgradeAOE();
+                }
+                break;
+            case 5: 
+                if(ship.targetCountUpgradeCount < 3 && spendMoney(BaseTurretValues.targetCountUpgradeCost))
+                {
+                    ship.upgradeTargetCount();
+                }
+                break;
+            case 6:
+                //stun
+                break;
         }
+        ship.parseValues();
     }
 
-    public int healthUpgradeCost = 75;
-    public int damageUpgradeCost = 100;
-    public int rangeUpgradeCost = 100;
-    public int rofUpgradeCost = 100;
-    public int aoeUpgradeCost = 150;
-    public int targetCountUpgradeCost = 200;
-    public int stunUpgradeCount = 150;
+    public static void newDeck()
+    {
+        shipDeck.Clear();
+        populateBasicDeck(8, 4, 3, 3, 2);
+    }
+    public static void populateBasicDeck(int gunnerCount, int rocketCount, int grappleCount, int antiCount, int repairCount)
+    {
+        for(int i = 0; i < gunnerCount; i++)
+        {
+            shipDeck.Add(new ShipCard(1));
+        }
+        for (int i = 0; i < rocketCount; i++)
+        {
+            shipDeck.Add(new ShipCard(2));
+        }
+        for (int i = 0; i < grappleCount; i++)
+        {
+            shipDeck.Add(new ShipCard(3));
+        }
+        for (int i = 0; i < antiCount; i++)
+        {
+            shipDeck.Add(new ShipCard(4));
+        }
+        for (int i = 0; i < repairCount; i++)
+        {
+            shipDeck.Add(new ShipCard(5));
+        }
+
+        shipDeck[4].upgradeDamage();
+        shipDeck[4].upgradeDamage();
+        shipDeck[4].upgradeDamage();
+    }
+    public static ShipCard removeFromDeck(int index)
+    {
+        ShipCard current = shipDeck[index];
+        shipDeck.RemoveAt(index);
+        return current;
+    }
 
     [System.Serializable]
     public class ShipCard
     {
+        public string shipTypeName;
         public PlayerBuildMode.TurretTypes type;
+        public int typeInt;
         public bool deployed;
 
         //Honestly if the upgrade counts are being used these could be exclusively used for display
@@ -60,11 +145,18 @@ public class GlobalBlackboard : MonoBehaviour
         public int aoeUpgradeCount;
         public int targetCountUpgradeCount;
         public int stunUpgradeCount;
-        //Get v
+
+        public bool hasBullets = false;
+        public bool hasRange = false;
+        public bool hasROF = false;
+        public bool hasAOE = false;
+        public bool hasTargetUpgrade = false;
+        public bool hasStun = false;
 
         public ShipCard(int type, int healthUpCo = 0, int damageUpCo = 0, int rangeUpCo = 0, int rofUpCo = 0, int aoeUpCo = 0, int targetCUpCo = 0, int stunUpCo = 0)
         {
             this.type = (PlayerBuildMode.TurretTypes)type;
+            typeInt = type;
             healthUpgradeCount = healthUpCo;
             damageUpgradeCount = damageUpCo;
             rangeUpgradeCount = rangeUpCo;
@@ -72,6 +164,40 @@ public class GlobalBlackboard : MonoBehaviour
             aoeUpgradeCount = aoeUpCo;
             targetCountUpgradeCount = targetCUpCo;
             stunUpgradeCount = stunUpCo;
+
+            switch (type)
+            {
+                case 1:
+                    shipTypeName = "Gunner";
+                    hasBullets = true;
+                    hasRange = true;
+                    hasROF = true;
+                    break;
+                case 2:
+                    shipTypeName = "Rocket";
+                    hasBullets = true;
+                    hasRange = true;
+                    hasROF = true;
+                    break;
+                case 3:
+                    shipTypeName = "Grapple";
+                    hasRange = true;
+                    hasTargetUpgrade = true;
+                    break;
+                case 4:
+                    shipTypeName = "Anti";
+                    hasBullets = true;
+                    hasRange = true;
+                    hasTargetUpgrade = true;
+                    hasROF = true;
+                    break;
+                case 5:
+                    shipTypeName = "Repair";
+                    hasAOE = true;
+                    hasROF = true;
+                    break;
+                default: break;
+            }
         }
         //Don't handle costs in these scripts
         public void upgradeHealth()
@@ -80,27 +206,102 @@ public class GlobalBlackboard : MonoBehaviour
             if(healthUpgradeCount < 3)
             {
                 healthUpgradeCount++;
-
             }
+        }
+        public void upgradeDamage()
+        {
+            if (damageUpgradeCount < 3)
+            {
+                damageUpgradeCount++;
+            }
+        }
+        public void upgradeRange()
+        {
+            if (rangeUpgradeCount < 3)
+            {
+                rangeUpgradeCount++;
+            }
+        }
+        public void upgradeROF()
+        {
+            if (rofUpgradeCount < 3)
+            {
+                rofUpgradeCount++;
+            }
+        }
+        public void upgradeAOE()
+        {
+            if (aoeUpgradeCount < 3)
+            {
+                aoeUpgradeCount++;
+            }
+        }
+        public void upgradeTargetCount()
+        {
+            if (targetCountUpgradeCount < 3)
+            {
+                targetCountUpgradeCount++;
+            }
+        }
+        public void upgradeStun()
+        {
+            if (stunUpgradeCount < 3)
+            {
+                stunUpgradeCount++;
+            }
+        }
+
+        public void parseValues()
+        {
+            hp = baseTurrets[typeInt].hp + BaseTurretValues.hpUpgrades[healthUpgradeCount];
+            if (hasBullets) bulletDamage = Mathf.CeilToInt((float)baseTurrets[typeInt].bulletDamage * BaseTurretValues.damageUpgrades[damageUpgradeCount]);
+            if (hasRange) range = baseTurrets[typeInt].range * BaseTurretValues.rangeUpgrades[rangeUpgradeCount];
+            if (hasROF) rateOfFire = baseTurrets[typeInt].rateOfFire * BaseTurretValues.rofUpgrades[rofUpgradeCount];
+            if (hasAOE) range = baseTurrets[typeInt].range * BaseTurretValues.aoeUpgrades[aoeUpgradeCount];
+            if (hasTargetUpgrade) targetCount = baseTurrets[typeInt].targetCount + BaseTurretValues.targetCountUpgrades[targetCountUpgradeCount];
+            //if (hasStun)
+            value = baseTurrets[typeInt].cost + (healthUpgradeCount * BaseTurretValues.healthUpgradeCost) + (damageUpgradeCount * BaseTurretValues.damageUpgradeCost) + (rangeUpgradeCount * BaseTurretValues.rangeUpgradeCost) + (rofUpgradeCount * BaseTurretValues.rofUpgradeCost) + (aoeUpgradeCount * BaseTurretValues.aoeUpgradeCost) + (targetCountUpgradeCount * BaseTurretValues.targetCountUpgradeCost);
         }
     }
     public class BaseTurretValues
     {
+        public int type;
         public int hp;
-        public float range; //Range if normal turret, AoE Scale if Repair
-
-        public float rateOfFire;
 
         public float bulletSpeed; //Bullet speed if projectile turret, pull speed if grapple
-        public float bulletDamage; //Damage if attacking turret, healing if repair
+        public int bulletDamage; //Damage if attacking turret, healing if repair
+
+        //Range if normal turret, AoE Scale if Repair
+        public float range;
+        public float aoeScale;
+
+        public float rateOfFire;
 
         public int targetCount; //Ignore if unaffected by upgrade
         public float stunTimer; //Ignore if unable to stun
 
         public int cost;
 
-        public BaseTurretValues(int hp, float range, float rateOfFire, float bulletSpeed, float bulletDamage, int targetCount, float stunTimer, int cost)
+        public static int healthUpgradeCost = 75;
+        public static int damageUpgradeCost = 50;
+        public static int rangeUpgradeCost = 50;
+        public static int rofUpgradeCost = 50;
+        public static int aoeUpgradeCost = 75;
+        public static int targetCountUpgradeCost = 100;
+        public static int stunUpgradeCount = 50;
+
+        //Upgrade Values
+        public static int[] hpUpgrades = {0, 10, 20, 30}; //ADDITITIVE
+        public static float[] damageUpgrades = { 1, 1.25f, 1.5f, 1.75f };//MULTIPLICATIVE - Because damage is an int, we round up for calculations.
+        public static float[] rangeUpgrades = { 1, 1.25f, 1.75f, 2.5f }; //MULTIPLICATIVE
+        public static float[] rofUpgrades = { 1, 1.25f, 1.5f, 2 }; //MULTIPLICATIVE
+        public static float[] aoeUpgrades = { 1, 1.33f, 1.66f, 2 }; //MULTIPLICATIVE
+        public static int[] targetCountUpgrades = { 1, 2, 3, 5 }; //ADDITITIVE
+        public static float[] stunUpgrades = { 1, 1.33f, 1.66f, 2 };//MULTIPLICATIVE - For stun timer
+
+        public BaseTurretValues(int type, int hp, float range, float rateOfFire, float bulletSpeed, int bulletDamage, int targetCount, float stunTimer, int cost)
         {
+            this.type = type;
             this.hp = hp;
             this.range = range;
             this.rateOfFire = rateOfFire;
@@ -111,12 +312,12 @@ public class GlobalBlackboard : MonoBehaviour
             this.cost = cost;
         }
     }
-    public BaseTurretValues[] baseTurrets = {
-        new(25,5,0.33f,7,8,0,0,50), //Base - Just to not break shit
-        new(25,5,0.33f,7,8,0,0,100), //Gunner
-        new(50,15,0.2f,9.9f,10,0,0,150), //Rocket
-        new(25,10,0,0,0,1,0,100), //Grapple
-        new(35,15,5,10,5,1,0,150), //Anti
-        new(25,3.7f,1,10,0,0,0,200) //Repair
+    public static BaseTurretValues[] baseTurrets = {
+        new(0,25,5,0.33f,7,8,0,0,50), //Base - Just to not break shit
+        new(1,25,5,0.33f,7,8,0,0,100), //Gunner
+        new(2,50,15,0.2f,9.9f,10,0,0,150), //Rocket
+        new(3,25,10,0,0,0,1,0,100), //Grapple
+        new(4,35,15,5,10,5,1,0,150), //Anti
+        new(5,25,3.7f,1,10,0,0,0,200) //Repair
     };
 }

@@ -17,21 +17,19 @@ public class MissionManager : MonoBehaviour
     public Wave currentWave;
 
 
-    public int waveIndex = 0;
+    [System.NonSerialized] public int waveIndex = 0;
 
-    public bool missionActive;
-    public float waveProgress;
-    public int waveProgInt;
+    [System.NonSerialized] public bool missionActive;
+    [System.NonSerialized] public float waveProgress;
+    [System.NonSerialized] public int waveProgInt;
 
     public bool blockSpawn;
 
     //Indexes to keep track of spawns/triggers as mission progresses
-    private int enemySpawnIndex;
-    private int debrisSpawnIndex;
-    //Boolean to prevent multiple spawns on the same mission percent
-    private bool spawnTrigger;
+    [System.NonSerialized] private int enemySpawnIndex;
+    [System.NonSerialized] private int debrisSpawnIndex;
 
-    public float planetProgress;
+    [System.NonSerialized] public float planetProgress;
     private int totalWaves;
 
     private float prevTimeScale;
@@ -75,12 +73,17 @@ public class MissionManager : MonoBehaviour
     [SerializeField] private ScreenTransition screenTrans;
     [SerializeField] private FSSceneLoad sceneLoader;
     private bool triggerSetResults = false;
+
+    public List<GlobalBlackboard.ShipCard> shipCards;
+    public GlobalBlackboard.ShipCard selectedShipCard;
     void Start()
     {
         blackboard = GlobalBlackboard.blackboard;
         blackboard.reset();
         blackboard.playerObject = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerMovement>();
         loadMission(MissionLoader.selectedMission);
+
+        shipCards = GlobalBlackboard.shipDeck;
     }
     private void OnEnable()
     {
@@ -250,8 +253,6 @@ public class MissionManager : MonoBehaviour
 
     public void loadMission(Mission mission)
     {
-        spawnTrigger = false;
-
         currentMission = mission;
         blackboard.reset();
 

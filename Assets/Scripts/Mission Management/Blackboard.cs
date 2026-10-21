@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
+/// <summary>
+/// Blackboard keeps track of mission-specific variables that are only required in the mission scene.
+/// </summary>
 public class Blackboard
 {
     //This script is used as a blackboard for mission variables and AI behaviors.

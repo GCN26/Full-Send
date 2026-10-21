@@ -1,7 +1,5 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Rendering.Universal;
-using static UnityEngine.GraphicsBuffer;
 
 public class PlayerBuildMode : MonoBehaviour
 {
@@ -17,8 +15,6 @@ public class PlayerBuildMode : MonoBehaviour
 
     public bool playerBuildMode;
 
-    //[SerializeField] private Reticle reticle;
-
     public enum TurretTypes
     {
         Base,
@@ -29,18 +25,12 @@ public class PlayerBuildMode : MonoBehaviour
         Repair
     }
     public int[] TurretCosts = { 50, 100, 150, 100, 150, 200 };
-    [SerializeField]
-    private TurretBaseClass baseTurret;
-    [SerializeField]
-    private TurretTurret turretTurret;
-    [SerializeField]
-    private TurretTurret rocketTurret;
-    [SerializeField]
-    private TurretGrapple grappleTurret;
-    [SerializeField]
-    private TurretAnti antiAirTurret;
-    [SerializeField]
-    private TurretRepair repairTurret;
+    [SerializeField] private TurretBaseClass baseTurret;
+    [SerializeField] private TurretTurret turretTurret;
+    [SerializeField]  private TurretTurret rocketTurret;
+    [SerializeField] private TurretGrapple grappleTurret;
+    [SerializeField] private TurretAnti antiAirTurret;
+    [SerializeField]  private TurretRepair repairTurret;
 
     public TurretTypes currentSelection = TurretTypes.Base;
     void Start()
