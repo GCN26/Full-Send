@@ -273,7 +273,7 @@ public class MissionManager : MonoBehaviour
         }
         missionActive = true;
         missionNameDisplay.text = "Current Mission: " + currentMission.name;
-        startNextWave();
+        //startNextWave();
     }
 
     //The following functions all deal with player death and mission ending. 

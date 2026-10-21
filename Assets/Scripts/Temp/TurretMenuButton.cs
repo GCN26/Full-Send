@@ -10,6 +10,8 @@ public class TurretMenuButton : MonoBehaviour
     [SerializeField] private int baseSlotId;
     private GlobalBlackboard.ShipCard card;
 
+    public bool selected = false;
+
     public TurretMenu menu;
     private void Start()
     {
@@ -37,15 +39,32 @@ public class TurretMenuButton : MonoBehaviour
             text.text = "";
         }
 
+        if (selected)
+        {
+            thisButton.image.color = new Color(.75f, 1, 1);
+        }
+        else
+        {
+            thisButton.image.color = Color.white;
+        }
+
+
         //Dismissed turrets should be re-enabled after wave completion
-        if (card.deployed) thisButton.interactable = false;
+        if (card == null || card.deployed) thisButton.interactable = false;
         else thisButton.interactable = true;
     }
 
     public void clickMe()
     {
+        foreach (TurretMenuButton otherButton in menu.buttons)
+        {
+            otherButton.selected = false;
+            otherButton.updateButton();
+        }
         menu.selectedId = slotId;
         menu.turretStats.text = menu.returnData(GlobalBlackboard.shipDeck[slotId]);
+        selected = true;
+        updateButton();
     }
 
     public void shiftUp()

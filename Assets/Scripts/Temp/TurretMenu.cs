@@ -91,6 +91,7 @@ public class TurretMenu : MonoBehaviour
     {
         if (selectedId != -1)
         {
+            
             GlobalBlackboard.money += GlobalBlackboard.shipDeck[selectedId].value; //Temp?
             GlobalBlackboard.removeFromDeck(selectedId);
 

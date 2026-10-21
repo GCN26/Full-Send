@@ -52,8 +52,8 @@ public class PlayerMovement : MonoBehaviour
         //PLAYER INPUT
         inputs.Player.Move.performed += OnMove;
         //inputs.Player.Fire.performed += turretBuilder.checkAllGridsForPlacement;
-        inputs.Player.AttackMode.performed += switchToAttackMode;
-        inputs.Player.BuildMode.performed += switchToBuildMode;
+        //inputs.Player.AttackMode.performed += switchToAttackMode;
+        //inputs.Player.BuildMode.performed += switchToBuildMode;
         inputs.Menu.Pause.performed += menu.pauseGame;
 
         blackboard = GlobalBlackboard.blackboard;
