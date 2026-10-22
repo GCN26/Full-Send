@@ -4,7 +4,10 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
-
+using static GlobalBlackboard;
+/// <summary>
+/// This script handles everything related to GlobalBlackboard's ship deck. This includes upgrades, removal, purchasing, and placement (when in mission)
+/// </summary>
 public class TurretMenu : MonoBehaviour
 {
     public int page = 0;
@@ -24,6 +27,8 @@ public class TurretMenu : MonoBehaviour
     public PlayerMovement playerInput;
     public GameObject thisMenu;
 
+    private ShopHandler shop;
+
     private void OnEnable()
     {
         try{
@@ -35,8 +40,15 @@ public class TurretMenu : MonoBehaviour
             playerInput = FindFirstObjectByType<PlayerMovement>();
         }
         catch { }
-        GlobalBlackboard.newDeck();
+        //TEMP
+        if(GlobalBlackboard.shipDeck.Count == 0) GlobalBlackboard.newDeck();
         pageCount = (GlobalBlackboard.shipDeck.Count-1) / itemsPerPage;
+
+        try
+        {
+            shop = FindFirstObjectByType<ShopHandler>();
+        }
+        catch { }
     }
     private void Update()
     {
@@ -65,6 +77,12 @@ public class TurretMenu : MonoBehaviour
             }
         }
     }
+    public void upgradeShip(int upgradeIndex)
+    {
+        GlobalBlackboard.upgradeShip(GlobalBlackboard.shipDeck[selectedId], upgradeIndex);
+        turretStats.text = returnData(GlobalBlackboard.shipDeck[selectedId]);
+    }
+
     //Enables placement of selected turret
     public void placeTurret()
     {
@@ -116,13 +134,12 @@ public class TurretMenu : MonoBehaviour
 
             
         }
-        foreach (TurretMenuButton button in buttons)
-        {
-            button.updateButton();
-        }
+        updateAllButtons();
     }
     public string returnData(GlobalBlackboard.ShipCard ship)
     {
+        if (shop != null) shop.enableRelevantButtons(ship);
+
         ship.parseValues();
         string rString = "";
         rString += "Type: " + (PlayerBuildMode.TurretTypes)ship.typeInt + "\n";
@@ -133,6 +150,14 @@ public class TurretMenu : MonoBehaviour
         rString += "Target Count: " + ship.targetCount + "\n";
         rString += "Stun Timer: " + ship.stunTimer + "\n";
         rString += "Cost: " + ship.value;
+
+        Debug.Log("Has Bullets: " + ship.hasBullets);
+        Debug.Log("Has Range: " + ship.hasRange);
+        Debug.Log("Has ROF: " + ship.hasROF);
+        Debug.Log("Has AOE: " + ship.hasAOE);
+        Debug.Log("Has MultiTarget: " + ship.hasTargetUpgrade);
+        Debug.Log("Has Stun: " + ship.hasStun);
+
         return rString;
     }
     public void updateAllButtons()

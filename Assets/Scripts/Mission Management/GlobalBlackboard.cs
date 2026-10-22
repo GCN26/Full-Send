@@ -20,7 +20,7 @@ public class GlobalBlackboard : MonoBehaviour
     {
         return new ShipCard(type);
     }
-    public bool spendMoney(int amount)
+    public static bool spendMoney(int amount)
     {
         if(money >= amount)
         {
@@ -29,11 +29,11 @@ public class GlobalBlackboard : MonoBehaviour
         }
         return false;
     }
-    public void upgradeShip(ShipCard ship, int upgradeIndex)
+    public static void upgradeShip(ShipCard ship, int upgradeIndex)
     {
         switch (upgradeIndex)
         {
-            case 0: //health
+            case 0:
                 if (ship.healthUpgradeCount < 3 && spendMoney(BaseTurretValues.healthUpgradeCost))
                 {
                     ship.upgradeHealth();
