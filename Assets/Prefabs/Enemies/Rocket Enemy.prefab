@@ -570,7 +570,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 9825271088101644a908334e1e00db18, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 3cc502d24bd7300478c92e9b78ac8667, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -718,7 +718,7 @@ GameObject:
   - component: {fileID: -470000825341721539}
   - component: {fileID: -7154413046237255745}
   m_Layer: 0
-  m_Name: Test Enemy
+  m_Name: Rocket Enemy
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -817,10 +817,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBaseClass
   health: 10
   rb: {fileID: -470000825341721539}
-  bullet: {fileID: 1720223694977178309, guid: f2be1212450c0ce47b7a05b60192c67e, type: 3}
+  bullet: {fileID: 1720223694977178309, guid: ef131dd1507116a4fafeae718e644ba2, type: 3}
   shootPoint: {fileID: 2552486725582275199}
-  bulletDamage: 3
-  bulletSpeed: 10
+  bulletDamage: 6
+  bulletSpeed: 7
   direction: {x: 0, y: 0, z: 0}
   spawnPos: {x: 0, y: 0, z: 0}
   spawnOffset: {x: 0, y: 0, z: 0}

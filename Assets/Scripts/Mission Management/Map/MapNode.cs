@@ -16,6 +16,8 @@ public class MapNode : MonoBehaviour
     [SerializeField] private MissionSelectProcGen manager;
     [SerializeField] private Image nodeImage;
     public bool active;
+    public bool starter;
+    public Button buttonSelf;
 
     void Start()
     {
@@ -82,5 +84,18 @@ public class MapNode : MonoBehaviour
                 }
             }
         }
+    }
+
+    public bool checkIfProgressReachesNode()
+    {
+        foreach(MapNode otherNode in connectedNodes)
+        {
+            if (otherNode.active)
+            {
+                Debug.Log("Node #" + nodeId + " can be reached");
+                return true;
+            }
+        }
+        return false;
     }
 }

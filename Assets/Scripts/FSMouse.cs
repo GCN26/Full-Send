@@ -14,6 +14,7 @@ public class FSMouse : MonoBehaviour
         inputs.Enable();
         moveInput = inputs.Player.MoveReticle;
         moveInput.performed += OnMove;
+        //Pause input could be handled here maybe
         Cursor.visible = false;
     }
 

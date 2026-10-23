@@ -8,7 +8,7 @@ public class MainMenuScript : MonoBehaviour
     public void StartGame()
     {
         GlobalBlackboard.newDeck();
-        GlobalBlackboard.money = 1000;//TEMP
+        GlobalBlackboard.money = 5000;//TEMP
         GlobalBlackboard.seed = (int)System.DateTime.Now.Ticks;
         GlobalBlackboard.savedActiveStates.Clear();
         sceneLoader.fsLoadScene("MissionSelect");

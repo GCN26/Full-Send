@@ -32,17 +32,16 @@ public class MissionManager : MonoBehaviour
     [System.NonSerialized] public float planetProgress;
     private int totalWaves;
 
-    private float prevTimeScale;
-
     [SerializeField]
     private StartEndBackgrounds planetStart, planetEnd;
 
     [Header("Enemies & Hazards")]
     public List<EnemyBaseClass> enemies;
     [SerializeField] private EnemySpawnIndicator enemyIndicator, debrisIndicator;
-    //Temp - Change this eventually to always instantiate in center with different setups
-    public Vector2[] enemySpawnPositions;
-    public PrefabSpawnScript enemySpawnGroupN, enemySpawnGroupE, enemySpawnGroupS, enemySpawnGroupW;
+    //Temp - Change this eventually to always instantiate in center with different setups\
+
+    public PrefabSpawnScript enemySpawn;
+    [SerializeField] private PrefabSpawnScript[] enemySpawns;
 
     public DebrisScript debrisPrefab;
 
@@ -119,6 +118,7 @@ public class MissionManager : MonoBehaviour
         {
             //Safe Area
             Debug.Log("SafeArea");
+            currentWave = MissionLoader.wav.waves[4];
             openSafeAreaMenu();
         }
         waveIndex++;
@@ -200,19 +200,12 @@ public class MissionManager : MonoBehaviour
     }
     IEnumerator enemySpawnCo(float warningTime)
     {
-        int position = Random.Range(0, enemySpawnPositions.Length);
+        int position = Random.Range(0, enemySpawns.Length);
         float timer = 0;
-        PrefabSpawnScript enemySpawnGroup = null;
-        //Change to random and instantiate at center
-        switch (position)
-        {
-                case 0: enemySpawnGroup = enemySpawnGroupN; break;
-                case 1: enemySpawnGroup = enemySpawnGroupS; break;
-                case 2: enemySpawnGroup = enemySpawnGroupW; break;
-                case 3: enemySpawnGroup = enemySpawnGroupE; break;
-        }
+        PrefabSpawnScript enemySpawnGroup = enemySpawns[position];
 
-        EnemySpawnIndicator indicator = Instantiate(enemyIndicator, enemySpawnPositions[position], Quaternion.identity);
+
+        EnemySpawnIndicator indicator = Instantiate(enemyIndicator, Vector3.zero,Quaternion.identity);
         indicator.timeToDelete = warningTime;
         while(timer < warningTime)
         {
@@ -220,7 +213,7 @@ public class MissionManager : MonoBehaviour
             yield return null;
         }
 
-        PrefabSpawnScript prefab = Instantiate(enemySpawnGroup, enemySpawnPositions[position], Quaternion.identity);
+        PrefabSpawnScript prefab = Instantiate(enemySpawnGroup, Vector3.zero, Quaternion.identity);
         foreach (EnemyBaseClass enemy in prefab.enemyList)
         {
             enemies.Add(enemy);
@@ -236,15 +229,15 @@ public class MissionManager : MonoBehaviour
         //safeAreaIndex++;
         //safeAreaMenu.SetActive(true);
         screenTrans.gameObject.SetActive(true);
-        prevTimeScale = Time.timeScale;
-        Time.timeScale = 0;
+        //prevTimeScale = Time.timeScale;
+        //Time.timeScale = 0;
     }
     public void closeSafeAreaMenu()
     {
         screenTrans.gameObject.SetActive(true);
         //safeAreaMenu.SetActive(false);
         startNextWave();
-        Time.timeScale = prevTimeScale;
+        //Time.timeScale = prevTimeScale;
     }
     public void safeAreaFunc(bool b)
     {
@@ -279,12 +272,16 @@ public class MissionManager : MonoBehaviour
     //The following functions all deal with player death and mission ending. 
     public void stopMission(string status)
     {
+        foreach(GlobalBlackboard.ShipCard ship in GlobalBlackboard.shipDeck)
+        {
+            if(ship.dead) GlobalBlackboard.shipDeck.Remove(ship);
+            if (ship.deployed) ship.deployed = false;
+        }
         StartCoroutine(slowMission(status));
     }
     IEnumerator slowMission(string status)
     {
         float timer = 1;
-        prevTimeScale = Time.timeScale;
         while (timer > 0)
         {
             if (Time.timeScale - Time.unscaledDeltaTime <= 0 && !triggerSetResults)
@@ -300,7 +297,6 @@ public class MissionManager : MonoBehaviour
     }
     private void OnDestroy()
     {
-        //should probably use prevTimeScale but I don't want to mess anything up with menus rn
         Time.timeScale = 1;
     }
 
@@ -316,6 +312,7 @@ public class MissionManager : MonoBehaviour
         if(status == "Delivery Successful")
         {
             GlobalBlackboard.money += currentMission.rewardMoney;
+            GlobalBlackboard.savedActiveStates[GlobalBlackboard.savedId] = true;
         }
     }
     private int getGraded(string status)

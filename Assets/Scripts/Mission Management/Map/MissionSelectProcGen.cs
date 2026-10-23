@@ -91,6 +91,26 @@ public class MissionSelectProcGen : MonoBehaviour
         {
             Destroy(tile.gameObject);
         }
+        
+        if(GlobalBlackboard.savedActiveStates.Count > 0)
+        {
+            //Returned from mission - regenerate progress
+            for(int i = 0; i < nodeList.Count; i++)
+            {
+                nodeList[i].active = GlobalBlackboard.savedActiveStates[i];
+            }
+
+        }
+        else
+        {
+            GlobalBlackboard.savedActiveStates = nodeActiveStates;
+        }
+
+        foreach (MapNode node in nodeList)
+        {
+            Debug.Log(node.nodeId);
+            node.buttonSelf.interactable = node.starter || node.active || node.checkIfProgressReachesNode();
+        }
     }
     private bool CheckCollisions(NodeGenCol connectingTo, NodeGenCol newPiece)
     {

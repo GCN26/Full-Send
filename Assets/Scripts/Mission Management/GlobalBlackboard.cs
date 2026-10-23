@@ -10,16 +10,12 @@ public class GlobalBlackboard : MonoBehaviour
     //Mission Blackboard
     public static Blackboard blackboard = new Blackboard();
     public static int seed = 0;
-    public static int money = 1000;
+    public static int money = 5000;
     public static int savedId = 0;
     public static List<bool> savedActiveStates = new();
 
     public static List<ShipCard> shipDeck = new();
-    
-    public ShipCard buyShip(int type)
-    {
-        return new ShipCard(type);
-    }
+
     public static bool spendMoney(int amount)
     {
         if(money >= amount)
@@ -79,7 +75,7 @@ public class GlobalBlackboard : MonoBehaviour
     public static void newDeck()
     {
         shipDeck.Clear();
-        populateBasicDeck(8, 4, 3, 3, 2);
+        populateBasicDeck(4, 2, 1, 1, 1);
     }
     public static void populateBasicDeck(int gunnerCount, int rocketCount, int grappleCount, int antiCount, int repairCount)
     {
@@ -103,10 +99,14 @@ public class GlobalBlackboard : MonoBehaviour
         {
             shipDeck.Add(new ShipCard(5));
         }
-
-        shipDeck[4].upgradeDamage();
-        shipDeck[4].upgradeDamage();
-        shipDeck[4].upgradeDamage();
+    }
+    public static void buyShip(int index)
+    {
+        if(money >= baseTurrets[index].cost)
+        {
+            money -= baseTurrets[index].cost;
+            shipDeck.Add(new ShipCard(index));
+        }
     }
     public static ShipCard removeFromDeck(int index)
     {
@@ -122,6 +122,7 @@ public class GlobalBlackboard : MonoBehaviour
         public PlayerBuildMode.TurretTypes type;
         public int typeInt;
         public bool deployed;
+        public bool dead;
 
         //Honestly if the upgrade counts are being used these could be exclusively used for display
         public int hp;

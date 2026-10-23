@@ -4,6 +4,9 @@ using UnityEngine.UI;
 
 public class TurretBaseClass : MonoBehaviour
 {
+    /// <summary>
+    /// Reference to index of ShipCard in deck
+    /// </summary>
     public int turretIndex;
     public string turretTypeStr;
     protected MissionManager missionManager;
@@ -156,6 +159,8 @@ public class TurretBaseClass : MonoBehaviour
 
         GlobalBlackboard.blackboard.turrets.Remove(this);
         GlobalBlackboard.blackboard.indexTurrets();
+
+        GlobalBlackboard.shipDeck[turretIndex].dead = true;
         Destroy(gameObject);
         return;
     }

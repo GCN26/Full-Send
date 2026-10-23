@@ -100,6 +100,8 @@ MonoBehaviour:
   connectedLines: []
   manager: {fileID: 0}
   nodeImage: {fileID: 2870089647149283834}
+  active: 0
+  buttonSelf: {fileID: 3128032335905332697}
 --- !u!114 &3128032335905332697
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -120,6 +120,8 @@ public class PlayerBuildMode : MonoBehaviour
             }
             if (turretRef != null)
             {
+                turretRef.turretIndex = GlobalBlackboard.shipDeck.IndexOf(currentShip);
+
                 blackboard.builds++;
                 blackboard.turrets.Add(turretRef);
                 blackboard.indexTurrets();
@@ -129,9 +131,9 @@ public class PlayerBuildMode : MonoBehaviour
                     turretRef.spawnProc = false;
                     turretRef.placementState = TurretBaseClass.turretPlacementState.followPlayer;
                 }
+                currentShip.deployed = true;
             }
 
-            currentShip.deployed = true;
             currentShip = null;
             tMenu.cancelTurretPlacement();
         }
@@ -173,7 +175,7 @@ public class PlayerBuildMode : MonoBehaviour
         else if(turret is TurretRepair)
         {
             TurretRepair rTurret = (TurretRepair)turret;
-            rTurret.radius.gameObject.transform.localScale = new Vector3(3.6f, 3.6f, 1) * currentShip.range;
+            rTurret.radius.gameObject.transform.localScale = Vector3.one * currentShip.range;
             turret = rTurret;
         }
 

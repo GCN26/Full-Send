@@ -40,8 +40,6 @@ public class TurretMenu : MonoBehaviour
             playerInput = FindFirstObjectByType<PlayerMovement>();
         }
         catch { }
-        //TEMP
-        if(GlobalBlackboard.shipDeck.Count == 0) GlobalBlackboard.newDeck();
         pageCount = (GlobalBlackboard.shipDeck.Count-1) / itemsPerPage;
 
         try
@@ -88,10 +86,11 @@ public class TurretMenu : MonoBehaviour
     {
         if(selectedId != -1 && playerBuild != null && playerInput != null && !GlobalBlackboard.shipDeck[selectedId].deployed)
         {
-            thisMenu.SetActive(false);
-            playerBuild.selectTurretType(GlobalBlackboard.shipDeck[selectedId].typeInt);
+            playerBuild.tMenu = this;
+            playerBuild.selectTurretType(GlobalBlackboard.shipDeck[selectedId].typeInt); //Error?
             playerBuild.currentShip = GlobalBlackboard.shipDeck[selectedId];
             playerInput.switchToBuildMode(new InputAction.CallbackContext());
+            thisMenu.SetActive(false);
             //GlobalBlackboard.shipDeck[selectedId].deployed = true;
 
             //Enter a placement mode with player build mode
@@ -151,12 +150,12 @@ public class TurretMenu : MonoBehaviour
         rString += "Stun Timer: " + ship.stunTimer + "\n";
         rString += "Cost: " + ship.value;
 
-        Debug.Log("Has Bullets: " + ship.hasBullets);
-        Debug.Log("Has Range: " + ship.hasRange);
-        Debug.Log("Has ROF: " + ship.hasROF);
-        Debug.Log("Has AOE: " + ship.hasAOE);
-        Debug.Log("Has MultiTarget: " + ship.hasTargetUpgrade);
-        Debug.Log("Has Stun: " + ship.hasStun);
+        //Debug.Log("Has Bullets: " + ship.hasBullets);
+        //Debug.Log("Has Range: " + ship.hasRange);
+        //Debug.Log("Has ROF: " + ship.hasROF);
+        //Debug.Log("Has AOE: " + ship.hasAOE);
+        //Debug.Log("Has MultiTarget: " + ship.hasTargetUpgrade);
+        //Debug.Log("Has Stun: " + ship.hasStun);
 
         return rString;
     }
@@ -166,5 +165,9 @@ public class TurretMenu : MonoBehaviour
         {
             button.updateButton();
         }
+    }
+    public void buyTurret(int index)
+    {
+        GlobalBlackboard.buyShip(index);
     }
 }
