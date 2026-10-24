@@ -17625,6 +17625,8 @@ MonoBehaviour:
   debrisIndicator: {fileID: 8743718784489740077, guid: af23114a9636067489e0dd46c4e37272, type: 3}
   enemySpawn: {fileID: 7217051808346657880, guid: c68e7cf4da7f9ad439d568ccf571b3c6, type: 3}
   enemySpawns:
+  - {fileID: 7217051808346657880, guid: c68e7cf4da7f9ad439d568ccf571b3c6, type: 3}
+  - {fileID: 7605278980883856582, guid: 3f2f3585d60b79c43b37bffd658c5389, type: 3}
   - {fileID: 1777308649200678512, guid: 5cb51bf985fcc55438854087b5cd6ffc, type: 3}
   debrisPrefab: {fileID: 1926805536185246042, guid: c5d672d93da8f1b40971f013560c20ca, type: 3}
   playerScrapDisplay: {fileID: 1195519010}

@@ -12,7 +12,7 @@ public class EnemyBaseClass : MonoBehaviour
     [SerializeField]
     private GameObject bullet;
     [SerializeField]
-    private Transform shootPoint;
+    protected Transform shootPoint;
     [SerializeField]
     private int bulletDamage;
     [SerializeField]
@@ -37,7 +37,7 @@ public class EnemyBaseClass : MonoBehaviour
         agent.BlackboardReference.SetVariableValue("SpawnMovePos", spawnPos);
         transform.position = spawnPos + spawnOffset;
     }
-    private void Update()
+    public virtual void Update()
     {
         pointTransform(pointTrans, pointPos);
         pointTransform(movePointTrans, movePointPos);

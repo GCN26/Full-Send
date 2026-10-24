@@ -822,8 +822,8 @@ MonoBehaviour:
   bulletDamage: 6
   bulletSpeed: 7
   direction: {x: 0, y: 0, z: 0}
-  spawnPos: {x: 0, y: 0, z: 0}
-  spawnOffset: {x: 0, y: 0, z: 0}
+  spawnPos: {x: -15, y: 0, z: 0}
+  spawnOffset: {x: -35, y: 0, z: 0}
   scrapDrop: 100
   pointTrans: {fileID: 203995387968686200}
   movePointTrans: {fileID: 6787481880910909162}
