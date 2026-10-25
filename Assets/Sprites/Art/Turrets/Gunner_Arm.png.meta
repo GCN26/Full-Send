@@ -116,10 +116,10 @@ TextureImporter:
       name: Gunner_Arm_0
       rect:
         serializedVersion: 2
-        x: 10
-        y: 4
-        width: 12
-        height: 21
+        x: 22
+        y: 10
+        width: 19
+        height: 40
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

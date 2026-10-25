@@ -1476,7 +1476,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1814253830159082508, guid: 6ab26ec1d889a18459a376e1755d9144, type: 3}
+  m_Sprite: {fileID: 2717664149270570475, guid: 083324f64c384014b85e0edae72cbaca, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2501,7 +2501,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Midterm + 1 Build
+  m_text: Week 9 Build
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2896,7 +2896,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 5312243734178013497, guid: 688e3cb795ea4684a9e09d8e32218e26, type: 3}
+  m_Sprite: {fileID: -607549045090354003, guid: b6c4ee6b7eda1214cb2f015fdc6afed6, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

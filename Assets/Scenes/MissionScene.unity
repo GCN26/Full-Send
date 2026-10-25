@@ -17602,7 +17602,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MissionManager
   progress: 0
-  missionTimeMultiplier: 1
+  missionTimeMultiplier: 0
   currentMission:
     name: 
     missionId: 0
@@ -20402,7 +20402,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 2
   m_MaskInteraction: 1
-  m_Sprite: {fileID: 21300000, guid: 380ab893883fd684c8877fefca0d8ea2, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 608c3824995ddbd41996f9bd2a2c35b2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

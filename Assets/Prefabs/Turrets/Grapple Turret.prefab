@@ -26,8 +26,8 @@ Transform:
   m_GameObject: {fileID: 200650388537851888}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.05, z: 0}
-  m_LocalScale: {x: 4, y: 4, z: 4}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 7838169125895169739}
@@ -268,6 +268,7 @@ MonoBehaviour:
   shootPoint: {fileID: 6008835556845097680}
   pullSpeed: 3
   targets: []
+  targetCount: 1
 --- !u!4 &3776291452259338036 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 288284427511746175, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}

@@ -169,5 +169,6 @@ public class TurretMenu : MonoBehaviour
     public void buyTurret(int index)
     {
         GlobalBlackboard.buyShip(index);
+        updateAllButtons();
     }
 }
