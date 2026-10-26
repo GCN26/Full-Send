@@ -19,8 +19,6 @@ public class TurretAnti : TurretBaseClass
     public int bulletDamage;
     public Transform targetBullet;
 
-    public int targetCount = 1;
-
     public List<Transform> targets = new();
     public LineRenderer linePrefab;
     public override void Update()
@@ -63,16 +61,30 @@ public class TurretAnti : TurretBaseClass
         //shotBullet.shootBullet(BulletScript.bulletTeam.Player, bulletDamage, direction, spd);
         //shotBullet.target = targetBullet;
         LineRenderer line = Instantiate(linePrefab);
-        targets.Add(targetBullet);
-        UpdateTargetTargetProjectile(targetBullet.gameObject);
-        Debug.Log(targets.Count);
-        line.positionCount = targets.Count + 1;
-        line.SetPosition(0, this.gameObject.transform.position);
-        for (int i = 0; i < targets.Count; i++)
+        line.transform.position = Vector3.zero;
+
+        if (targetBullet != null)
         {
-            line.SetPosition(i+1, targets[i].transform.position);
+            targets.Add(targetBullet);
+            UpdateTargetTargetProjectile(targetBullet.gameObject);
+
+            Debug.Log(targets.Count);
+            line.positionCount = targets.Count + 1;
+
+            line.SetPosition(0, this.gameObject.transform.position);
+            for (int i = 0; i < targets.Count; i++)
+            {
+                line.SetPosition(i + 1, targets[i].position);
+            }
+
+            foreach(var thisBullet in targets)
+            {
+                if (thisBullet.CompareTag("EnemyBullet")) Destroy(thisBullet.gameObject);
+                else if (thisBullet.CompareTag("Hazard")) thisBullet.GetComponent<DebrisScript>().takeDmg(bulletDamage);
+            }
+
+            targets.Clear();
         }
-        targets.Clear();
     }
     public void UpdateTargetProjectile()
     {
@@ -99,9 +111,12 @@ public class TurretAnti : TurretBaseClass
     }
     public void UpdateTargetTargetProjectile(GameObject currentBullet, int loop = 0, GameObject[] prevBullets = null)
     {
+        Debug.Log("Loop:" + loop + ", targetCount: " + targetCount);
         if (loop < targetCount - 1)
         {
-            GameObject[] pBarray = new GameObject[Mathf.Max(1, prevBullets.Length)];
+            if (prevBullets == null) prevBullets = new GameObject[0];
+
+            GameObject[] pBarray = new GameObject[Mathf.Max(1, prevBullets.Length+1)];
             for (int i = 0; i < prevBullets.Length - 1; i++)
             {
                 pBarray[i] = prevBullets[i];
@@ -113,21 +128,20 @@ public class TurretAnti : TurretBaseClass
             foreach (GameObject bullet in GlobalBlackboard.blackboard.antiTargets)
             {
                 //If this bullet has already been hit, skip
-                if (pBarray.Contains(bullet)) continue;
 
                 float distanceToEnemy = Vector3.Distance(currentBullet.transform.position, bullet.transform.position);
-                if (distanceToEnemy < shortestDistance)
+                if (distanceToEnemy < shortestDistance && currentBullet != bullet && !pBarray.Contains(bullet))
                 {
                     shortestDistance = distanceToEnemy;
                     nearestEnemy = bullet;
                 }
             }
 
-            if (nearestEnemy != null && shortestDistance <= range / 2) //NOTE - Replace magic number
+            if (nearestEnemy != null && shortestDistance <= range) //NOTE - Replace magic number
             {
                 //targetBullet = nearestEnemy.transform;
-                targets.Add(targetBullet);
-                UpdateTargetTargetProjectile(targetBullet.gameObject, loop + 1, pBarray);
+                targets.Add(nearestEnemy.transform);
+                UpdateTargetTargetProjectile(nearestEnemy, loop + 1, pBarray);
             }
             else
             {

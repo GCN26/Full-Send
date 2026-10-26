@@ -170,6 +170,7 @@ public class PlayerBuildMode : MonoBehaviour
         {
             TurretAnti aTurret = (TurretAnti)turret;
             aTurret.bulletDamage = Mathf.CeilToInt(currentShip.bulletDamage);
+            aTurret.targetCount = currentShip.targetCount;
             turret = aTurret;
         }
         else if(turret is TurretRepair)

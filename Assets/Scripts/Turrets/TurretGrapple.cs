@@ -19,7 +19,6 @@ public class TurretGrapple : TurretBaseClass
     //List of targets - Min: 1, Max: 3
     [SerializeField]
     private List<GameObject> targets;
-    public int targetCount = 1;
 
     public override void Update()
     {

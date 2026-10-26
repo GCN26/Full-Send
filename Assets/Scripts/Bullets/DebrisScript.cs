@@ -44,4 +44,8 @@ public class DebrisScript : MonoBehaviour
             Destroy(bullet.gameObject);
         }
     }
+    public void takeDmg(int damage)
+    {
+        health -= damage;
+    }
 }

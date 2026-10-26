@@ -34,6 +34,8 @@ public class TurretBaseClass : MonoBehaviour
     public float rateOfFire;
     public float baseROF;
 
+    public int targetCount = 1;
+
     [SerializeField]
     protected Transform targetlessDirection;
     [SerializeField]

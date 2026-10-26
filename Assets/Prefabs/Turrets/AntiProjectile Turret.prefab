@@ -284,6 +284,7 @@ MonoBehaviour:
   baseRange: 15
   rateOfFire: 5
   baseROF: 5
+  targetCount: 1
   targetlessDirection: {fileID: 3683298804219786339}
   shootTimer: 0
   fireCooldown: 1
@@ -301,7 +302,6 @@ MonoBehaviour:
   bulletSpeed: 10
   bulletDamage: 5
   targetBullet: {fileID: 0}
-  targetCount: 1
   targets: []
   linePrefab: {fileID: 1942653463425414341, guid: 1d8f4553b237e2742961cddeeb4b5377, type: 3}
 --- !u!50 &8923101138266355595
