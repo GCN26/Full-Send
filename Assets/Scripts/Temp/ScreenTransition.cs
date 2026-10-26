@@ -22,7 +22,7 @@ public class ScreenTransition : MonoBehaviour
     }
     public void swipeOn()
     {
-        rect.transform.position = new Vector3(0, maxHeight / 2, 0);
+        rect.transform.position = new Vector3(0, maxHeight /2 , 0);
         rect.pivot = new Vector2(0, 0.5f);
         timer += Time.unscaledDeltaTime * speed;
         timer = Mathf.Min(1.5f, timer);

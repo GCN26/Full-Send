@@ -31,7 +31,7 @@ Transform:
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 7838169125895169739}
-  m_Father: {fileID: 6624665248069626008}
+  m_Father: {fileID: 4670686501064793610}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &5327018058892726337
 SpriteRenderer:
@@ -92,38 +92,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1 &1802862070239376570
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 6624665248069626008}
-  m_Layer: 0
-  m_Name: Pivot
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &6624665248069626008
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1802862070239376570}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 4309977393033000464}
-  m_Father: {fileID: 3776291452259338036}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6008835556845097680
 GameObject:
   m_ObjectHideFlags: 0
@@ -211,14 +179,19 @@ PrefabInstance:
     - {fileID: 1977764027977606720, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 288284427511746175, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
-      insertIndex: 0
-      addedObject: {fileID: 6624665248069626008}
+    - targetCorrespondingSourceObject: {fileID: 8122726374461118273, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4309977393033000464}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 252574387395295049, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6315983668023813561}
   m_SourcePrefab: {fileID: 100100000, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+--- !u!1 &2450191200765921554 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1326582580118454361, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+  m_PrefabInstance: {fileID: 3488077741387827531}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &3702656705663443491 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 219091511530744680, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
@@ -264,14 +237,24 @@ MonoBehaviour:
   explosion: {fileID: 8802863180094645589, guid: c58b4c18056b68247abc9c29dece98b2, type: 3}
   turnSpeed: 1
   healthBar: {fileID: 3702656705663443491}
-  cannonPivot: {fileID: 1802862070239376570}
+  allyShipSprites:
+  - {fileID: 8994528586945093371, guid: c7362613d2fb76b48807c0a269316af3, type: 3}
+  - {fileID: -5164262504308640374, guid: c7362613d2fb76b48807c0a269316af3, type: 3}
+  - {fileID: -7472183929007049139, guid: c7362613d2fb76b48807c0a269316af3, type: 3}
+  sprRender: {fileID: 5612468902842340122}
+  cannonPivot: {fileID: 2450191200765921554}
   shootPoint: {fileID: 6008835556845097680}
   pullSpeed: 3
   targets: []
   targetCount: 1
---- !u!4 &3776291452259338036 stripped
+--- !u!4 &4670686501064793610 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: 288284427511746175, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+  m_CorrespondingSourceObject: {fileID: 8122726374461118273, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+  m_PrefabInstance: {fileID: 3488077741387827531}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &5612468902842340122 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 9046423793152973393, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
   m_PrefabInstance: {fileID: 3488077741387827531}
   m_PrefabAsset: {fileID: 0}
 --- !u!224 &7232535030353625489 stripped

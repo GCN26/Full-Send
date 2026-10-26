@@ -31,7 +31,7 @@ Transform:
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 301392136139760071}
-  m_Father: {fileID: 5026489871542609471}
+  m_Father: {fileID: 1698710647220857848}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &6216984422858178942
 SpriteRenderer:
@@ -92,38 +92,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1 &2085703257923185686
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 5026489871542609471}
-  m_Layer: 0
-  m_Name: Pivot
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &5026489871542609471
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2085703257923185686}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 5996440676715488193}
-  m_Father: {fileID: 7145666576953062086}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3195556518012764569
 GameObject:
   m_ObjectHideFlags: 0
@@ -259,9 +227,9 @@ PrefabInstance:
     - {fileID: 1977764027977606720, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 288284427511746175, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 8122726374461118273, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5026489871542609471}
+      addedObject: {fileID: 5996440676715488193}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 252574387395295049, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
       insertIndex: 2
@@ -270,14 +238,19 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 3613288905870844888}
   m_SourcePrefab: {fileID: 100100000, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+--- !u!4 &1698710647220857848 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8122726374461118273, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+  m_PrefabInstance: {fileID: 7433948527878110393}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &1919072537572026088 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 9046423793152973393, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+  m_PrefabInstance: {fileID: 7433948527878110393}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &3683298804219786339 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 6068323919059896538, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
-  m_PrefabInstance: {fileID: 7433948527878110393}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &7145666576953062086 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 288284427511746175, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
   m_PrefabInstance: {fileID: 7433948527878110393}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &7215028686324602833 stripped
@@ -325,7 +298,12 @@ MonoBehaviour:
   explosion: {fileID: 8802863180094645589, guid: c58b4c18056b68247abc9c29dece98b2, type: 3}
   turnSpeed: 5
   healthBar: {fileID: 7215028686324602833}
-  cannonPivot: {fileID: 2085703257923185686}
+  allyShipSprites:
+  - {fileID: 8994528586945093371, guid: c7362613d2fb76b48807c0a269316af3, type: 3}
+  - {fileID: -5164262504308640374, guid: c7362613d2fb76b48807c0a269316af3, type: 3}
+  - {fileID: -7472183929007049139, guid: c7362613d2fb76b48807c0a269316af3, type: 3}
+  sprRender: {fileID: 1919072537572026088}
+  cannonPivot: {fileID: 8449394050973891808}
   shootPoint: {fileID: 3195556518012764569}
   bullet: {fileID: 1720223694977178309, guid: 1b24fd51daf5d0a479dc85d568a09f89, type: 3}
   bulletSpeed: 9.9
@@ -357,3 +335,8 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 7
+--- !u!1 &8449394050973891808 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1326582580118454361, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+  m_PrefabInstance: {fileID: 7433948527878110393}
+  m_PrefabAsset: {fileID: 0}

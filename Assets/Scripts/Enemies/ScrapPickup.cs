@@ -12,6 +12,8 @@ public class ScrapPickup : MonoBehaviour
     private float timer = 0;
     private float playerDist = 5;
 
+    public float moveSpeed = 0.5f;
+
     void Start()
     {
         srenderer = GetComponent<SpriteRenderer>();
@@ -32,6 +34,10 @@ public class ScrapPickup : MonoBehaviour
 
                 timer += Time.deltaTime * drawSpeed;
                 transform.position = Vector3.Lerp(transform.position, player.transform.position, timer);
+            }
+            else
+            {
+                transform.position += new Vector3(-1, 0, 0) * Time.deltaTime * moveSpeed;
             }
         }
         else

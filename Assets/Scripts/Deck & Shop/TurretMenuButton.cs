@@ -63,6 +63,7 @@ public class TurretMenuButton : MonoBehaviour
         }
         menu.selectedId = slotId;
         menu.turretStats.text = menu.returnData(GlobalBlackboard.shipDeck[slotId]);
+        if (menu.shop != null) menu.shop.enableRelevantButtons(GlobalBlackboard.shipDeck[slotId]);
         selected = true;
         updateButton();
     }

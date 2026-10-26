@@ -17,6 +17,7 @@ public class TurretMenu : MonoBehaviour
     public int selectedId = 0;
 
     public TextMeshProUGUI turretStats;
+    public TextMeshProUGUI pageIndicator;
 
     public List<TurretMenuButton> buttons;
     public Button next, prev;
@@ -27,7 +28,7 @@ public class TurretMenu : MonoBehaviour
     public PlayerMovement playerInput;
     public GameObject thisMenu;
 
-    private ShopHandler shop;
+    public ShopHandler shop;
 
     private void OnEnable()
     {
@@ -42,6 +43,7 @@ public class TurretMenu : MonoBehaviour
         catch { }
         pageCount = (GlobalBlackboard.shipDeck.Count-1) / itemsPerPage;
 
+        setPageCount();
         try
         {
             shop = FindFirstObjectByType<ShopHandler>();
@@ -62,6 +64,8 @@ public class TurretMenu : MonoBehaviour
             {
                 button.setPage(page);
             }
+            setPageCount();
+
         }
     }
     public void prevPage()
@@ -73,7 +77,12 @@ public class TurretMenu : MonoBehaviour
             {
                 button.setPage(page);
             }
+            setPageCount();
         }
+    }
+    public void setPageCount()
+    {
+        pageIndicator.text = "Page " + (page+1) + "/" + (pageCount+1);
     }
     public void upgradeShip(int upgradeIndex)
     {
@@ -87,7 +96,7 @@ public class TurretMenu : MonoBehaviour
         if(selectedId != -1 && playerBuild != null && playerInput != null && !GlobalBlackboard.shipDeck[selectedId].deployed)
         {
             playerBuild.tMenu = this;
-            playerBuild.selectTurretType(GlobalBlackboard.shipDeck[selectedId].typeInt); //Error?
+            playerBuild.selectTurretType(GlobalBlackboard.shipDeck[selectedId].typeInt);
             playerBuild.currentShip = GlobalBlackboard.shipDeck[selectedId];
             playerInput.switchToBuildMode(new InputAction.CallbackContext());
             thisMenu.SetActive(false);
@@ -137,7 +146,7 @@ public class TurretMenu : MonoBehaviour
     }
     public string returnData(GlobalBlackboard.ShipCard ship)
     {
-        if (shop != null) shop.enableRelevantButtons(ship);
+        if (shop != null && shop.shipRef != ship) shop.enableRelevantButtons(ship);
 
         ship.parseValues();
         string rString = "";
@@ -169,6 +178,8 @@ public class TurretMenu : MonoBehaviour
     public void buyTurret(int index)
     {
         GlobalBlackboard.buyShip(index);
+        pageCount = (GlobalBlackboard.shipDeck.Count - 1) / itemsPerPage;
         updateAllButtons();
+        setPageCount();
     }
 }

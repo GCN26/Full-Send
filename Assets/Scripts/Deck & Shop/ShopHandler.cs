@@ -1,21 +1,25 @@
-using NUnit.Framework;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Events;
+using UnityEngine.UI;
 
 public class ShopHandler : MonoBehaviour
 {
     public TurretMenu menu;
     [SerializeField] private ShopButton buttonPrefab;
+    [SerializeField] private UpgradeUIPanel panelPrefab;
     [SerializeField] private Transform shopButtonContainer;
 
     [SerializeField] private TextMeshProUGUI moneyDisplay;
 
     public upgrade[] upgrades;
     private List<ShopButton> shopButtons = new();
+    private List<UpgradeUIPanel> upgradeUIPanels = new();
 
-    private GlobalBlackboard.ShipCard shipRef;
+    public GlobalBlackboard.ShipCard shipRef;
+
+    public TextMeshProUGUI costText;
+    public Button buyButton;
 
     void Start()
     {
@@ -50,30 +54,87 @@ public class ShopHandler : MonoBehaviour
         for (int i = 0; i < upgrades.Length; i++)
         {
             upgrades[i].id = i;
-            ShopButton button = Instantiate(buttonPrefab, shopButtonContainer);
-            button.handler = this;
+            //ShopButton button = Instantiate(buttonPrefab, shopButtonContainer);
+            UpgradeUIPanel panel = Instantiate(panelPrefab, shopButtonContainer);
+            panel.handler = this;
 
-            button.buttonSetup(upgrades[i]);
-            shopButtons.Add(button);
-            button.thisButton.interactable = false;
+            panel.buttonSetup(upgrades[i]);
+            upgradeUIPanels.Add(panel);
+            panel.gameObject.SetActive(false);
         }
     }
     public void updateMoney()
     {
         moneyDisplay.text = "Money: " + GlobalBlackboard.money.ToString();
-        if (shipRef != null) enableRelevantButtons(shipRef);
     }
     public void enableRelevantButtons(GlobalBlackboard.ShipCard ship)
     {
         shipRef = ship;
         int maxUpgradeCount = 3;
         //NOTE - Might have to rework if upgrade counts get changed
-        shopButtons[0].thisButton.interactable = ship.healthUpgradeCount < maxUpgradeCount; //health
-        shopButtons[1].thisButton.interactable = ship.hasBullets && ship.damageUpgradeCount < maxUpgradeCount;
-        shopButtons[2].thisButton.interactable = ship.hasRange && ship.rangeUpgradeCount < maxUpgradeCount;
-        shopButtons[3].thisButton.interactable = ship.hasROF && ship.rofUpgradeCount < maxUpgradeCount;
-        shopButtons[4].thisButton.interactable = ship.hasAOE && ship.aoeUpgradeCount < maxUpgradeCount;
-        shopButtons[5].thisButton.interactable = ship.hasTargetUpgrade && ship.targetCountUpgradeCount < maxUpgradeCount;
+        upgradeUIPanels[0].gameObject.SetActive(true); //health
+        upgradeUIPanels[1].gameObject.SetActive(ship.hasBullets);
+        upgradeUIPanels[2].gameObject.SetActive(ship.hasRange);
+        upgradeUIPanels[3].gameObject.SetActive(ship.hasROF);
+        upgradeUIPanels[4].gameObject.SetActive(ship.hasAOE);
+        upgradeUIPanels[5].gameObject.SetActive(ship.hasTargetUpgrade);
+
+        upgradeUIPanels[0].setVariables(ship.healthUpgradeCount);
+        upgradeUIPanels[1].setVariables(ship.damageUpgradeCount);
+        upgradeUIPanels[2].setVariables(ship.rangeUpgradeCount);
+        upgradeUIPanels[3].setVariables(ship.rofUpgradeCount);
+        upgradeUIPanels[4].setVariables(ship.aoeUpgradeCount);
+        upgradeUIPanels[5].setVariables(ship.targetCountUpgradeCount);
+
+        foreach(var upgrade in upgradeUIPanels)
+        {
+            upgrade.changeSprites();
+        }
+    }
+
+    public void purchaseAllUpgrades()
+    {
+        int totalCost = 0;
+        for(int i = 0; i < upgradeUIPanels.Count;i++)
+        {
+            totalCost += (upgradeUIPanels[i].upgradeCount - upgradeUIPanels[i].minUpgradeAmt) * upgrades[i].cost;
+        }
+        if(GlobalBlackboard.money >= totalCost)
+        {
+            GlobalBlackboard.money -= totalCost;
+
+            foreach(UpgradeUIPanel panel in upgradeUIPanels)
+            {
+                for(int i = 0; i < panel.upgradeCount-panel.minUpgradeAmt; i++)
+                {
+                    Debug.Log("UC"+i+ ":" + panel.upgradeCount);
+                    menu.upgradeShip(panel.Upgrade.id);
+                }
+            }
+
+            updateTotalCostTMP();
+        }
+        for (int i = 0; i < upgradeUIPanels.Count; i++)
+        {
+            upgradeUIPanels[i].setVariables(upgradeUIPanels[i].upgradeCount);
+        }
+        updateMoney();
+        foreach (UpgradeUIPanel panel in upgradeUIPanels)
+        {
+            panel.changeSprites();
+        }
+    }
+    public void updateTotalCostTMP()
+    {
+        int totalCost = 0;
+        for (int i = 0; i < upgradeUIPanels.Count; i++)
+        {
+            totalCost += (upgradeUIPanels[i].upgradeCount - upgradeUIPanels[i].minUpgradeAmt) * upgrades[i].cost;
+        }
+        costText.text = "Total Cost: $" + totalCost;
+
+        buyButton.interactable = totalCost > 0;
+        //updateMoney();
     }
 
     [System.Serializable]

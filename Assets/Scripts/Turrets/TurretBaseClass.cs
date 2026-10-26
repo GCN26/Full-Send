@@ -59,6 +59,9 @@ public class TurretBaseClass : MonoBehaviour
     [System.NonSerialized] public bool spawnProc = true;
     private bool spawned = false;
 
+    public Sprite[] allyShipSprites;
+    public SpriteRenderer sprRender;
+
     private void OnEnable()
     {
         missionManager = GameObject.FindGameObjectWithTag("MissionManager").GetComponent<MissionManager>();
@@ -91,6 +94,14 @@ public class TurretBaseClass : MonoBehaviour
             }
         }
 
+        if(placementState != turretPlacementState.followPlayer)
+        {
+            float yVec = GlobalBlackboard.blackboard.playerObject.movementVector.y;
+
+            if (yVec == 0) sprRender.sprite = allyShipSprites[0];
+            else if (yVec > 0) sprRender.sprite = allyShipSprites[1];
+            else if (yVec < 0) sprRender.sprite = allyShipSprites[2];
+        }
 
         if (hpLerpTimer < 1.5 && tookDamage)
         {
