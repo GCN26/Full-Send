@@ -22,15 +22,17 @@ public class PlayerBuildMode : MonoBehaviour
         Rocket,
         Grapple,
         Anti,
-        Repair
+        Repair,
+        Heavy
     }
-    public int[] TurretCosts = { 50, 100, 150, 100, 150, 200 };
+    [System.NonSerialized] public int[] TurretCosts = { 50, 100, 150, 100, 150, 200, 120 };
     [SerializeField] private TurretBaseClass baseTurret;
     [SerializeField] private TurretTurret turretTurret;
     [SerializeField]  private TurretTurret rocketTurret;
     [SerializeField] private TurretGrapple grappleTurret;
     [SerializeField] private TurretAnti antiAirTurret;
     [SerializeField]  private TurretRepair repairTurret;
+    [SerializeField] private TurretTurret heavyTurret;
 
     public TurretTypes currentSelection = TurretTypes.Base;
 
@@ -113,6 +115,14 @@ public class PlayerBuildMode : MonoBehaviour
                         TurretRepair turretRepair = Instantiate(repairTurret, vec3Coords, Quaternion.identity);
                         turretRepair = (TurretRepair)adjustTurret(turretRepair, "Turret_Repair", coordinates);
                         turretRef = turretRepair;
+                    }
+                    break;
+                case TurretTypes.Heavy:
+                    if (blackboard.spendScrap(TurretCosts[6]))
+                    {
+                        TurretTurret turretTurretH = Instantiate(heavyTurret, vec3Coords, Quaternion.identity);
+                        turretTurretH = (TurretTurret)adjustTurret(turretTurretH, "Turret_HeavyTurret", coordinates);
+                        turretRef = turretTurretH;
                     }
                     break;
                 default:

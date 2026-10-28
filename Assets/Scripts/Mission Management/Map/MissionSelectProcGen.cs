@@ -12,6 +12,7 @@ public class MissionSelectProcGen : MonoBehaviour
     public List<MapNode> nodeList;
     public List<bool> nodeActiveStates;
     public MapNode[] startingNodes;
+    [SerializeField] private GameObject[] startingLines;
 
     public NodeGenCol[] nodeGroupPrefabs;
     public NodeGenCol nodeGroupStart;
@@ -76,7 +77,11 @@ public class MissionSelectProcGen : MonoBehaviour
         }
         foreach (MapNode node in nodeList)
         {
-            if (node.connectedNodes.Count == 0) Destroy(node.gameObject);
+            if (node.connectedNodes.Count == 0)
+            {
+                Destroy(node.gameObject);
+                if(node.starter) Destroy(startingLines[node.nodeId]);
+            }
         }
         nodeList = nodeList.Where(x => x != null).ToList();
 
@@ -108,7 +113,7 @@ public class MissionSelectProcGen : MonoBehaviour
 
         foreach (MapNode node in nodeList)
         {
-            Debug.Log(node.nodeId);
+            //Debug.Log(node.nodeId);
             node.buttonSelf.interactable = node.starter || node.active || node.checkIfProgressReachesNode();
         }
     }
@@ -120,7 +125,7 @@ public class MissionSelectProcGen : MonoBehaviour
         newPiece.colliderCheck.enabled = true;
         connectingTo.colliderCheck.enabled = true;
 
-        Debug.Log(collisions.Length);
+        //Debug.Log(collisions.Length);
         if(collisions.Length > 0)
         {
             //foreach(Collider2D collision in collisions)

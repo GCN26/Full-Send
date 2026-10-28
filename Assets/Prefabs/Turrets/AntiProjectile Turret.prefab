@@ -215,6 +215,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8435146993020954791, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8435146993020954791, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 1977764027977606720, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
     m_RemovedGameObjects: []
@@ -284,7 +292,7 @@ MonoBehaviour:
   baseRange: 15
   rateOfFire: 5
   baseROF: 5
-  targetCount: 1
+  targetCount: 0
   targetlessDirection: {fileID: 3683298804219786339}
   shootTimer: 0
   fireCooldown: 1

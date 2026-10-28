@@ -66,7 +66,7 @@ public class TurretAnti : TurretBaseClass
         if (targetBullet != null)
         {
             targets.Add(targetBullet);
-            UpdateTargetTargetProjectile(targetBullet.gameObject);
+            if(targetCount > 1) UpdateTargetTargetProjectile(targetBullet.gameObject);
 
             Debug.Log(targets.Count);
             line.positionCount = targets.Count + 1;

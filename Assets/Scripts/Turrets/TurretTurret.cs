@@ -15,6 +15,18 @@ public class TurretTurret : TurretBaseClass
     public float bulletSpeed;
     public int bulletDamage;
 
+    /// <summary>
+    /// Sprite 0 is used when turret is idle.
+    /// Sprites 1-n are used when firing 
+    /// </summary>
+    [SerializeField] private Sprite[] animationSprites;
+    [SerializeField] private SpriteRenderer cannonRenderer;
+    private int currentFrame = 0;
+    private int frameSet = 0;
+    [SerializeField] private int frameSetCount;
+    [SerializeField] private int frameCount;
+    
+
     public override void Update()
     {
         base.Update();
@@ -35,7 +47,11 @@ public class TurretTurret : TurretBaseClass
         {
             shootTimer = 0-fireCooldown;
             OnFire();
+
+            frameSet++;
+            if (frameSet >= frameSetCount) frameSet = 0;
         }
+        if(cannonRenderer != null) animateCannon(shootTimer,frameCount);
     }
     public void getFireDir(Vector3 targetPos)
     {
@@ -48,7 +64,8 @@ public class TurretTurret : TurretBaseClass
         else angle = Vector3.Angle(direction, Vector3.right);
         Quaternion newRot = Quaternion.Euler(0, 0, angle);
         if (target == null) currentRot = cannonPivot.transform.rotation;
-        cannonPivot.transform.rotation = Quaternion.Lerp(currentRot, newRot, turnTimer);
+        //cannonPivot.transform.rotation = Quaternion.Lerp(currentRot, newRot, turnTimer);
+        cannonPivot.transform.rotation = newRot;
     }
     IEnumerator changeTargetFireDir(Vector3 targetPos)
     {
@@ -78,7 +95,11 @@ public class TurretTurret : TurretBaseClass
         BulletScript shotBullet = bulletGO.GetComponent<BulletScript>();
         shotBullet.shootBullet(BulletScript.bulletTeam.Player, bulletDamage, direction, bulletSpeed);
     }
-
+    private void animateCannon(float fireTime, int frameCount)
+    {
+        cannonRenderer.sprite = animationSprites[Mathf.RoundToInt(fireTime*frameCount)+(frameSet*frameCount)];
+        if (fireTime == 0) cannonRenderer.sprite = animationSprites[0];
+    }
     public void upgradeDamage(int addDmg)
     {
         bulletDamage += addDmg;

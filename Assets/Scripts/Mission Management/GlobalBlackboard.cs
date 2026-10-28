@@ -75,9 +75,9 @@ public class GlobalBlackboard : MonoBehaviour
     public static void newDeck()
     {
         shipDeck.Clear();
-        populateBasicDeck(4, 2, 1, 1, 1);
+        populateBasicDeck(4, 2, 1, 1, 1,2);
     }
-    public static void populateBasicDeck(int gunnerCount, int rocketCount, int grappleCount, int antiCount, int repairCount)
+    public static void populateBasicDeck(int gunnerCount, int rocketCount, int grappleCount, int antiCount, int repairCount, int heavyCount)
     {
         for(int i = 0; i < gunnerCount; i++)
         {
@@ -98,6 +98,10 @@ public class GlobalBlackboard : MonoBehaviour
         for (int i = 0; i < repairCount; i++)
         {
             shipDeck.Add(new ShipCard(5));
+        }
+        for (int i = 0; i < heavyCount; i++)
+        {
+            shipDeck.Add(new ShipCard(6));
         }
     }
     public static void buyShip(int index)
@@ -197,6 +201,13 @@ public class GlobalBlackboard : MonoBehaviour
                     hasAOE = true;
                     hasROF = true;
                     break;
+                case 6:
+                    shipTypeName = "Heavy Gunner";
+                    hasBullets = true;
+                    hasRange = true;
+                    hasROF = true;
+                    break;
+
                 default: break;
             }
         }
@@ -297,7 +308,7 @@ public class GlobalBlackboard : MonoBehaviour
         public static float[] rangeUpgrades = { 1, 1.25f, 1.75f, 2.5f }; //MULTIPLICATIVE
         public static float[] rofUpgrades = { 1, 1.25f, 1.5f, 2 }; //MULTIPLICATIVE
         public static float[] aoeUpgrades = { 1, 1.33f, 1.66f, 2 }; //MULTIPLICATIVE
-        public static int[] targetCountUpgrades = { 1, 2, 3, 5 }; //ADDITITIVE
+        public static int[] targetCountUpgrades = { 0,1,2,4 }; //ADDITITIVE
         public static float[] stunUpgrades = { 1, 1.33f, 1.66f, 2 };//MULTIPLICATIVE - For stun timer
 
         public BaseTurretValues(int type, int hp, float range, float rateOfFire, float bulletSpeed, int bulletDamage, int targetCount, float stunTimer, int cost)
@@ -319,6 +330,7 @@ public class GlobalBlackboard : MonoBehaviour
         new(2,50,15,0.2f,9.9f,10,0,0,150), //Rocket
         new(3,25,10,0,0,0,1,0,100), //Grapple
         new(4,35,15,5,10,5,1,0,150), //Anti
-        new(5,25,3.7f,1,10,0,0,0,200) //Repair
+        new(5,25,3.7f,1,10,0,0,0,200), //Repair
+        new(6,25,7,0.33f,7,12,0,0,120) //Heavy Gunner
     };
 }

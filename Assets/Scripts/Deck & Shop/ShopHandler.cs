@@ -21,6 +21,9 @@ public class ShopHandler : MonoBehaviour
     public TextMeshProUGUI costText;
     public Button buyButton;
 
+    [SerializeField] private List<turretShopDisplay> shopTurrets;
+    [SerializeField] private Image turretSprite, cannonSprite;
+
     void Start()
     {
         updateMoney();
@@ -41,7 +44,6 @@ public class ShopHandler : MonoBehaviour
             button.thisButton.image.color = Color.white;
         }
     }
-
     public void setUpShop()
     {
         upgrades[0].cost = GlobalBlackboard.BaseTurretValues.healthUpgradeCost;
@@ -85,6 +87,11 @@ public class ShopHandler : MonoBehaviour
         upgradeUIPanels[3].setVariables(ship.rofUpgradeCount);
         upgradeUIPanels[4].setVariables(ship.aoeUpgradeCount);
         upgradeUIPanels[5].setVariables(ship.targetCountUpgradeCount);
+
+        cannonSprite.sprite = shopTurrets[ship.typeInt].cannonSprite;
+        cannonSprite.rectTransform.localPosition = shopTurrets[ship.typeInt].pivotOffset;
+        cannonSprite.rectTransform.sizeDelta = shopTurrets[ship.typeInt].dimensions;
+        cannonSprite.transform.localEulerAngles = new Vector3(0,0,shopTurrets[ship.typeInt].zAngle);
 
         foreach(var upgrade in upgradeUIPanels)
         {
@@ -144,5 +151,13 @@ public class ShopHandler : MonoBehaviour
         public string name;
         public int cost;
         public Sprite image;
+    }
+    [System.Serializable]
+    public class turretShopDisplay
+    {
+        public Sprite cannonSprite;
+        public Vector2 pivotOffset;
+        public Vector2 dimensions;
+        public float zAngle;
     }
 }

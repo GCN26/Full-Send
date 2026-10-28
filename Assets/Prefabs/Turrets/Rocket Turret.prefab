@@ -292,11 +292,12 @@ MonoBehaviour:
   baseRange: 15
   rateOfFire: 0.2
   baseROF: 0
+  targetCount: 1
   targetlessDirection: {fileID: 3683298804219786339}
   shootTimer: 0
   fireCooldown: 0
   explosion: {fileID: 8802863180094645589, guid: c58b4c18056b68247abc9c29dece98b2, type: 3}
-  turnSpeed: 5
+  turnSpeed: 10
   healthBar: {fileID: 7215028686324602833}
   allyShipSprites:
   - {fileID: 8994528586945093371, guid: c7362613d2fb76b48807c0a269316af3, type: 3}
@@ -308,6 +309,10 @@ MonoBehaviour:
   bullet: {fileID: 1720223694977178309, guid: 1b24fd51daf5d0a479dc85d568a09f89, type: 3}
   bulletSpeed: 9.9
   bulletDamage: 10
+  animationSprites: []
+  cannonRenderer: {fileID: 0}
+  frameSetCount: 0
+  frameCount: 0
 --- !u!50 &3613288905870844888
 Rigidbody2D:
   serializedVersion: 5

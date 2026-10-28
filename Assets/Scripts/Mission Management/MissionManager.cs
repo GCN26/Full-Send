@@ -130,7 +130,9 @@ public class MissionManager : MonoBehaviour
 
         waveProgress = Mathf.Min(1, waveProgress);
 
+
         waveProgInt = (int)(waveProgress * 100);
+        progress = ((waveIndex / totalWaves)*100) + waveProgInt;
         if (waveIndex == 1)
         {
             planetProgress = Mathf.Min(50, waveProgress*100);

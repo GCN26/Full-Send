@@ -10,6 +10,7 @@ public class TurretMenuButton : MonoBehaviour
     [SerializeField] private int baseSlotId;
     private GlobalBlackboard.ShipCard card;
 
+    [SerializeField] private Sprite sprSelect, sprDesel;
     public bool selected = false;
 
     public TurretMenu menu;
@@ -41,11 +42,11 @@ public class TurretMenuButton : MonoBehaviour
 
         if (selected)
         {
-            thisButton.image.color = new Color(.75f, 1, 1);
+            thisButton.image.sprite = sprSelect;
         }
         else
         {
-            thisButton.image.color = Color.white;
+            thisButton.image.sprite = sprDesel;
         }
 
 
