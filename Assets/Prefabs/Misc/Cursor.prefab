@@ -88,4 +88,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8f8f96489463ec458e4e04b8389ad47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TestMouselessMouse
-  speed: 8
+  speed: 12

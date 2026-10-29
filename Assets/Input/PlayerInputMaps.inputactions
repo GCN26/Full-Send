@@ -37,89 +37,9 @@
                     "priority": 0
                 },
                 {
-                    "name": "Turret 1",
+                    "name": "SlowCursor",
                     "type": "Button",
-                    "id": "9542a0d4-0aa8-4dbd-b296-0576c6852223",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
-                    "name": "Turret 2",
-                    "type": "Button",
-                    "id": "4d8d54e9-03b7-4fe3-801f-b882703939bf",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
-                    "name": "Turret 3",
-                    "type": "Button",
-                    "id": "9e49a5e1-f3b7-4e06-b608-71cd9bae5cea",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
-                    "name": "Turret 4",
-                    "type": "Button",
-                    "id": "eb8c2968-f814-42e8-a542-6d6bf648e583",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
-                    "name": "Turret 5",
-                    "type": "Button",
-                    "id": "996de080-6cfc-46d3-9c44-4f203b491155",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
-                    "name": "AttackMode",
-                    "type": "Button",
-                    "id": "1e98b4d9-7954-47eb-b192-38efb24fbfda",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
-                    "name": "BuildMode",
-                    "type": "Button",
-                    "id": "a0197cdb-f533-4c97-8da5-0160bdac945b",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
-                    "name": "NextTurret",
-                    "type": "Button",
-                    "id": "378b60e0-d236-4409-9fae-0366391c1038",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
-                    "name": "PrevTurret",
-                    "type": "Button",
-                    "id": "dfc645f6-30d8-421a-a6f7-a2ae5caa9761",
+                    "id": "4fd29be0-9183-45b0-af3d-d4f91777e9d5",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -438,122 +358,12 @@
                 },
                 {
                     "name": "",
-                    "id": "b004e43f-4c93-4879-9f5a-cdc3835d1436",
-                    "path": "<Keyboard>/1",
+                    "id": "9745e86e-bd6e-49dd-8a13-ea5a15e2893f",
+                    "path": "",
                     "interactions": "",
                     "processors": "",
-                    "groups": ";Keyboard;Keyboard & Mouse",
-                    "action": "Turret 1",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "535a8a67-66fc-42c3-b0c0-ced8f51ae4a3",
-                    "path": "<Keyboard>/2",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard;Keyboard & Mouse",
-                    "action": "Turret 2",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "df7b70f1-7ad6-4246-9c5d-cf2b9eaa96c4",
-                    "path": "<Keyboard>/3",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard;Keyboard & Mouse",
-                    "action": "Turret 3",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "836c64d4-9167-4cd7-b732-35085faf5e18",
-                    "path": "<Keyboard>/4",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard & Mouse;Keyboard",
-                    "action": "Turret 4",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "45892651-1746-47ed-80c2-9666be918e51",
-                    "path": "<Keyboard>/5",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard;Keyboard & Mouse",
-                    "action": "Turret 5",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "96338463-a0af-45ab-8645-6e1b341b8bbe",
-                    "path": "<Keyboard>/o",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard & Mouse;Keyboard",
-                    "action": "AttackMode",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "e0b33e2e-b807-4247-b3e9-8fc6c55275f2",
-                    "path": "<Gamepad>/buttonWest",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Gamepad",
-                    "action": "AttackMode",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "3ad8679b-7b13-489b-a9c8-8227d1161c2b",
-                    "path": "<Keyboard>/p",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard & Mouse;Keyboard",
-                    "action": "BuildMode",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "09496fe7-59de-4587-bc10-4e74f5366c1a",
-                    "path": "<Gamepad>/buttonNorth",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Gamepad",
-                    "action": "BuildMode",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "08ed7ae2-3964-4407-b67a-babca065b9d7",
-                    "path": "<Gamepad>/rightShoulder",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Gamepad",
-                    "action": "NextTurret",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "0234349f-de4b-489a-915e-50f056e2cb2a",
-                    "path": "<Gamepad>/leftShoulder",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Gamepad",
-                    "action": "PrevTurret",
+                    "groups": "",
+                    "action": "SlowCursor",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

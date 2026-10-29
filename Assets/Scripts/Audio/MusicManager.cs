@@ -4,8 +4,8 @@ public class MusicManager : MonoBehaviour
 {
     public AudioSource musicMain, musicEnemy;
     public float musicVol = 0.5f;
-    public float enemyMusicVol;
     public int enemyCount;
+    public double loopPoint;
 
     private void Start()
     {
@@ -18,7 +18,7 @@ public class MusicManager : MonoBehaviour
 
         musicMain.volume = musicVol;
 
-        if(enemyCount > 0) musicEnemy.volume = musicVol + enemyMusicVol;
+        if(enemyCount > 0) musicEnemy.volume = musicVol;
         else musicEnemy.volume = 0;
 
         musicEnemy.time = musicMain.time;

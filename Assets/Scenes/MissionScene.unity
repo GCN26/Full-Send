@@ -19369,7 +19369,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 24300002, guid: e74d070b887560241a898d206cabe185, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: f94c48a2ce8dce2498580619a1ec82f4, type: 3}
+  m_Resource: {fileID: 8300000, guid: 8dbac6a5ab39c1248b31fdb4f0692bee, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.5
   m_Pitch: 1
@@ -22511,6 +22511,7 @@ MonoBehaviour:
   musicVol: 0.2
   enemyMusicVol: 0.1
   enemyCount: 0
+  loopPoint: 8.674
 --- !u!1 &2053854884
 GameObject:
   m_ObjectHideFlags: 0

@@ -123,89 +123,9 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
                     ""priority"": 0
                 },
                 {
-                    ""name"": ""Turret 1"",
+                    ""name"": ""SlowCursor"",
                     ""type"": ""Button"",
-                    ""id"": ""9542a0d4-0aa8-4dbd-b296-0576c6852223"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false,
-                    ""priority"": 0
-                },
-                {
-                    ""name"": ""Turret 2"",
-                    ""type"": ""Button"",
-                    ""id"": ""4d8d54e9-03b7-4fe3-801f-b882703939bf"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false,
-                    ""priority"": 0
-                },
-                {
-                    ""name"": ""Turret 3"",
-                    ""type"": ""Button"",
-                    ""id"": ""9e49a5e1-f3b7-4e06-b608-71cd9bae5cea"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false,
-                    ""priority"": 0
-                },
-                {
-                    ""name"": ""Turret 4"",
-                    ""type"": ""Button"",
-                    ""id"": ""eb8c2968-f814-42e8-a542-6d6bf648e583"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false,
-                    ""priority"": 0
-                },
-                {
-                    ""name"": ""Turret 5"",
-                    ""type"": ""Button"",
-                    ""id"": ""996de080-6cfc-46d3-9c44-4f203b491155"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false,
-                    ""priority"": 0
-                },
-                {
-                    ""name"": ""AttackMode"",
-                    ""type"": ""Button"",
-                    ""id"": ""1e98b4d9-7954-47eb-b192-38efb24fbfda"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false,
-                    ""priority"": 0
-                },
-                {
-                    ""name"": ""BuildMode"",
-                    ""type"": ""Button"",
-                    ""id"": ""a0197cdb-f533-4c97-8da5-0160bdac945b"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false,
-                    ""priority"": 0
-                },
-                {
-                    ""name"": ""NextTurret"",
-                    ""type"": ""Button"",
-                    ""id"": ""378b60e0-d236-4409-9fae-0366391c1038"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false,
-                    ""priority"": 0
-                },
-                {
-                    ""name"": ""PrevTurret"",
-                    ""type"": ""Button"",
-                    ""id"": ""dfc645f6-30d8-421a-a6f7-a2ae5caa9761"",
+                    ""id"": ""4fd29be0-9183-45b0-af3d-d4f91777e9d5"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -524,122 +444,12 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""b004e43f-4c93-4879-9f5a-cdc3835d1436"",
-                    ""path"": ""<Keyboard>/1"",
+                    ""id"": ""9745e86e-bd6e-49dd-8a13-ea5a15e2893f"",
+                    ""path"": """",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": "";Keyboard;Keyboard & Mouse"",
-                    ""action"": ""Turret 1"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""535a8a67-66fc-42c3-b0c0-ced8f51ae4a3"",
-                    ""path"": ""<Keyboard>/2"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": "";Keyboard;Keyboard & Mouse"",
-                    ""action"": ""Turret 2"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""df7b70f1-7ad6-4246-9c5d-cf2b9eaa96c4"",
-                    ""path"": ""<Keyboard>/3"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": "";Keyboard;Keyboard & Mouse"",
-                    ""action"": ""Turret 3"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""836c64d4-9167-4cd7-b732-35085faf5e18"",
-                    ""path"": ""<Keyboard>/4"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": "";Keyboard & Mouse;Keyboard"",
-                    ""action"": ""Turret 4"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""45892651-1746-47ed-80c2-9666be918e51"",
-                    ""path"": ""<Keyboard>/5"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": "";Keyboard;Keyboard & Mouse"",
-                    ""action"": ""Turret 5"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""96338463-a0af-45ab-8645-6e1b341b8bbe"",
-                    ""path"": ""<Keyboard>/o"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": "";Keyboard & Mouse;Keyboard"",
-                    ""action"": ""AttackMode"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""e0b33e2e-b807-4247-b3e9-8fc6c55275f2"",
-                    ""path"": ""<Gamepad>/buttonWest"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": "";Gamepad"",
-                    ""action"": ""AttackMode"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""3ad8679b-7b13-489b-a9c8-8227d1161c2b"",
-                    ""path"": ""<Keyboard>/p"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": "";Keyboard & Mouse;Keyboard"",
-                    ""action"": ""BuildMode"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""09496fe7-59de-4587-bc10-4e74f5366c1a"",
-                    ""path"": ""<Gamepad>/buttonNorth"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": "";Gamepad"",
-                    ""action"": ""BuildMode"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""08ed7ae2-3964-4407-b67a-babca065b9d7"",
-                    ""path"": ""<Gamepad>/rightShoulder"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": "";Gamepad"",
-                    ""action"": ""NextTurret"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""0234349f-de4b-489a-915e-50f056e2cb2a"",
-                    ""path"": ""<Gamepad>/leftShoulder"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": "";Gamepad"",
-                    ""action"": ""PrevTurret"",
+                    ""groups"": """",
+                    ""action"": ""SlowCursor"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1006,15 +816,7 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
         m_Player_Move = m_Player.FindAction("Move", throwIfNotFound: true);
         m_Player_Fire = m_Player.FindAction("Fire", throwIfNotFound: true);
         m_Player_MoveReticle = m_Player.FindAction("MoveReticle", throwIfNotFound: true);
-        m_Player_Turret1 = m_Player.FindAction("Turret 1", throwIfNotFound: true);
-        m_Player_Turret2 = m_Player.FindAction("Turret 2", throwIfNotFound: true);
-        m_Player_Turret3 = m_Player.FindAction("Turret 3", throwIfNotFound: true);
-        m_Player_Turret4 = m_Player.FindAction("Turret 4", throwIfNotFound: true);
-        m_Player_Turret5 = m_Player.FindAction("Turret 5", throwIfNotFound: true);
-        m_Player_AttackMode = m_Player.FindAction("AttackMode", throwIfNotFound: true);
-        m_Player_BuildMode = m_Player.FindAction("BuildMode", throwIfNotFound: true);
-        m_Player_NextTurret = m_Player.FindAction("NextTurret", throwIfNotFound: true);
-        m_Player_PrevTurret = m_Player.FindAction("PrevTurret", throwIfNotFound: true);
+        m_Player_SlowCursor = m_Player.FindAction("SlowCursor", throwIfNotFound: true);
         // Menu
         m_Menu = asset.FindActionMap("Menu", throwIfNotFound: true);
         m_Menu_Pause = m_Menu.FindAction("Pause", throwIfNotFound: true);
@@ -1114,15 +916,7 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Move;
     private readonly InputAction m_Player_Fire;
     private readonly InputAction m_Player_MoveReticle;
-    private readonly InputAction m_Player_Turret1;
-    private readonly InputAction m_Player_Turret2;
-    private readonly InputAction m_Player_Turret3;
-    private readonly InputAction m_Player_Turret4;
-    private readonly InputAction m_Player_Turret5;
-    private readonly InputAction m_Player_AttackMode;
-    private readonly InputAction m_Player_BuildMode;
-    private readonly InputAction m_Player_NextTurret;
-    private readonly InputAction m_Player_PrevTurret;
+    private readonly InputAction m_Player_SlowCursor;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -1147,41 +941,9 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @MoveReticle => m_Wrapper.m_Player_MoveReticle;
         /// <summary>
-        /// Provides access to the underlying input action "Player/Turret1".
+        /// Provides access to the underlying input action "Player/SlowCursor".
         /// </summary>
-        public InputAction @Turret1 => m_Wrapper.m_Player_Turret1;
-        /// <summary>
-        /// Provides access to the underlying input action "Player/Turret2".
-        /// </summary>
-        public InputAction @Turret2 => m_Wrapper.m_Player_Turret2;
-        /// <summary>
-        /// Provides access to the underlying input action "Player/Turret3".
-        /// </summary>
-        public InputAction @Turret3 => m_Wrapper.m_Player_Turret3;
-        /// <summary>
-        /// Provides access to the underlying input action "Player/Turret4".
-        /// </summary>
-        public InputAction @Turret4 => m_Wrapper.m_Player_Turret4;
-        /// <summary>
-        /// Provides access to the underlying input action "Player/Turret5".
-        /// </summary>
-        public InputAction @Turret5 => m_Wrapper.m_Player_Turret5;
-        /// <summary>
-        /// Provides access to the underlying input action "Player/AttackMode".
-        /// </summary>
-        public InputAction @AttackMode => m_Wrapper.m_Player_AttackMode;
-        /// <summary>
-        /// Provides access to the underlying input action "Player/BuildMode".
-        /// </summary>
-        public InputAction @BuildMode => m_Wrapper.m_Player_BuildMode;
-        /// <summary>
-        /// Provides access to the underlying input action "Player/NextTurret".
-        /// </summary>
-        public InputAction @NextTurret => m_Wrapper.m_Player_NextTurret;
-        /// <summary>
-        /// Provides access to the underlying input action "Player/PrevTurret".
-        /// </summary>
-        public InputAction @PrevTurret => m_Wrapper.m_Player_PrevTurret;
+        public InputAction @SlowCursor => m_Wrapper.m_Player_SlowCursor;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1217,33 +979,9 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
             @MoveReticle.started += instance.OnMoveReticle;
             @MoveReticle.performed += instance.OnMoveReticle;
             @MoveReticle.canceled += instance.OnMoveReticle;
-            @Turret1.started += instance.OnTurret1;
-            @Turret1.performed += instance.OnTurret1;
-            @Turret1.canceled += instance.OnTurret1;
-            @Turret2.started += instance.OnTurret2;
-            @Turret2.performed += instance.OnTurret2;
-            @Turret2.canceled += instance.OnTurret2;
-            @Turret3.started += instance.OnTurret3;
-            @Turret3.performed += instance.OnTurret3;
-            @Turret3.canceled += instance.OnTurret3;
-            @Turret4.started += instance.OnTurret4;
-            @Turret4.performed += instance.OnTurret4;
-            @Turret4.canceled += instance.OnTurret4;
-            @Turret5.started += instance.OnTurret5;
-            @Turret5.performed += instance.OnTurret5;
-            @Turret5.canceled += instance.OnTurret5;
-            @AttackMode.started += instance.OnAttackMode;
-            @AttackMode.performed += instance.OnAttackMode;
-            @AttackMode.canceled += instance.OnAttackMode;
-            @BuildMode.started += instance.OnBuildMode;
-            @BuildMode.performed += instance.OnBuildMode;
-            @BuildMode.canceled += instance.OnBuildMode;
-            @NextTurret.started += instance.OnNextTurret;
-            @NextTurret.performed += instance.OnNextTurret;
-            @NextTurret.canceled += instance.OnNextTurret;
-            @PrevTurret.started += instance.OnPrevTurret;
-            @PrevTurret.performed += instance.OnPrevTurret;
-            @PrevTurret.canceled += instance.OnPrevTurret;
+            @SlowCursor.started += instance.OnSlowCursor;
+            @SlowCursor.performed += instance.OnSlowCursor;
+            @SlowCursor.canceled += instance.OnSlowCursor;
         }
 
         /// <summary>
@@ -1264,33 +1002,9 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
             @MoveReticle.started -= instance.OnMoveReticle;
             @MoveReticle.performed -= instance.OnMoveReticle;
             @MoveReticle.canceled -= instance.OnMoveReticle;
-            @Turret1.started -= instance.OnTurret1;
-            @Turret1.performed -= instance.OnTurret1;
-            @Turret1.canceled -= instance.OnTurret1;
-            @Turret2.started -= instance.OnTurret2;
-            @Turret2.performed -= instance.OnTurret2;
-            @Turret2.canceled -= instance.OnTurret2;
-            @Turret3.started -= instance.OnTurret3;
-            @Turret3.performed -= instance.OnTurret3;
-            @Turret3.canceled -= instance.OnTurret3;
-            @Turret4.started -= instance.OnTurret4;
-            @Turret4.performed -= instance.OnTurret4;
-            @Turret4.canceled -= instance.OnTurret4;
-            @Turret5.started -= instance.OnTurret5;
-            @Turret5.performed -= instance.OnTurret5;
-            @Turret5.canceled -= instance.OnTurret5;
-            @AttackMode.started -= instance.OnAttackMode;
-            @AttackMode.performed -= instance.OnAttackMode;
-            @AttackMode.canceled -= instance.OnAttackMode;
-            @BuildMode.started -= instance.OnBuildMode;
-            @BuildMode.performed -= instance.OnBuildMode;
-            @BuildMode.canceled -= instance.OnBuildMode;
-            @NextTurret.started -= instance.OnNextTurret;
-            @NextTurret.performed -= instance.OnNextTurret;
-            @NextTurret.canceled -= instance.OnNextTurret;
-            @PrevTurret.started -= instance.OnPrevTurret;
-            @PrevTurret.performed -= instance.OnPrevTurret;
-            @PrevTurret.canceled -= instance.OnPrevTurret;
+            @SlowCursor.started -= instance.OnSlowCursor;
+            @SlowCursor.performed -= instance.OnSlowCursor;
+            @SlowCursor.canceled -= instance.OnSlowCursor;
         }
 
         /// <summary>
@@ -1672,68 +1386,12 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnMoveReticle(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "Turret 1" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "SlowCursor" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnTurret1(InputAction.CallbackContext context);
-        /// <summary>
-        /// Method invoked when associated input action "Turret 2" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnTurret2(InputAction.CallbackContext context);
-        /// <summary>
-        /// Method invoked when associated input action "Turret 3" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnTurret3(InputAction.CallbackContext context);
-        /// <summary>
-        /// Method invoked when associated input action "Turret 4" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnTurret4(InputAction.CallbackContext context);
-        /// <summary>
-        /// Method invoked when associated input action "Turret 5" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnTurret5(InputAction.CallbackContext context);
-        /// <summary>
-        /// Method invoked when associated input action "AttackMode" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnAttackMode(InputAction.CallbackContext context);
-        /// <summary>
-        /// Method invoked when associated input action "BuildMode" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnBuildMode(InputAction.CallbackContext context);
-        /// <summary>
-        /// Method invoked when associated input action "NextTurret" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnNextTurret(InputAction.CallbackContext context);
-        /// <summary>
-        /// Method invoked when associated input action "PrevTurret" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnPrevTurret(InputAction.CallbackContext context);
+        void OnSlowCursor(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Menu" which allows adding and removing callbacks.
