@@ -1,52 +1,45 @@
-using Unity.VectorGraphics;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
-public class TempMenuScript : MonoBehaviour
+public class PauseMenuScript : MonoBehaviour
 {
-    //NOTE - Move to mission manager
     public GameObject[] pauseObjects;
-    public GameObject mainMenu;
-    public PlayerMovement player;
 
-    [SerializeField]
-    private Button startButton;
-    [SerializeField]
-    private Button resumeButton;
+    public PlayerMovement player;
+    private PlayerInputMaps inputs;
 
     [SerializeField] private FSSceneLoad sceneLoader;
 
     private void Start()
     {
-        if(startButton != null)startButton.Select();
-
         //PLAYER INPUT
         if(player != null)player.inputs.Menu.Pause.performed += pauseGame;
+        else
+        {
+            inputs = new();
+            inputs.Enable();
+            inputs.Menu.Pause.performed += pauseGame;
+        }
     }
-    public void startGame()
+    private void OnDisable()
     {
-        mainMenu.SetActive(false);
-        Time.timeScale = 1;
+        inputs.Disable();
     }
     public void pauseGame(InputAction.CallbackContext action)
     {
         if (Time.timeScale != 0)
         {
-            //SceneManager.LoadScene("MissionSelect");
             Time.timeScale = 0;
             foreach (GameObject go in pauseObjects)
             {
                 go.SetActive(true);
             }
-            resumeButton.Select();
         }
         else
         {
             resumeGame();
         }
-        }
+    }
     public void resumeGame()
     {
         foreach (GameObject go in pauseObjects)
@@ -63,5 +56,10 @@ public class TempMenuScript : MonoBehaviour
     {
         Time.timeScale = 1;
         sceneLoader.fsLoadScene("MainMenu");
+    }
+    public void goToMissionSelect()
+    {
+        Time.timeScale = 1;
+        sceneLoader.fsLoadScene("MissionSelect");
     }
 }

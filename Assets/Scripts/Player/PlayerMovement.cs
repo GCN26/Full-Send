@@ -39,12 +39,13 @@ public class PlayerMovement : MonoBehaviour
 
     public PlayerInputMaps inputs;
     [SerializeField] private Reticle reticle;
-    private TempMenuScript menu;
+    private PauseMenuScript menu;
 
     [System.NonSerialized] public Vector2Int playerShipOffset = new(-1, 0);
     void Start()
     {
-        menu = FindFirstObjectByType<TempMenuScript>();
+        menu = FindFirstObjectByType<PauseMenuScript>();
+        menu.player = this;
 
         inputs = new();
         inputs.Enable();

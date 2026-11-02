@@ -174,6 +174,9 @@ public class TurretBaseClass : MonoBehaviour
         GlobalBlackboard.blackboard.indexTurrets();
 
         GlobalBlackboard.shipDeck[turretIndex].dead = true;
+
+        CameraShake.instance.shakeCamera(.3f, .4f);
+
         Destroy(gameObject);
         return;
     }

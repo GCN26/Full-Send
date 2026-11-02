@@ -819,8 +819,8 @@ MonoBehaviour:
   rb: {fileID: -470000825341721539}
   bullet: {fileID: 1720223694977178309, guid: f2be1212450c0ce47b7a05b60192c67e, type: 3}
   shootPoint: {fileID: 2552486725582275199}
-  bulletDamage: 3
-  bulletSpeed: 10
+  bulletDamage: 2
+  bulletSpeed: 7
   direction: {x: 0, y: 0, z: 0}
   spawnPos: {x: 0, y: 0, z: 0}
   spawnOffset: {x: 0, y: 0, z: 0}

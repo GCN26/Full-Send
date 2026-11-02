@@ -125,7 +125,7 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
                 {
                     ""name"": ""SlowCursor"",
                     ""type"": ""Button"",
-                    ""id"": ""4fd29be0-9183-45b0-af3d-d4f91777e9d5"",
+                    ""id"": ""2a942cf2-37ef-4007-b37e-50bf7c4ddaf1"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -444,11 +444,22 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""9745e86e-bd6e-49dd-8a13-ea5a15e2893f"",
-                    ""path"": """",
+                    ""id"": ""398e69f2-1db4-4e4b-bcd1-44cb39795f20"",
+                    ""path"": ""<Keyboard>/shift"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": """",
+                    ""groups"": "";Keyboard"",
+                    ""action"": ""SlowCursor"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""9b55a0d6-83c1-494c-833d-1bf4405609d9"",
+                    ""path"": ""<Gamepad>/rightTrigger"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
                     ""action"": ""SlowCursor"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false

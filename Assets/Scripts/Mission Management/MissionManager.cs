@@ -100,6 +100,7 @@ public class MissionManager : MonoBehaviour
 
     public void startNextWave()
     {
+        missionActive = true;
         nextWaveButton.SetActive(false);
         totalWaves = currentMission.actions.Length;
 
@@ -266,7 +267,6 @@ public class MissionManager : MonoBehaviour
         {
             planetEnd.planetSprite.color = e;
         }
-        missionActive = true;
         missionNameDisplay.text = "Current Mission: " + currentMission.name;
         //startNextWave();
     }

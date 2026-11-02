@@ -4,26 +4,44 @@ using UnityEngine.InputSystem;
 public class FSMouse : MonoBehaviour
 {
     public float speed = 1;
+    private float actualSpeed = 1;
     private bool moving;
+    private bool slowed;
     private Vector2 moveVec;
     private PlayerInputMaps inputs;
-    private InputAction moveInput;
+    private InputAction moveInput, slowInput;
     void Start()
     {
         inputs = new();
         inputs.Enable();
         moveInput = inputs.Player.MoveReticle;
+        slowInput = inputs.Player.SlowCursor;
+
         moveInput.performed += OnMove;
-        //Pause input could be handled here maybe
+        slowInput.performed += SlowCursor;
+
         Cursor.visible = false;
+        actualSpeed = speed;
     }
 
     void Update()
     {
         //NOTE - FIX STUTTERING
-        if (moveInput.WasReleasedThisFrame() && !moveInput.WasPerformedThisFrame())
+        if (!moveInput.IsPressed())
         {
             moving = false;
+        }
+        if (!slowInput.IsPressed())
+        {
+            slowed = false;
+        }
+
+        if(slowed) {
+            actualSpeed = speed / 4;
+        }
+        else
+        {
+            actualSpeed = speed;
         }
 
         if (!moving)
@@ -34,7 +52,7 @@ public class FSMouse : MonoBehaviour
         }
         else
         {
-            transform.position += new Vector3(moveVec.x, moveVec.y, 0) * speed;
+            transform.position += new Vector3(moveVec.x, moveVec.y, 0) * actualSpeed;
             Mouse.current.WarpCursorPosition(transform.position);
         }
     }
@@ -42,5 +60,9 @@ public class FSMouse : MonoBehaviour
     {
         moving = true;
         moveVec = moveAction.ReadValue<Vector2>();
+    }
+    public void SlowCursor(InputAction.CallbackContext moveAction)
+    {
+        slowed = true;
     }
 }
