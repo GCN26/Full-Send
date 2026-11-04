@@ -288,8 +288,8 @@ MonoBehaviour:
   maxHealth: 50
   turretPosition: {x: 0, y: 0}
   target: {fileID: 0}
-  range: 15
-  baseRange: 15
+  range: 12
+  baseRange: 12
   rateOfFire: 0.2
   baseROF: 0
   targetCount: 1
@@ -304,6 +304,13 @@ MonoBehaviour:
   - {fileID: -5164262504308640374, guid: c7362613d2fb76b48807c0a269316af3, type: 3}
   - {fileID: -7472183929007049139, guid: c7362613d2fb76b48807c0a269316af3, type: 3}
   sprRender: {fileID: 1919072537572026088}
+  deathSounds:
+    Guid:
+      Data1: 1481241910
+      Data2: 1143505259
+      Data3: -1869653589
+      Data4: -1239694145
+    Path: event:/SFX_Explosion
   cannonPivot: {fileID: 8449394050973891808}
   shootPoint: {fileID: 3195556518012764569}
   bullet: {fileID: 1720223694977178309, guid: 1b24fd51daf5d0a479dc85d568a09f89, type: 3}

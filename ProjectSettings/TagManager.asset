@@ -13,6 +13,7 @@ TagManager:
   - Hazard
   - Reticle
   - Cursor
+  - Scrap
   layers:
   - Default
   - TransparentFX

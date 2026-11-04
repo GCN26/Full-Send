@@ -17,7 +17,7 @@ public class ScrapPickup : MonoBehaviour
     void Start()
     {
         srenderer = GetComponent<SpriteRenderer>();
-        srenderer.sprite = scrapSprites[Random.Range(0,scrapSprites.Length+1)];
+        srenderer.sprite = scrapSprites[Random.Range(0,scrapSprites.Length)];
         scrapCount = Random.Range(minScrap, maxScrap+1);
         player = GlobalBlackboard.blackboard.playerObject;
         if(player == null)

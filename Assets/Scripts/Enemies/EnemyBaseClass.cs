@@ -1,53 +1,289 @@
-using System;
+using System.Collections;
 using Unity.Behavior;
 using UnityEngine;
+using static UnityEngine.GraphicsBuffer;
 
 public class EnemyBaseClass : MonoBehaviour
 {
-    [SerializeField]
-    [Range (0,100)]
-    private int health;
-    public Rigidbody2D rb;
+    public Blackboard blackboard;
+    public MissionManager manager;
 
-    [SerializeField]
-    private GameObject bullet;
-    [SerializeField]
-    protected Transform shootPoint;
-    [SerializeField]
-    private int bulletDamage;
-    [SerializeField]
-    private float bulletSpeed;
+    public GameObject cannonPivot;
+    public SpriteRenderer shipSprite, cannonSprite;
+    public GameObject targetTurret;
+
+    [SerializeField] protected Transform shootPoint;
+
+    public Sprite[] enemyShipSprites;
+
+    public enum EnemyState
+    {
+        spawning,
+        attack,
+        fleeRight
+    }
+    public EnemyState enemyState;
+
+    //Movement
+    [SerializeField] private Vector3 spawnPosition, spawnOffset;
+    private Vector3 movePos, currentPos, prevPos;
+    [SerializeField] private Vector3 followOffset;
+    private Vector3 targetPos;
+    private bool enemyMoving;
+    [SerializeField] private float moveSpeed = 1;
+    private float tempMoveSpeed;
+    
+    public Coroutine moveCoroutine = null;
+
+    [SerializeField] [Range(0, 100)] private int health;
+
+    [SerializeField] private GameObject bullet;
+    [SerializeField] private int bulletDamage;
+    [SerializeField] private float bulletSpeed;
+    [SerializeField] private float range = 5;
     public Vector3 direction;
 
-    private BehaviorGraphAgent agent;
-    public Vector3 spawnPos, spawnOffset;
+    [SerializeField] protected Transform targetlessDirection;
+    [SerializeField] protected float shootTimer;
+    [SerializeField] protected float rateOfFire = 1;
 
-    [SerializeField]
-    private int scrapDrop;
-
-    [SerializeField]
-    private Transform pointTrans, movePointTrans;
-    public Vector3 pointPos, movePointPos;
-    public GameObject pivot, shipSprite;
     [SerializeField] ScrapBurst scrapObject;
 
-    private void OnEnable()
+
+    void Start()
     {
-        agent = GetComponent<BehaviorGraphAgent>();
-        agent.BlackboardReference.SetVariableValue("SpawnMovePos", spawnPos);
-        transform.position = spawnPos + spawnOffset;
+        enemyState = EnemyState.spawning;
+        transform.position = spawnPosition + spawnOffset;
+
+        manager = FindFirstObjectByType<MissionManager>();
+        manager.enemies.Add(this);
+
+        blackboard = GlobalBlackboard.blackboard;
+        blackboard.enemies.Add(this);
+        
     }
+
     public virtual void Update()
     {
-        pointTransform(pointTrans, pointPos);
-        pointTransform(movePointTrans, movePointPos);
-        rotateObjectToFaceTransform(pointTrans, pivot);
-        rotateObjectToFaceTransform(movePointTrans, shipSprite);
+        switch (enemyState)
+        {
+            case EnemyState.attack:
+                UpdateTarget();
+                moveToTarget();
 
-        if (health <= 0)
+                if (Vector3.Distance(transform.position, targetTurret.transform.position) <= range)
+                {
+                    getFireDir(targetTurret.transform.position);
+
+                    if (shootTimer >= 1 / rateOfFire)
+                    {
+                        shootTimer = 0;
+                        OnFire();
+                    }
+                    else
+                    {
+                        shootTimer += Time.deltaTime;
+                    }
+                }
+                else
+                {
+                    getFireDir(targetlessDirection.transform.position);
+                    shootTimer = 0;
+                }
+
+                    break;
+            case EnemyState.spawning:
+                if (moveCoroutine == null && tempMoveSpeed == 0)
+                {
+                    tempMoveSpeed = moveSpeed;
+                    moveSpeed = moveSpeed *3;
+                    moveCoroutine = StartCoroutine(moveShip(spawnOffset*-1, transform.position));
+                }
+                else if ((spawnPosition - transform.position).sqrMagnitude <= Mathf.Epsilon)
+                {
+                    moveSpeed = tempMoveSpeed;
+                    enemyState = EnemyState.attack;
+                }
+                    break;
+            case EnemyState.fleeRight:
+                break;
+        }
+
+        if(health <= 0)
         {
             enemyDeath();
         }
+    }
+
+    void moveToTarget()
+    {
+        if(targetTurret != null && !enemyMoving)
+        {
+            Vector3 direction = targetTurret.transform.position - this.transform.position;
+            if (direction.y > 0)
+            {
+                //If Enemy is below turret
+
+                Debug.Log("Enemy below target");
+                followOffset = new Vector3(0, -2, 0);
+            }
+            else if(direction.y < 0)
+            {
+                //If Enemy is above turret
+                Debug.Log("Enemy above target");
+                followOffset = new Vector3(0, 2, 0);
+            }
+            else
+            {
+                //If Enemy is on same Y coord as turret, look at x
+                if (direction.x > 0)
+                {
+                    //If Enemy is left of turret
+                    Debug.Log("Enemy left of target");
+                    followOffset = new Vector3(-2, 0, 0);
+
+                }
+                else if (direction.x < 0)
+                {
+                    //If Enemy is right of turret
+                    Debug.Log("Enemy right of target");
+                    followOffset = new Vector3(2, 0, 0);
+                }
+                else
+                {
+                    followOffset = Vector3.zero;
+                }
+
+            }
+            direction = (targetTurret.transform.position + followOffset) - this.transform.position;
+
+            //direction = new Vector3(direction.x / Mathf.Abs(direction.x), direction.y / Mathf.Abs(direction.y), 0);
+            direction.Normalize();
+            direction = new Vector3(Mathf.RoundToInt(direction.x), Mathf.RoundToInt(direction.y), 0);
+            if (!checkForCollision(Vector2.zero)) direction += new Vector3(Random.Range(-1, 2), Random.Range(-1, 2), 0);
+            if(moveCoroutine == null) moveCoroutine = StartCoroutine(moveShip(direction, this.transform.position));
+        }
+    }
+
+    IEnumerator moveShip(Vector3 moveVec, Vector3 currentPos)
+    {
+        enemyMoving = true;
+        prevPos = currentPos;
+        if (!checkForCollision(new Vector2(moveVec.x, moveVec.y)))
+        {
+            if (!checkForCollision(new Vector2(moveVec.x, 0))) moveVec.x = 0;
+            if (!checkForCollision(new Vector2(0, moveVec.y))) moveVec.y = 0;
+        }
+        if (moveVec.x == 0 && moveVec.y == 0) enemyMoving = false;
+
+        Vector3Int newMoveVec = new Vector3Int((int)moveVec.x, (int)moveVec.y, 0) + new Vector3Int((int)currentPos.x, (int)currentPos.y, 0);
+
+        while ((newMoveVec - transform.position).sqrMagnitude > Mathf.Epsilon && enemyMoving)
+        {
+            //Move position of ship to new position
+            transform.position = Vector3.MoveTowards(transform.position, newMoveVec, moveSpeed * Time.deltaTime);
+                //Debug.Log(newMoveVec);
+                yield return null;
+        }
+
+
+
+        if (enemyMoving)
+        {
+            transform.position = newMoveVec;
+            prevPos = transform.position;
+            this.currentPos = new((int)transform.position.x, (int)transform.position.y);
+        }
+        else
+        {
+            transform.position = prevPos;
+            this.currentPos = new((int)transform.position.x, (int)transform.position.y);
+        }
+        enemyMoving = false;
+        moveCoroutine = null;
+    }
+    private bool checkForCollision(Vector2 direction)
+    {
+        Vector2 dir = direction + new Vector2((int)transform.position.x, (int)transform.position.y);
+        Collider2D[] intersectingArr = Physics2D.OverlapBoxAll(dir, new(.5f, .5f), 0);
+        //Checks to see if movement in specified direction will collide with a stationary turret. If it does, prevent moving.
+        foreach (Collider2D intersecting in intersectingArr)
+        {
+            if (intersecting != null && intersecting.CompareTag("Enemy") && intersecting.gameObject != this.gameObject)
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+    public virtual void UpdateTarget()
+    {
+        if (targetTurret == null)
+        {
+            float shortestDistance = Mathf.Infinity;
+            GameObject nearestEnemy = null;
+            foreach (TurretBaseClass enemy in GlobalBlackboard.blackboard.turrets)
+            {
+                float distanceToEnemy = Vector3.Distance(transform.position, enemy.transform.position);
+                if (distanceToEnemy < shortestDistance)
+                {
+                    shortestDistance = distanceToEnemy;
+                    nearestEnemy = enemy.gameObject;
+                }
+            }
+            if (Vector3.Distance(transform.position, blackboard.playerObject.transform.position) < shortestDistance)
+            {
+                shortestDistance = Vector3.Distance(transform.position, blackboard.playerObject.transform.position);
+                nearestEnemy = blackboard.playerObject.gameObject;
+            }
+
+            if (nearestEnemy != null)
+            {
+                targetTurret = nearestEnemy.gameObject;
+                //turnTimer = 0;
+                //currentRot = cannonPivot.transform.rotation;
+            }
+            else
+            {
+                targetTurret = null;
+            }
+        }
+    }
+    private void enemyDeath()
+    {
+        GlobalBlackboard.blackboard.kills++;
+        GlobalBlackboard.blackboard.enemies.Remove(this);
+        dropScrap();
+        Destroy(gameObject);
+        return;
+    }
+    public void dropScrap()
+    {
+        ScrapBurst s1 = Instantiate(scrapObject, transform.position, Quaternion.identity);
+        s1.direction = new Vector2(0, 1);
+        ScrapBurst s2 = Instantiate(scrapObject, transform.position, Quaternion.identity);
+        s2.direction = new Vector2(.7f, -.7f);
+        ScrapBurst s3 = Instantiate(scrapObject, transform.position, Quaternion.identity);
+        s3.direction = new Vector2(-.7f, -.7f);
+    }
+    public void OnFire()
+    {
+        GameObject bulletGO = Instantiate(bullet, shootPoint.transform.position, shootPoint.transform.rotation);
+        GlobalBlackboard.blackboard.checkForBullets();
+
+        BulletScript shotBullet = bulletGO.GetComponent<BulletScript>();
+        shotBullet.shootBullet(BulletScript.bulletTeam.Enemy, bulletDamage, direction, bulletSpeed);
+    }
+    public void getFireDir(Vector3 targetPos)
+    {
+        var heading = targetPos - this.transform.position;
+        direction = heading / heading.magnitude;
+        float angle;
+        if (heading.x != 0) angle = Vector3.Angle(direction, Vector3.up) * -(heading.x / Mathf.Abs(heading.x));
+        else if (heading.y != 0) angle = Vector3.Angle(direction, Vector3.up) * -(heading.y / Mathf.Abs(heading.y));
+        else angle = Vector3.Angle(direction, Vector3.right);
+        Quaternion newRot = Quaternion.Euler(0, 0, angle);
+        cannonPivot.transform.rotation = newRot;
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -65,46 +301,5 @@ public class EnemyBaseClass : MonoBehaviour
 
             enemyDeath();
         }
-    }
-    //Function will execute when enemy's health is below or at zero.
-    private void enemyDeath()
-    {
-        GlobalBlackboard.blackboard.kills++;
-        GlobalBlackboard.blackboard.enemies.Remove(this);
-        //GlobalBlackboard.blackboard.getScrap(scrapDrop);
-        ScrapBurst s1 = Instantiate(scrapObject, transform.position, Quaternion.identity);
-        s1.direction = new Vector2(0, 1);
-        ScrapBurst s2 = Instantiate(scrapObject, transform.position, Quaternion.identity);
-        s2.direction = new Vector2(.7f, -.7f);
-        ScrapBurst s3 = Instantiate(scrapObject, transform.position, Quaternion.identity);
-        s3.direction = new Vector2(-.7f, -.7f);
-        Destroy(gameObject);
-        return;
-    }
-
-    public void OnFire()
-    {
-        GameObject bulletGO = Instantiate(bullet, shootPoint.transform.position, shootPoint.transform.rotation);
-        GlobalBlackboard.blackboard.checkForBullets();
-
-        BulletScript shotBullet = bulletGO.GetComponent<BulletScript>();
-        shotBullet.shootBullet(BulletScript.bulletTeam.Enemy, bulletDamage, direction, bulletSpeed);
-    }
-
-    public void pointTransform(Transform obj, Vector3 pos)
-    {
-        var heading = pos - transform.position;
-        Vector3 pointDirection = Vector3.zero;
-        pointDirection = heading / heading.magnitude;
-
-        float angle = 0;
-        if(heading.x != 0) angle = Vector3.Angle(pointDirection, Vector3.up) * -(heading.x / Mathf.Abs(heading.x));
-        else if (heading.y != 0) angle = Vector3.Angle(pointDirection, Vector3.up) * -(heading.y / Mathf.Abs(heading.y));
-        else angle = Vector3.Angle(pointDirection, Vector3.right);
-        obj.localEulerAngles = new(0, 0, angle);
-    }
-    public void rotateObjectToFaceTransform(Transform tr,GameObject go)
-    {
-        go.transform.localEulerAngles = tr.localEulerAngles;
     }
 }

@@ -304,6 +304,13 @@ MonoBehaviour:
   - {fileID: -5164262504308640374, guid: c7362613d2fb76b48807c0a269316af3, type: 3}
   - {fileID: -7472183929007049139, guid: c7362613d2fb76b48807c0a269316af3, type: 3}
   sprRender: {fileID: 1919072537572026088}
+  deathSounds:
+    Guid:
+      Data1: 1481241910
+      Data2: 1143505259
+      Data3: -1869653589
+      Data4: -1239694145
+    Path: event:/SFX_Explosion
   cannonPivot: {fileID: 8449394050973891808}
   shootPoint: {fileID: 3195556518012764569}
   bullet: {fileID: 1720223694977178309, guid: 6e48aaf4e8bb8b849a1db2c4477b0651, type: 3}

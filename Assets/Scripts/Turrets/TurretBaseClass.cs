@@ -64,6 +64,8 @@ public class TurretBaseClass : MonoBehaviour
     public Sprite[] allyShipSprites;
     public SpriteRenderer sprRender;
 
+    [SerializeField] private FMODUnity.EventReference deathSounds;
+
     private void OnEnable()
     {
         missionManager = GameObject.FindGameObjectWithTag("MissionManager").GetComponent<MissionManager>();
@@ -176,6 +178,7 @@ public class TurretBaseClass : MonoBehaviour
         GlobalBlackboard.shipDeck[turretIndex].dead = true;
 
         CameraShake.instance.shakeCamera(.3f, .4f);
+        FMODSFXManager.instance.PlayOneShot(deathSounds, transform.position);
 
         Destroy(gameObject);
         return;

@@ -25,7 +25,6 @@ public class TurretTurret : TurretBaseClass
     private int frameSet = 0;
     [SerializeField] private int frameSetCount;
     [SerializeField] private int frameCount;
-    
 
     public override void Update()
     {
@@ -49,9 +48,9 @@ public class TurretTurret : TurretBaseClass
             OnFire();
 
             frameSet++;
-            if (frameSet >= frameSetCount) frameSet = 0;
         }
-        if(cannonRenderer != null) animateCannon(shootTimer,frameCount);
+        if (frameSet >= frameSetCount) frameSet = 0;
+        if (cannonRenderer != null) animateCannon(shootTimer,frameCount);
     }
     public void getFireDir(Vector3 targetPos)
     {

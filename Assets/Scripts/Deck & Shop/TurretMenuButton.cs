@@ -22,6 +22,7 @@ public class TurretMenuButton : MonoBehaviour
     public void setPage(int page)
     {
         slotId = baseSlotId + (page*menu.itemsPerPage);
+        selected = (slotId == menu.selectedId);
         updateButton();
     }
 

@@ -423,6 +423,7 @@ MonoBehaviour:
   baseRange: 0
   rateOfFire: 1
   baseROF: 0
+  targetCount: 1
   targetlessDirection: {fileID: 0}
   shootTimer: 0
   fireCooldown: 0
@@ -434,6 +435,13 @@ MonoBehaviour:
   - {fileID: -5164262504308640374, guid: c7362613d2fb76b48807c0a269316af3, type: 3}
   - {fileID: -7472183929007049139, guid: c7362613d2fb76b48807c0a269316af3, type: 3}
   sprRender: {fileID: 0}
+  deathSounds:
+    Guid:
+      Data1: 1481241910
+      Data2: 1143505259
+      Data3: -1869653589
+      Data4: -1239694145
+    Path: event:/SFX_Explosion
   healAmount: 10
   turretHealTargets: []
   radius: {fileID: 741676315645183359}
