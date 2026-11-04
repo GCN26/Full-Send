@@ -97,7 +97,7 @@ public class NewEnemyBaseClass : MonoBehaviour
             //direction = new Vector3(direction.x / Mathf.Abs(direction.x), direction.y / Mathf.Abs(direction.y), 0);
             direction.Normalize();
             direction = new Vector3(Mathf.RoundToInt(direction.x), Mathf.RoundToInt(direction.y), 0);
-            if (!checkForCollision(Vector2.zero)) direction += new Vector3(Random.Range(-1, 2), 0, 0);
+            if (!checkForCollision(Vector2.zero)) direction += new Vector3(Random.Range(-1, 2), Random.Range(-1, 2), 0);
             if(moveCoroutine == null) moveCoroutine = StartCoroutine(moveShip(direction, this.transform.position));
         }
     }
