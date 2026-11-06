@@ -26,4 +26,8 @@ public class PlayerShipPart : MonoBehaviour
             }
         }
     }
+    private void OnDestroy()
+    {
+        //move lists to trailParent
+    }
 }

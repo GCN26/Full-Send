@@ -12,8 +12,9 @@ public class TurretTurret : TurretBaseClass
 
     [SerializeField]
     protected GameObject bullet;
-    public float bulletSpeed;
-    public int bulletDamage;
+    [System.NonSerialized] public float bulletSpeed;
+    [System.NonSerialized] public int bulletDamage;
+    [SerializeField] private bool shieldBullet;
 
     /// <summary>
     /// Sprite 0 is used when turret is idle.
@@ -33,8 +34,8 @@ public class TurretTurret : TurretBaseClass
         
         if (target != null)
         {
-            getFireDir(target.transform.position);
-            shootTimer += Time.deltaTime * turnSpeed;
+            getFireDir(target.targetPos);
+            shootTimer += Time.deltaTime;
         }
         else if (target == null)
         {
@@ -50,7 +51,7 @@ public class TurretTurret : TurretBaseClass
             frameSet++;
         }
         if (frameSet >= frameSetCount) frameSet = 0;
-        if (cannonRenderer != null) animateCannon(shootTimer,frameCount);
+        if (cannonRenderer != null) animateCannon(shootTimer* rateOfFire, frameCount);
     }
     public void getFireDir(Vector3 targetPos)
     {
@@ -92,16 +93,20 @@ public class TurretTurret : TurretBaseClass
         GlobalBlackboard.blackboard.checkForAllyBullets();
 
         BulletScript shotBullet = bulletGO.GetComponent<BulletScript>();
-        shotBullet.shootBullet(BulletScript.bulletTeam.Player, bulletDamage, direction, bulletSpeed);
+        shotBullet.shootBullet(BulletScript.bulletTeam.Player, bulletDamage, direction, bulletSpeed, shieldBullet);
+        if(turretTypeStr == "Turret_Rocket")
+        {
+            RocketAOE bulletAOE = shotBullet.GetComponent<RocketAOE>();
+            bulletAOE.bulletScript = shotBullet;
+            bulletAOE.sizeAOE = 5;
+            shotBullet.damage = 1;
+            bulletAOE.damage = bulletDamage;
+        }
     }
     private void animateCannon(float fireTime, int frameCount)
     {
         cannonRenderer.sprite = animationSprites[Mathf.RoundToInt(fireTime*frameCount)+(frameSet*frameCount)];
         if (fireTime == 0) cannonRenderer.sprite = animationSprites[0];
-    }
-    public void upgradeDamage(int addDmg)
-    {
-        bulletDamage += addDmg;
     }
 
     public override void UpdateTarget()

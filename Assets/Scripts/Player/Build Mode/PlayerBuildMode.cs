@@ -1,3 +1,4 @@
+using FMODUnity;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -23,9 +24,11 @@ public class PlayerBuildMode : MonoBehaviour
         Grapple,
         Anti,
         Repair,
-        Heavy
+        Heavy,
+        Shield,
+        Cannon
     }
-    [System.NonSerialized] public int[] TurretCosts = { 50, 100, 150, 100, 150, 200, 120 };
+    [System.NonSerialized] public int[] TurretCosts = { 50, 100, 150, 100, 150, 200, 120, 100, 200 };
     [SerializeField] private TurretBaseClass baseTurret;
     [SerializeField] private TurretTurret turretTurret;
     [SerializeField]  private TurretTurret rocketTurret;
@@ -33,11 +36,17 @@ public class PlayerBuildMode : MonoBehaviour
     [SerializeField] private TurretAnti antiAirTurret;
     [SerializeField]  private TurretRepair repairTurret;
     [SerializeField] private TurretTurret heavyTurret;
+    [SerializeField] private TurretTurret antiShieldTurret;
+    [SerializeField] private TurretCannon cannonTurret;
 
     public TurretTypes currentSelection = TurretTypes.Base;
 
     public GlobalBlackboard.ShipCard currentShip;
     public TurretMenu tMenu;
+
+    public EventReference lowScrapSound, placeSound;
+
+    [SerializeField] private MoneySpent costDisplay;
 
     void Start()
     {
@@ -73,57 +82,91 @@ public class PlayerBuildMode : MonoBehaviour
                     if (blackboard.spendScrap(TurretCosts[0]))
                     {
                         TurretBaseClass turret = Instantiate(baseTurret, vec3Coords, Quaternion.identity);
+                        spendFunc(TurretCosts[0], vec3Coords);
                         turret = adjustTurret(turret, "Turret_Base", coordinates);
                         turretRef = turret;
                     }
+                    else lowScrapFunc();
                     break;
                 case TurretTypes.Turret:
                     if (blackboard.spendScrap(TurretCosts[1]))
                     {
                         TurretTurret turretTurretR = Instantiate(turretTurret, vec3Coords, Quaternion.identity);
+                        spendFunc(TurretCosts[1], vec3Coords);
                         turretTurretR = (TurretTurret)adjustTurret(turretTurretR, "Turret_Turret", coordinates);
                         turretRef = turretTurretR;
                     }
+                    else lowScrapFunc();
                     break;
                 case TurretTypes.Rocket:
                     if (blackboard.spendScrap(TurretCosts[2]))
                     {
                         TurretTurret turretRocket = Instantiate(rocketTurret, vec3Coords, Quaternion.identity);
+                        spendFunc(TurretCosts[2], vec3Coords);
                         turretRocket = (TurretTurret)adjustTurret(turretRocket, "Turret_Rocket", coordinates);
                         turretRef = turretRocket;
                     }
+                    else lowScrapFunc();
                     break;
                 case TurretTypes.Grapple:
                     if (blackboard.spendScrap(TurretCosts[3]))
                     {
                         TurretGrapple turretGrapple = Instantiate(grappleTurret, vec3Coords, Quaternion.identity);
+                        spendFunc(TurretCosts[3], vec3Coords);
                         turretGrapple = (TurretGrapple)adjustTurret(turretGrapple, "Turret_Grapple", coordinates);
                         turretRef = turretGrapple;
                     }
+                    else lowScrapFunc();
                     break;
                 case TurretTypes.Anti:
                     if (blackboard.spendScrap(TurretCosts[4]))
                     {
                         TurretAnti turretAnti = Instantiate(antiAirTurret, vec3Coords, Quaternion.identity);
+                        spendFunc(TurretCosts[4], vec3Coords);
                         turretAnti = (TurretAnti)adjustTurret(turretAnti, "Turret_Anti", coordinates);
                         turretRef = turretAnti;
                     }
+                    else lowScrapFunc();
                     break;
                 case TurretTypes.Repair:
                     if (blackboard.spendScrap(TurretCosts[5]))
                     {
                         TurretRepair turretRepair = Instantiate(repairTurret, vec3Coords, Quaternion.identity);
+                        spendFunc(TurretCosts[5], vec3Coords);
                         turretRepair = (TurretRepair)adjustTurret(turretRepair, "Turret_Repair", coordinates);
                         turretRef = turretRepair;
                     }
+                    else lowScrapFunc();
                     break;
                 case TurretTypes.Heavy:
                     if (blackboard.spendScrap(TurretCosts[6]))
                     {
                         TurretTurret turretTurretH = Instantiate(heavyTurret, vec3Coords, Quaternion.identity);
+                        spendFunc(TurretCosts[6], vec3Coords);
                         turretTurretH = (TurretTurret)adjustTurret(turretTurretH, "Turret_HeavyTurret", coordinates);
                         turretRef = turretTurretH;
                     }
+                    else lowScrapFunc();
+                    break;
+                case TurretTypes.Shield:
+                    if (blackboard.spendScrap(TurretCosts[7]))
+                    {
+                        TurretTurret turretTurretAS = Instantiate(antiShieldTurret, vec3Coords, Quaternion.identity);
+                        spendFunc(TurretCosts[7], vec3Coords);
+                        turretTurretAS = (TurretTurret)adjustTurret(turretTurretAS, "Turret_AntiShield", coordinates);
+                        turretRef = turretTurretAS;
+                    }
+                    else lowScrapFunc();
+                        break;
+                case TurretTypes.Cannon:
+                    if (blackboard.spendScrap(TurretCosts[8]))
+                    {
+                        TurretCannon turretTurretC = Instantiate(cannonTurret, vec3Coords, Quaternion.identity);
+                        spendFunc(TurretCosts[8], vec3Coords);
+                        turretTurretC = (TurretCannon)adjustTurret(turretTurretC, "Turret_Cannon", coordinates);
+                        turretRef = turretTurretC;
+                    }
+                    else lowScrapFunc();
                     break;
                 default:
                     break;
@@ -148,6 +191,16 @@ public class PlayerBuildMode : MonoBehaviour
             tMenu.cancelTurretPlacement();
         }
     }
+    private void lowScrapFunc()
+    {
+        FMODSFXManager.instance.PlayOneShot(lowScrapSound, transform.position);
+    }
+    private void spendFunc(int cost, Vector2 pos)
+    {
+        MoneySpent money = Instantiate(costDisplay,pos,Quaternion.identity);
+        money.setText("-" + cost.ToString() + " Scr");
+        FMODSFXManager.instance.PlayOneShot(placeSound, transform.position);
+    }
 
     private TurretBaseClass adjustTurret(TurretBaseClass turret, string name, Vector2Int coords)
     {
@@ -167,27 +220,35 @@ public class PlayerBuildMode : MonoBehaviour
         {
             TurretTurret tTurret = (TurretTurret)turret;
             tTurret.bulletDamage = Mathf.CeilToInt(currentShip.bulletDamage);
-            turret = tTurret;
+            tTurret.bulletSpeed = currentShip.bulletSpeed;
+            return tTurret;
         }
         else if(turret is TurretGrapple)
         {
             TurretGrapple gTurret = (TurretGrapple)turret;
             gTurret.targetCount = currentShip.targetCount;
             //Pull speed?
-            turret = gTurret;
+            return gTurret;
         }
         else if(turret is TurretAnti)
         {
             TurretAnti aTurret = (TurretAnti)turret;
             aTurret.bulletDamage = Mathf.CeilToInt(currentShip.bulletDamage);
             aTurret.targetCount = currentShip.targetCount;
-            turret = aTurret;
+            return aTurret;
         }
         else if(turret is TurretRepair)
         {
             TurretRepair rTurret = (TurretRepair)turret;
             rTurret.radius.gameObject.transform.localScale = Vector3.one * currentShip.range;
-            turret = rTurret;
+            return rTurret;
+        }
+        else if (turret is TurretCannon)
+        {
+            TurretCannon cTurret = (TurretCannon)turret;
+            cTurret.bulletDamage = Mathf.CeilToInt(currentShip.bulletDamage);
+            cTurret.bulletSpeed = currentShip.bulletSpeed;
+            return cTurret;
         }
 
         return turret;

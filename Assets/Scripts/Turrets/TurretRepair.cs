@@ -34,9 +34,10 @@ public class TurretRepair : TurretBaseClass
 
     protected override void OnFire()
     {
+        base.OnFire();
         foreach (TurretBaseClass turret in turretHealTargets)
         {
-            turret.Heal(healAmount);
+            if(turret != this || turret.turretTypeStr != "Turret_Repair") turret.Heal(healAmount);
         }
     }
 

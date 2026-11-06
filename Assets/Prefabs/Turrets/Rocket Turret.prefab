@@ -25,14 +25,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1101056216585597801}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 301392136139760071}
   m_Father: {fileID: 1698710647220857848}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
 --- !u!212 &6216984422858178942
 SpriteRenderer:
   serializedVersion: 2
@@ -82,8 +82,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 3cc502d24bd7300478c92e9b78ac8667, type: 3}
-  m_Color: {r: 0.4415095, g: 0.4415095, b: 0.4415095, a: 1}
+  m_Sprite: {fileID: -3112837794492524181, guid: e9696e99362a8b44dabe53efe5da31ea, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -116,13 +116,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3195556518012764569}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.101, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: -0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: 0.075, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5996440676715488193}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -90}
 --- !u!1001 &7433948527878110393
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -215,6 +215,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8122726374461118273, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8122726374461118273, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8122726374461118273, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8435146993020954791, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -283,20 +295,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EscortTurret
   turretIndex: 0
   turretTypeStr: 
-  placementState: 0
   health: 50
   maxHealth: 50
-  turretPosition: {x: 0, y: 0}
-  target: {fileID: 0}
-  range: 12
-  baseRange: 12
-  rateOfFire: 0.2
-  baseROF: 0
-  targetCount: 1
   targetlessDirection: {fileID: 3683298804219786339}
-  shootTimer: 0
-  fireCooldown: 0
-  explosion: {fileID: 8802863180094645589, guid: c58b4c18056b68247abc9c29dece98b2, type: 3}
+  explosion: {fileID: 678978438138353196, guid: 5a277eb3e90205e4d861a900629ea717, type: 3}
   turnSpeed: 10
   healthBar: {fileID: 7215028686324602833}
   allyShipSprites:
@@ -311,15 +313,29 @@ MonoBehaviour:
       Data3: -1869653589
       Data4: -1239694145
     Path: event:/SFX_Explosion
+  fireSounds:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   cannonPivot: {fileID: 8449394050973891808}
   shootPoint: {fileID: 3195556518012764569}
   bullet: {fileID: 1720223694977178309, guid: 1b24fd51daf5d0a479dc85d568a09f89, type: 3}
-  bulletSpeed: 9.9
-  bulletDamage: 10
-  animationSprites: []
-  cannonRenderer: {fileID: 0}
-  frameSetCount: 0
-  frameCount: 0
+  shieldBullet: 0
+  animationSprites:
+  - {fileID: -3112837794492524181, guid: e9696e99362a8b44dabe53efe5da31ea, type: 3}
+  - {fileID: -7653853302972822521, guid: e9696e99362a8b44dabe53efe5da31ea, type: 3}
+  - {fileID: 4700834272069071708, guid: e9696e99362a8b44dabe53efe5da31ea, type: 3}
+  - {fileID: -1248507855874786275, guid: e9696e99362a8b44dabe53efe5da31ea, type: 3}
+  - {fileID: -8211935187166870585, guid: e9696e99362a8b44dabe53efe5da31ea, type: 3}
+  - {fileID: 7033170126740692582, guid: e9696e99362a8b44dabe53efe5da31ea, type: 3}
+  - {fileID: 1434036862761920852, guid: e9696e99362a8b44dabe53efe5da31ea, type: 3}
+  - {fileID: -7836081116427019863, guid: e9696e99362a8b44dabe53efe5da31ea, type: 3}
+  cannonRenderer: {fileID: 6216984422858178942}
+  frameSetCount: 1
+  frameCount: 7
 --- !u!50 &3613288905870844888
 Rigidbody2D:
   serializedVersion: 5

@@ -1,0 +1,316 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2656531890543038604
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4246640272681921776}
+  - component: {fileID: 4983672872725621963}
+  m_Layer: 0
+  m_Name: SG NewSouth
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4246640272681921776
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2656531890543038604}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4953164611092427871}
+  - {fileID: 8099884514503546592}
+  - {fileID: 7873480292642950470}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4983672872725621963
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2656531890543038604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21f7b56ef791fc849b10608af57ce6e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PrefabSpawnScript
+  enemyList:
+  - {fileID: 2923627996819697903}
+  - {fileID: 2037719237971923536}
+  - {fileID: 102391232728500726}
+--- !u!1001 &1192411350644379034
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4246640272681921776}
+    m_Modifications:
+    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: spawnOffset.x
+      value: -10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: spawnOffset.y
+      value: -25
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: spawnPosition.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: spawnPosition.y
+      value: -5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8433203508579933445, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_Name
+      value: Gunner Enemy
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 349ff586961b43243afc93022706fb89, type: 3}
+--- !u!114 &2923627996819697903 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+  m_PrefabInstance: {fileID: 1192411350644379034}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c386a74ad90deb47a4b8c71d3312ed4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NewEnemyBaseClass
+--- !u!4 &4953164611092427871 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+  m_PrefabInstance: {fileID: 1192411350644379034}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2619394295464308517
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4246640272681921776}
+    m_Modifications:
+    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: spawnOffset.x
+      value: -10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: spawnOffset.y
+      value: -25
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: spawnPosition.y
+      value: -6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8433203508579933445, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_Name
+      value: Gunner Enemy (1)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 349ff586961b43243afc93022706fb89, type: 3}
+--- !u!114 &2037719237971923536 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+  m_PrefabInstance: {fileID: 2619394295464308517}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c386a74ad90deb47a4b8c71d3312ed4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NewEnemyBaseClass
+--- !u!4 &8099884514503546592 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+  m_PrefabInstance: {fileID: 2619394295464308517}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &4140320618710824067
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4246640272681921776}
+    m_Modifications:
+    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: spawnOffset.x
+      value: -10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: spawnOffset.y
+      value: -25
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: spawnPosition.x
+      value: -5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: spawnPosition.y
+      value: -7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8433203508579933445, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: m_Name
+      value: Gunner Enemy (2)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 349ff586961b43243afc93022706fb89, type: 3}
+--- !u!114 &102391232728500726 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+  m_PrefabInstance: {fileID: 4140320618710824067}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c386a74ad90deb47a4b8c71d3312ed4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NewEnemyBaseClass
+--- !u!4 &7873480292642950470 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6066743657950509509, guid: 349ff586961b43243afc93022706fb89, type: 3}
+  m_PrefabInstance: {fileID: 4140320618710824067}
+  m_PrefabAsset: {fileID: 0}

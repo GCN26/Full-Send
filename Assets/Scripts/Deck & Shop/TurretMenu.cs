@@ -4,7 +4,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
-using static GlobalBlackboard;
 /// <summary>
 /// This script handles everything related to GlobalBlackboard's ship deck. This includes upgrades, removal, purchasing, and placement (when in mission)
 /// </summary>

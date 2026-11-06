@@ -379,6 +379,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8122726374461118273, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
   m_PrefabInstance: {fileID: 6213388957974830926}
   m_PrefabAsset: {fileID: 0}
+--- !u!212 &3148366698485826847 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 9046423793152973393, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+  m_PrefabInstance: {fileID: 6213388957974830926}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &5925142261753041201 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 288284427511746175, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
@@ -414,27 +419,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EscortRepair
   turretIndex: 0
   turretTypeStr: 
-  placementState: 0
   health: 25
   maxHealth: 25
-  turretPosition: {x: 0, y: 0}
-  target: {fileID: 0}
-  range: 0
-  baseRange: 0
-  rateOfFire: 1
-  baseROF: 0
-  targetCount: 1
   targetlessDirection: {fileID: 0}
-  shootTimer: 0
-  fireCooldown: 0
-  explosion: {fileID: 8802863180094645589, guid: c58b4c18056b68247abc9c29dece98b2, type: 3}
+  explosion: {fileID: 678978438138353196, guid: 5a277eb3e90205e4d861a900629ea717, type: 3}
   turnSpeed: 1
   healthBar: {fileID: 6138470922731615270}
   allyShipSprites:
   - {fileID: 8994528586945093371, guid: c7362613d2fb76b48807c0a269316af3, type: 3}
   - {fileID: -5164262504308640374, guid: c7362613d2fb76b48807c0a269316af3, type: 3}
   - {fileID: -7472183929007049139, guid: c7362613d2fb76b48807c0a269316af3, type: 3}
-  sprRender: {fileID: 0}
+  sprRender: {fileID: 3148366698485826847}
   deathSounds:
     Guid:
       Data1: 1481241910
@@ -442,6 +437,13 @@ MonoBehaviour:
       Data3: -1869653589
       Data4: -1239694145
     Path: event:/SFX_Explosion
+  fireSounds:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   healAmount: 10
   turretHealTargets: []
   radius: {fileID: 741676315645183359}

@@ -26,7 +26,7 @@ public class ScreenTransition : MonoBehaviour
         rect.pivot = new Vector2(0, 0.5f);
         timer += Time.unscaledDeltaTime * speed;
         timer = Mathf.Min(1.5f, timer);
-        rect.sizeDelta = new Vector2(timer * maxWidth, maxHeight);
+        rect.sizeDelta = new Vector2(timer * maxWidth, maxHeight*4);
 
         if(timer == 1.5)
         {

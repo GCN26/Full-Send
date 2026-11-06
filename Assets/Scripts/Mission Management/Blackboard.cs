@@ -31,6 +31,7 @@ public class Blackboard
     public int playerScrap;
 
     public GameObject[] allyBullets = new GameObject[0];
+    public GameObject[] allyBullets2 = new GameObject[0];
     public GameObject[] enemyBullets = new GameObject[0];
     public GameObject[] debrisBullets = new GameObject[0];
     public GameObject[] antiTargets = new GameObject[0];

@@ -222,20 +222,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TurretGrapple
   turretIndex: 0
   turretTypeStr: 
-  placementState: 0
   health: 25
   maxHealth: 25
-  turretPosition: {x: 0, y: 0}
-  target: {fileID: 0}
-  range: 10
-  baseRange: 10
-  rateOfFire: 0
-  baseROF: 0
-  targetCount: 1
   targetlessDirection: {fileID: 7232535030353625489}
-  shootTimer: 0
-  fireCooldown: 0
-  explosion: {fileID: 8802863180094645589, guid: c58b4c18056b68247abc9c29dece98b2, type: 3}
+  explosion: {fileID: 678978438138353196, guid: 5a277eb3e90205e4d861a900629ea717, type: 3}
   turnSpeed: 1
   healthBar: {fileID: 3702656705663443491}
   allyShipSprites:
@@ -250,9 +240,15 @@ MonoBehaviour:
       Data3: -1869653589
       Data4: -1239694145
     Path: event:/SFX_Explosion
+  fireSounds:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   cannonPivot: {fileID: 2450191200765921554}
   shootPoint: {fileID: 6008835556845097680}
-  pullSpeed: 3
   targets: []
 --- !u!4 &4670686501064793610 stripped
 Transform:

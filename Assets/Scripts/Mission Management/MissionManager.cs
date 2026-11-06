@@ -28,6 +28,7 @@ public class MissionManager : MonoBehaviour
     //Indexes to keep track of spawns/triggers as mission progresses
     [System.NonSerialized] private int enemySpawnIndex;
     [System.NonSerialized] private int debrisSpawnIndex;
+    [System.NonSerialized] private int cometSpawnIndex;
 
     [System.NonSerialized] public float planetProgress;
     private int totalWaves;
@@ -44,6 +45,7 @@ public class MissionManager : MonoBehaviour
     [SerializeField] private PrefabSpawnScript[] enemySpawns;
 
     public DebrisScript debrisPrefab;
+    public DebrisScript cometPrefab;
 
     //TEMP HUD STUFF - CHECK TO SEE IF NEEDED LATER
     [Header("HUD Stuff")]
@@ -108,6 +110,7 @@ public class MissionManager : MonoBehaviour
         waveProgInt = 0;
         enemySpawnIndex = 0;
         debrisSpawnIndex = 0;
+        cometSpawnIndex = 0;
         Debug.Log("Wave #" + waveIndex.ToString());
         if (currentMission.actions[waveIndex] != -1)
         {
@@ -173,6 +176,13 @@ public class MissionManager : MonoBehaviour
             Debug.Log("Spawn Debris");
             addDebris();
         }
+        else if (currentWave.cometSpawns.Length > 0 && cometSpawnIndex < currentWave.cometSpawns.Length && currentWave.cometSpawns[cometSpawnIndex] == waveProgInt && !blockSpawn)
+        {
+            blockSpawn = true;
+            cometSpawnIndex++;
+            Debug.Log("Spawn Comet");
+            addComet();
+        }
         else
         {
             blockSpawn = false;
@@ -198,6 +208,24 @@ public class MissionManager : MonoBehaviour
         EnemySpawnIndicator indicator = Instantiate(debrisIndicator, new Vector3(11.5f, randomPos,0), Quaternion.identity);
 
         DebrisScript deb = Instantiate(debrisPrefab,new Vector3(50,randomPos,0), Quaternion.identity);
+        blackboard.checkForDebris();
+        deb.launchDebris(10, 90);
+    }
+    public void addComet()
+    {
+        int randomPos = Random.Range(-8, 8);
+        int sign = 1;
+        if (randomPos != 0)
+        {
+            sign = randomPos / Mathf.Abs(randomPos);
+        }
+
+        float randomAngle = Random.Range(80, 100);
+        //randomAngle *= -sign;
+
+        EnemySpawnIndicator indicator = Instantiate(debrisIndicator, new Vector3(11.5f, randomPos, 0), Quaternion.identity);
+
+        DebrisScript deb = Instantiate(cometPrefab, new Vector3(50, randomPos, 0), Quaternion.identity);
         blackboard.checkForDebris();
         deb.launchDebris(10, 90);
     }

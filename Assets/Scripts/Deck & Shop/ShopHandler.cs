@@ -90,7 +90,8 @@ public class ShopHandler : MonoBehaviour
 
         cannonSprite.sprite = shopTurrets[ship.typeInt].cannonSprite;
         cannonSprite.rectTransform.localPosition = shopTurrets[ship.typeInt].pivotOffset;
-        cannonSprite.rectTransform.sizeDelta = shopTurrets[ship.typeInt].dimensions;
+        cannonSprite.rectTransform.pivot = shopTurrets[ship.typeInt].cannonSprite.pivot / shopTurrets[ship.typeInt].dimensions;
+        cannonSprite.rectTransform.sizeDelta = shopTurrets[ship.typeInt].dimensions*10;
         cannonSprite.transform.localEulerAngles = new Vector3(0,0,shopTurrets[ship.typeInt].zAngle);
 
         foreach(var upgrade in upgradeUIPanels)

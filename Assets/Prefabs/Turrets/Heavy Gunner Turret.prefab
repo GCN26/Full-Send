@@ -295,20 +295,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EscortTurret
   turretIndex: 0
   turretTypeStr: 
-  placementState: 0
   health: 25
   maxHealth: 25
-  turretPosition: {x: 0, y: 0}
-  target: {fileID: 0}
-  range: 7
-  baseRange: 7
-  rateOfFire: 0.33
-  baseROF: 0
-  targetCount: 1
   targetlessDirection: {fileID: 3683298804219786339}
-  shootTimer: 0
-  fireCooldown: 0
-  explosion: {fileID: 8802863180094645589, guid: c58b4c18056b68247abc9c29dece98b2, type: 3}
+  explosion: {fileID: 678978438138353196, guid: 5a277eb3e90205e4d861a900629ea717, type: 3}
   turnSpeed: 12
   healthBar: {fileID: 7215028686324602833}
   allyShipSprites:
@@ -323,11 +313,17 @@ MonoBehaviour:
       Data3: -1869653589
       Data4: -1239694145
     Path: event:/SFX_Explosion
+  fireSounds:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   cannonPivot: {fileID: 8449394050973891808}
   shootPoint: {fileID: 3195556518012764569}
-  bullet: {fileID: 1720223694977178309, guid: 6fea5235ae654704c98778013ef92727, type: 3}
-  bulletSpeed: 7
-  bulletDamage: 6
+  bullet: {fileID: 1720223694977178309, guid: 8962ea659ce818c4a91fbcf61911b289, type: 3}
+  shieldBullet: 0
   animationSprites:
   - {fileID: 7060382304381613216, guid: 15ec7964adda5284f911350e6db41e75, type: 3}
   - {fileID: 1623502546544063787, guid: 15ec7964adda5284f911350e6db41e75, type: 3}

@@ -13,18 +13,24 @@ public class BulletScript : MonoBehaviour
     public int damage;
     public Vector2 direction;
     public float bulletSpeed;
+    public bool shieldBullet;
 
-    public void shootBullet(bulletTeam team, int damage,Vector2 direction, float speed)
+    public delegate void OnBulletHitTarget();
+    public OnBulletHitTarget hitFunc;
+
+    public void shootBullet(bulletTeam team, int damage,Vector2 direction, float speed, bool shieldBullet = false)
     {
         this.team = team;
         this.damage = damage;
         this.direction = direction;
         this.bulletSpeed = speed;
+        this.shieldBullet = shieldBullet;
 
         bulletRB.AddForce(direction.normalized * bulletSpeed, ForceMode2D.Impulse);
     }
     private void OnDestroy()
     {
-        GlobalBlackboard.blackboard.checkForBullets();
+        if (team == bulletTeam.Enemy) GlobalBlackboard.blackboard.checkForBullets();
+        else GlobalBlackboard.blackboard.checkForAllyBullets();
     }
 }

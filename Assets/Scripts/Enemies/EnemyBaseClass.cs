@@ -16,6 +16,8 @@ public class EnemyBaseClass : MonoBehaviour
 
     public Sprite[] enemyShipSprites;
 
+    [SerializeField]
+    protected SplashDamage explosion;
     public enum EnemyState
     {
         spawning,
@@ -28,7 +30,7 @@ public class EnemyBaseClass : MonoBehaviour
     [SerializeField] private Vector3 spawnPosition, spawnOffset;
     private Vector3 movePos, currentPos, prevPos;
     [SerializeField] private Vector3 followOffset;
-    private Vector3 targetPos;
+    public Vector3 targetPos;
     private bool enemyMoving;
     [SerializeField] private float moveSpeed = 1;
     private float tempMoveSpeed;
@@ -36,6 +38,8 @@ public class EnemyBaseClass : MonoBehaviour
     public Coroutine moveCoroutine = null;
 
     [SerializeField] [Range(0, 100)] private int health;
+    [SerializeField]
+    [Range(0, 50)] private int shield;
 
     [SerializeField] private GameObject bullet;
     [SerializeField] private int bulletDamage;
@@ -49,18 +53,17 @@ public class EnemyBaseClass : MonoBehaviour
 
     [SerializeField] ScrapBurst scrapObject;
 
+    [SerializeField] private FMODUnity.EventReference deathSounds;
+
 
     void Start()
     {
         enemyState = EnemyState.spawning;
         transform.position = spawnPosition + spawnOffset;
 
-        manager = FindFirstObjectByType<MissionManager>();
-        manager.enemies.Add(this);
+        targetPos = transform.position;
 
         blackboard = GlobalBlackboard.blackboard;
-        blackboard.enemies.Add(this);
-        
     }
 
     public virtual void Update()
@@ -124,13 +127,11 @@ public class EnemyBaseClass : MonoBehaviour
             {
                 //If Enemy is below turret
 
-                Debug.Log("Enemy below target");
                 followOffset = new Vector3(0, -2, 0);
             }
             else if(direction.y < 0)
             {
                 //If Enemy is above turret
-                Debug.Log("Enemy above target");
                 followOffset = new Vector3(0, 2, 0);
             }
             else
@@ -139,14 +140,12 @@ public class EnemyBaseClass : MonoBehaviour
                 if (direction.x > 0)
                 {
                     //If Enemy is left of turret
-                    Debug.Log("Enemy left of target");
                     followOffset = new Vector3(-2, 0, 0);
 
                 }
                 else if (direction.x < 0)
                 {
                     //If Enemy is right of turret
-                    Debug.Log("Enemy right of target");
                     followOffset = new Vector3(2, 0, 0);
                 }
                 else
@@ -177,6 +176,7 @@ public class EnemyBaseClass : MonoBehaviour
         if (moveVec.x == 0 && moveVec.y == 0) enemyMoving = false;
 
         Vector3Int newMoveVec = new Vector3Int((int)moveVec.x, (int)moveVec.y, 0) + new Vector3Int((int)currentPos.x, (int)currentPos.y, 0);
+        targetPos = newMoveVec;
 
         while ((newMoveVec - transform.position).sqrMagnitude > Mathf.Epsilon && enemyMoving)
         {
@@ -251,6 +251,11 @@ public class EnemyBaseClass : MonoBehaviour
     }
     private void enemyDeath()
     {
+        SplashDamage kaboom = Instantiate(explosion, transform.position, transform.rotation);
+        kaboom.transform.localScale = transform.localScale * 2f;
+        FMODSFXManager.instance.PlayOneShot(deathSounds, transform.position);
+        CameraShake.instance.shakeCamera(.1f, .1f);
+
         GlobalBlackboard.blackboard.kills++;
         GlobalBlackboard.blackboard.enemies.Remove(this);
         dropScrap();
@@ -290,16 +295,45 @@ public class EnemyBaseClass : MonoBehaviour
         if (collision.CompareTag("Bullet"))
         {
             BulletScript bullet = collision.GetComponent<BulletScript>();
+            if (bullet.team == BulletScript.bulletTeam.Ally || bullet.team == BulletScript.bulletTeam.Player)
+            {
+                if(bullet.hitFunc != null) bullet.hitFunc();
 
-            health -= bullet.damage;
+                if (shield <= 0)
+                {
+                    if (!bullet.shieldBullet)
+                    {
+                        TakeDamage(bullet.damage);
+                    }
+                }
+                else
+                {
+                    if (bullet.shieldBullet)
+                    {
+                        TakeShieldDamage(bullet.damage);
+                    }
+                }
 
-            Destroy(bullet.gameObject);
+                Destroy(bullet.gameObject);
+            }
         }
         else if (collision.CompareTag("Hazard"))
         {
-            DebrisScript bullet = collision.GetComponent<DebrisScript>();
+            //DebrisScript bullet = collision.GetComponent<DebrisScript>();
 
             enemyDeath();
         }
+        else if (collision.CompareTag("CannonBeam"))
+        {
+            enemyDeath();
+        }
+    }
+    public void TakeDamage(int damage)
+    {
+        health -= damage;
+    }
+    public void TakeShieldDamage(int damage)
+    {
+        shield -= damage;
     }
 }

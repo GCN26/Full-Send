@@ -23,7 +23,7 @@ public class PauseMenuScript : MonoBehaviour
     }
     private void OnDisable()
     {
-        inputs.Disable();
+        if(player == null) inputs.Disable();
     }
     public void pauseGame(InputAction.CallbackContext action)
     {

@@ -798,28 +798,36 @@ MonoBehaviour:
     dimensions: {x: 0, y: 0}
     zAngle: 0
   - cannonSprite: {fileID: 3179106239628844301, guid: 062a4d821570c3f4faac21c8e327d9a5, type: 3}
-    pivotOffset: {x: 0, y: 6.4}
-    dimensions: {x: 180, y: 250}
+    pivotOffset: {x: 0, y: 0}
+    dimensions: {x: 18, y: 25}
     zAngle: 180
   - cannonSprite: {fileID: 21300000, guid: 3cc502d24bd7300478c92e9b78ac8667, type: 3}
     pivotOffset: {x: 0, y: 3.8}
-    dimensions: {x: 360, y: 360}
+    dimensions: {x: 64, y: 64}
     zAngle: 0
   - cannonSprite: {fileID: 21300000, guid: 6a73f92e0990f45409b87161914fe382, type: 3}
     pivotOffset: {x: 0, y: 3.8}
-    dimensions: {x: 360, y: 360}
+    dimensions: {x: 64, y: 64}
     zAngle: 0
-  - cannonSprite: {fileID: 21300000, guid: d60537642db8b3949893c921d95a66ee, type: 3}
-    pivotOffset: {x: 0, y: 3.8}
-    dimensions: {x: 360, y: 360}
+  - cannonSprite: {fileID: 765244557217801281, guid: ffda2b327912fe7479c30f2db8609ccf, type: 3}
+    pivotOffset: {x: 0, y: 0}
+    dimensions: {x: 12, y: 27}
     zAngle: 0
   - cannonSprite: {fileID: 21300000, guid: fd92313ab245cc4468fac2da5df70abf, type: 3}
     pivotOffset: {x: 0, y: 3.8}
-    dimensions: {x: 360, y: 360}
+    dimensions: {x: 64, y: 64}
     zAngle: 0
   - cannonSprite: {fileID: 7060382304381613216, guid: 15ec7964adda5284f911350e6db41e75, type: 3}
-    pivotOffset: {x: 0, y: 4}
-    dimensions: {x: 240, y: 250}
+    pivotOffset: {x: 0, y: 0}
+    dimensions: {x: 24, y: 25}
+    zAngle: 180
+  - cannonSprite: {fileID: 7060382304381613216, guid: 15ec7964adda5284f911350e6db41e75, type: 3}
+    pivotOffset: {x: 0, y: 0}
+    dimensions: {x: 24, y: 25}
+    zAngle: 180
+  - cannonSprite: {fileID: 7060382304381613216, guid: 15ec7964adda5284f911350e6db41e75, type: 3}
+    pivotOffset: {x: 0, y: 0}
+    dimensions: {x: 24, y: 25}
     zAngle: 180
   turretSprite: {fileID: 6225581424154705404}
   cannonSprite: {fileID: 8220655742123756006}
@@ -1793,6 +1801,22 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 2042073878154290295, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2042073878154290295, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2042073878154290295, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2042073878154290295, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2140406028387220281, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_Color.a
       value: 0
@@ -1968,6 +1992,22 @@ PrefabInstance:
     - target: {fileID: 5562614191431767151, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_text
       value: Buy Heavy $120
+      objectReference: {fileID: 0}
+    - target: {fileID: 5709976522919452528, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5709976522919452528, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5709976522919452528, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5709976522919452528, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6373664622471577073, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_AnchorMax.y

@@ -75,33 +75,37 @@ public class GlobalBlackboard : MonoBehaviour
     public static void newDeck()
     {
         shipDeck.Clear();
-        populateBasicDeck(4, 2, 1, 1, 1,2);
+        populateBasicDeck(4, 2, 1, 1, 1,2,1);
     }
-    public static void populateBasicDeck(int gunnerCount, int rocketCount, int grappleCount, int antiCount, int repairCount, int heavyCount)
+    public static void populateBasicDeck(int gunnerCount, int rocketCount, int grappleCount, int antiCount, int repairCount, int heavyCount, int shieldCount)
     {
         for(int i = 0; i < gunnerCount; i++)
         {
-            shipDeck.Add(new ShipCard(1));
+            shipDeck.Add(addShip(1));
         }
         for (int i = 0; i < rocketCount; i++)
         {
-            shipDeck.Add(new ShipCard(2));
+            shipDeck.Add(addShip(2));
         }
         for (int i = 0; i < grappleCount; i++)
         {
-            shipDeck.Add(new ShipCard(3));
+            shipDeck.Add(addShip(3));
         }
         for (int i = 0; i < antiCount; i++)
         {
-            shipDeck.Add(new ShipCard(4));
+            shipDeck.Add(addShip(4));
         }
         for (int i = 0; i < repairCount; i++)
         {
-            shipDeck.Add(new ShipCard(5));
+            shipDeck.Add(addShip(5));
         }
         for (int i = 0; i < heavyCount; i++)
         {
-            shipDeck.Add(new ShipCard(6));
+            shipDeck.Add(addShip(6));
+        }
+        for (int i = 0; i < shieldCount; i++)
+        {
+            shipDeck.Add(addShip(7));
         }
     }
     public static void buyShip(int index)
@@ -109,8 +113,20 @@ public class GlobalBlackboard : MonoBehaviour
         if(money >= baseTurrets[index].cost)
         {
             money -= baseTurrets[index].cost;
-            shipDeck.Add(new ShipCard(index));
+            shipDeck.Add(addShip(index));
         }
+    }
+    public static ShipCard addShip(int typeInt)
+    {
+        ShipCard newShip = new ShipCard(typeInt);
+        newShip.hp = baseTurrets[typeInt].hp;
+        newShip.range = baseTurrets[typeInt].range;
+        newShip.rateOfFire = baseTurrets[typeInt].rateOfFire;
+        newShip.bulletSpeed = baseTurrets[typeInt].bulletSpeed;
+        newShip.bulletDamage = baseTurrets[typeInt].bulletDamage;
+        newShip.targetCount = baseTurrets[typeInt].targetCount;
+        newShip.stunTimer = baseTurrets[typeInt].stunTimer;
+        return newShip;
     }
     public static ShipCard removeFromDeck(int index)
     {
@@ -183,6 +199,7 @@ public class GlobalBlackboard : MonoBehaviour
                     hasBullets = true;
                     hasRange = true;
                     hasROF = true;
+                    //Has AOE
                     break;
                 case 3:
                     shipTypeName = "Grapple";
@@ -203,6 +220,18 @@ public class GlobalBlackboard : MonoBehaviour
                     break;
                 case 6:
                     shipTypeName = "Heavy Gunner";
+                    hasBullets = true;
+                    hasRange = true;
+                    hasROF = true;
+                    break;
+                case 7:
+                    shipTypeName = "Anti Shield";
+                    hasBullets = true;
+                    hasRange = true;
+                    hasROF = true;
+                    break;
+                case 8:
+                    shipTypeName = "Cannon";
                     hasBullets = true;
                     hasRange = true;
                     hasROF = true;
@@ -326,11 +355,13 @@ public class GlobalBlackboard : MonoBehaviour
     }
     public static BaseTurretValues[] baseTurrets = {
         new(0,25,5,0.33f,7,8,0,0,50), //Base - Just to not break shit
-        new(1,25,5,0.33f,7,8,0,0,100), //Gunner
-        new(2,50,15,0.2f,9.9f,10,0,0,150), //Rocket
+        new(1,25,5,4,7,8,0,0,100), //Gunner
+        new(2,50,15,0.3f,9.9f,20,0,0,150), //Rocket
         new(3,25,10,0,0,0,1,0,100), //Grapple
         new(4,35,15,5,10,5,1,0,150), //Anti
-        new(5,25,3.7f,1,10,0,0,0,200), //Repair
-        new(6,25,7,0.33f,7,12,0,0,120) //Heavy Gunner
+        new(5,25,3.7f,0.05f,10,0,0,0,200), //Repair
+        new(6,25,7,0.33f,7,12,0,0,120), //Heavy Gunner
+        new(7,25,7,0.33f,7,12,0,0,100), //Anti Shield
+        new(8,75,20,0.15f,7,12,0,0,200) //Cannon
     };
 }

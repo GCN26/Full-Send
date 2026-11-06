@@ -1,3 +1,4 @@
+using FMODUnity;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
@@ -15,7 +16,7 @@ public class TurretBaseClass : MonoBehaviour
         stationary,
         followPlayer
     }
-    public turretPlacementState placementState;
+    [System.NonSerialized] public turretPlacementState placementState;
 
     [SerializeField]
     [Range(0, 100)]
@@ -24,27 +25,25 @@ public class TurretBaseClass : MonoBehaviour
     [Range(0, 100)]
     public int maxHealth;
 
-    public Vector2Int turretPosition;
+    [System.NonSerialized] public Vector2Int turretPosition;
 
-    public EnemyBaseClass target;
+    [System.NonSerialized] public EnemyBaseClass target;
 
-    public float range;
-    public float baseRange;
+    [System.NonSerialized] public float range;
+    [System.NonSerialized] public float baseRange;
 
-    public float rateOfFire;
-    public float baseROF;
+    [System.NonSerialized] public float rateOfFire;
+    [System.NonSerialized] public float baseROF;
 
-    public int targetCount = 1;
+    [System.NonSerialized] public int targetCount = 1;
 
     [SerializeField]
     protected Transform targetlessDirection;
-    [SerializeField]
     protected float shootTimer;
-    [SerializeField]
     protected float fireCooldown;
 
     [SerializeField]
-    protected ShipExplode explosion;
+    protected SplashDamage explosion;
 
     protected float turnTimer;
     protected Quaternion currentRot;
@@ -64,7 +63,8 @@ public class TurretBaseClass : MonoBehaviour
     public Sprite[] allyShipSprites;
     public SpriteRenderer sprRender;
 
-    [SerializeField] private FMODUnity.EventReference deathSounds;
+    [SerializeField] private EventReference deathSounds;
+    [SerializeField] protected EventReference fireSounds; //Don't use other sounds for firing apart from these!
 
     private void OnEnable()
     {
@@ -169,16 +169,16 @@ public class TurretBaseClass : MonoBehaviour
     //Function will execute when turret's health is below or at zero.
     protected virtual void turretDeath()
     {
-        ShipExplode kaboom = Instantiate(explosion, transform.position, transform.rotation);
-        kaboom.scaleVec = transform.localScale * 3f;
+        SplashDamage kaboom = Instantiate(explosion, transform.position, transform.rotation);
+        kaboom.transform.localScale = transform.localScale * 2f;
+        CameraShake.instance.shakeCamera(.3f, .4f);
+        FMODSFXManager.instance.PlayOneShot(deathSounds, transform.position);
 
         GlobalBlackboard.blackboard.turrets.Remove(this);
         GlobalBlackboard.blackboard.indexTurrets();
 
         GlobalBlackboard.shipDeck[turretIndex].dead = true;
 
-        CameraShake.instance.shakeCamera(.3f, .4f);
-        FMODSFXManager.instance.PlayOneShot(deathSounds, transform.position);
 
         Destroy(gameObject);
         return;
@@ -201,7 +201,7 @@ public class TurretBaseClass : MonoBehaviour
     }
     protected virtual void OnFire()
     {
-
+        if(!fireSounds.IsNull) FMODSFXManager.instance.PlayOneShot(fireSounds, transform.position);
     }
 
     public virtual void UpdateTarget()

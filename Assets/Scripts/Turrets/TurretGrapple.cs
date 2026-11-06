@@ -13,7 +13,7 @@ public class TurretGrapple : TurretBaseClass
     protected GameObject shootPoint;
     private Rigidbody2D targetRB;
     [SerializeField]
-    private float pullSpeed;
+    [System.NonSerialized] private float pullSpeed;
     private Coroutine pullCoroutine;
     private bool pullingEnemy;
     //List of targets - Min: 1, Max: 3

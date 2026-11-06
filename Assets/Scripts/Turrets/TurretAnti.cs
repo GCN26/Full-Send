@@ -12,15 +12,16 @@ public class TurretAnti : TurretBaseClass
     [SerializeField]
     protected GameObject shootPoint;
 
-    [SerializeField]
-    protected GameObject bullet;
-    [SerializeField]
-    protected float bulletSpeed;
-    public int bulletDamage;
-    public Transform targetBullet;
+    [System.NonSerialized] public int bulletDamage;
+    [System.NonSerialized] public Transform targetBullet;
 
     public List<Transform> targets = new();
     public LineRenderer linePrefab;
+
+    [SerializeField] private Sprite[] animationSprites;
+    [SerializeField] private SpriteRenderer cannonRenderer;
+    private int currentFrame = 0;
+    [SerializeField] private int frameCount;
     public override void Update()
     {
         base.Update();
@@ -37,6 +38,7 @@ public class TurretAnti : TurretBaseClass
             shootTimer = 0;
         }
 
+        animateCannon(shootTimer*rateOfFire, frameCount);
         if (shootTimer >= 1 / rateOfFire)
         {
             shootTimer = 0 - fireCooldown;
@@ -52,7 +54,7 @@ public class TurretAnti : TurretBaseClass
     }
     protected override void OnFire()
     {
-        //base.OnFire();
+        base.OnFire();
         //GameObject bulletGO = Instantiate(bullet, targetBullet.transform.position, shootPoint.transform.rotation);
 
         //BulletAntiProjectile shotBullet = bulletGO.GetComponent<BulletAntiProjectile>();
@@ -71,7 +73,7 @@ public class TurretAnti : TurretBaseClass
             Debug.Log(targets.Count);
             line.positionCount = targets.Count + 1;
 
-            line.SetPosition(0, this.gameObject.transform.position);
+            line.SetPosition(0, shootPoint.transform.position);
             for (int i = 0; i < targets.Count; i++)
             {
                 line.SetPosition(i + 1, targets[i].position);
@@ -148,5 +150,11 @@ public class TurretAnti : TurretBaseClass
                 targetBullet = null;
             }
         }
+    }
+    private void animateCannon(float fireTime, int frameCount)
+    {
+        fireTime = Mathf.Max(fireTime, 0);
+        cannonRenderer.sprite = animationSprites[Mathf.RoundToInt(fireTime * frameCount)];
+        if (fireTime == 0) cannonRenderer.sprite = animationSprites[0];
     }
 }
