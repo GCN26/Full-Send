@@ -1917,6 +1917,10 @@ PrefabInstance:
       propertyPath: m_text
       value: Buy Rocket $150
       objectReference: {fileID: 0}
+    - target: {fileID: 4835062605115326670, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_text
+      value: Buy AntiShield $100
+      objectReference: {fileID: 0}
     - target: {fileID: 4895245423439316426, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -2088,6 +2092,10 @@ PrefabInstance:
     - target: {fileID: 7083570562406865945, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_text
       value: Buy AntiAir $150
+      objectReference: {fileID: 0}
+    - target: {fileID: 7298778443501591757, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_text
+      value: Buy Cannon $200
       objectReference: {fileID: 0}
     - target: {fileID: 7566516767679833468, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_text

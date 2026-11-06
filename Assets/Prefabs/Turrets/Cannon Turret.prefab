@@ -252,7 +252,7 @@ MonoBehaviour:
   maxHealth: 75
   targetlessDirection: {fileID: 2256688920184265761}
   explosion: {fileID: 678978438138353196, guid: 5a277eb3e90205e4d861a900629ea717, type: 3}
-  turnSpeed: 1
+  turnSpeed: 0.5
   healthBar: {fileID: 5218551014132629395}
   allyShipSprites:
   - {fileID: 8994528586945093371, guid: c7362613d2fb76b48807c0a269316af3, type: 3}

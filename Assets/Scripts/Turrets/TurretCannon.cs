@@ -23,6 +23,8 @@ public class TurretCannon : TurretBaseClass
     private GameObject trackBullet;
     [SerializeField] private GameObject beamPrefab;
     private GameObject beam;
+    private float beamTimer;
+    private float beamTimeMax = 3f;
 
     public override void Update()
     {
@@ -51,11 +53,22 @@ public class TurretCannon : TurretBaseClass
         if (beam != null)
         {
             beam.transform.localScale = new Vector3(1, Mathf.Abs(Vector3.Distance(trackBullet.transform.position, shootPoint.transform.position))*bulletSpeed, 1);
+            beamTimer += Time.deltaTime;
+
+            if(beamTimer >= beamTimeMax)
+            {
+                beamTimer = 0;
+                Destroy(beam.gameObject);
+                Destroy(trackBullet.gameObject);
+                beam = null;
+                shootTimer = 0;
+            }
+
         }
     }
     public void getFireDir(Vector3 targetPos)
     {
-        turnTimer += Time.deltaTime;
+        turnTimer += Time.deltaTime*turnSpeed;
         var heading = targetPos - this.transform.position;
         direction = heading / heading.magnitude;
         float angle;
