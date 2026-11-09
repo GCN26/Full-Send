@@ -25,6 +25,7 @@ public class TurretCannon : TurretBaseClass
     private GameObject beam;
     private float beamTimer;
     private float beamTimeMax = 3f;
+    private bool stayOnSprite = false;
 
     public override void Update()
     {
@@ -65,6 +66,10 @@ public class TurretCannon : TurretBaseClass
             }
 
         }
+        else
+        {
+            stayOnSprite = false;
+        }
     }
     public void getFireDir(Vector3 targetPos)
     {
@@ -84,6 +89,8 @@ public class TurretCannon : TurretBaseClass
     {
         if (beam == null)
         {
+            stayOnSprite = true;
+
             base.OnFire();
             GameObject bulletGO = Instantiate(bullet, shootPoint.transform.position, shootPoint.transform.rotation);
             GlobalBlackboard.blackboard.checkForAllyBullets();
@@ -100,6 +107,7 @@ public class TurretCannon : TurretBaseClass
     {
         cannonRenderer.sprite = animationSprites[Mathf.RoundToInt(fireTime * frameCount)];
         if (fireTime == 0) cannonRenderer.sprite = animationSprites[0];
+        if (stayOnSprite) cannonRenderer.sprite = animationSprites[7];
     }
     public override void UpdateTarget()
     {

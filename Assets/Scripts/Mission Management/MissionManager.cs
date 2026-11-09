@@ -42,7 +42,9 @@ public class MissionManager : MonoBehaviour
     //Temp - Change this eventually to always instantiate in center with different setups\
 
     public PrefabSpawnScript enemySpawn;
+    //Change to be per faction;
     [SerializeField] private PrefabSpawnScript[] enemySpawns;
+    [SerializeField] private PrefabSpawnScript[] enemySpawnsAT, enemySpawnsS, enemySpawnsWS;
 
     public DebrisScript debrisPrefab;
     public DebrisScript cometPrefab;
@@ -83,6 +85,20 @@ public class MissionManager : MonoBehaviour
         blackboard.reset();
         blackboard.playerObject = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerMovement>();
         loadMission(MissionLoader.selectedMission);
+
+        switch (currentMission.faction) {
+            case 0: //AirTillery
+                enemySpawns = enemySpawnsAT;
+                break;
+            case 1: //Swarm
+                enemySpawns = enemySpawnsS;
+                break;
+            case 2: //Watt Supply
+                enemySpawns = enemySpawnsWS;
+                break;
+            default: break;
+        }
+
 
         shipCards = GlobalBlackboard.shipDeck;
     }
@@ -287,14 +303,14 @@ public class MissionManager : MonoBehaviour
         //System.Array.Sort(blackboard.debrisSpawnTriggers);
         blackboard.playerScrap = currentMission.baseScrap;
 
-        if(ColorUtility.TryParseHtmlString(currentMission.startPlanetHex, out Color s))
-        {
-            planetStart.planetSprite.color = s;
-        }
-        if (ColorUtility.TryParseHtmlString(currentMission.endPlanetHex, out Color e))
-        {
-            planetEnd.planetSprite.color = e;
-        }
+        //if(ColorUtility.TryParseHtmlString(currentMission.startPlanetHex, out Color s))
+        //{
+        //    planetStart.planetSprite.color = s;
+        //}
+        //if (ColorUtility.TryParseHtmlString(currentMission.endPlanetHex, out Color e))
+        //{
+        //    planetEnd.planetSprite.color = e;
+        //}
         missionNameDisplay.text = "Current Mission: " + currentMission.name;
         //startNextWave();
     }

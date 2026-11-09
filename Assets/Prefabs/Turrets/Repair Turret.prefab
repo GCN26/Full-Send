@@ -104,7 +104,7 @@ GameObject:
   - component: {fileID: 3998404657789416471}
   - component: {fileID: 2954583058891079706}
   - component: {fileID: 741676315645183359}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: HealRadius
   m_TagString: Untagged
   m_Icon: {fileID: 0}

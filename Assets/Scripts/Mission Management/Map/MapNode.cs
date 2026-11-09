@@ -26,7 +26,7 @@ public class MapNode : MonoBehaviour
         nodePosition = transform.position;
         if (missionId != -1)
         {
-            nodeImage.sprite = manager.iconSprites[missionId];
+            nodeImage.sprite = manager.iconSprites[MissionLoader.mis.missions[missionId].faction];
         }
     }
     public void clickOnMe()
@@ -57,7 +57,7 @@ public class MapNode : MonoBehaviour
                     if (currentNode.noOfConnections < currentNode.maxConnections)
                     {
                         connectedNodes.Add(currentNode);
-                        currentNode.nodeId = manager.currentNodeId;
+                        if(!currentNode.starter && currentNode.nodeId == 0) currentNode.nodeId = manager.currentNodeId;
                         currentNode.transform.SetSiblingIndex(currentNode.nodeId);
                         manager.currentNodeId++;
                         currentNode.gameObject.name = currentNode.nodeId.ToString();

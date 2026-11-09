@@ -157,6 +157,7 @@ public class TurretBaseClass : MonoBehaviour
             if (bullet.team == BulletScript.bulletTeam.Enemy)
             {
                 TakeDamage(bullet.damage);
+                if (bullet.hitFunc != null) bullet.hitFunc();
 
                 Destroy(bullet.gameObject);
             }

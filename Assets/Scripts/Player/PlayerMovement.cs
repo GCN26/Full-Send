@@ -126,6 +126,7 @@ public class PlayerMovement : MonoBehaviour
             if (bullet.team == BulletScript.bulletTeam.Enemy)
             {
                 takeDamage(bullet.damage);
+                if (bullet.hitFunc != null) bullet.hitFunc();
 
                 Destroy(bullet.gameObject);
             }

@@ -212,7 +212,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
   m_LocalPosition: {x: -0.1, y: 0, z: 0}
-  m_LocalScale: {x: 3, y: 3, z: 3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 6066743657950509509}
@@ -286,9 +286,9 @@ GameObject:
   m_Component:
   - component: {fileID: 6066743657950509509}
   - component: {fileID: 8127563303980976362}
-  - component: {fileID: 4043840910534802805}
   - component: {fileID: 3408511721460884545}
   - component: {fileID: 7034145929712707591}
+  - component: {fileID: -3857938838221750294}
   m_Layer: 7
   m_Name: Gunner Enemy
   m_TagString: Enemy
@@ -374,50 +374,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &4043840910534802805
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8433203508579933445}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5c386a74ad90deb47a4b8c71d3312ed4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NewEnemyBaseClass
-  manager: {fileID: 0}
-  cannonPivot: {fileID: 683321287056894688}
-  shipSprite: {fileID: 6315446495707949314}
-  cannonSprite: {fileID: 957403052552614605}
-  targetTurret: {fileID: 0}
-  shootPoint: {fileID: 6862366357581092712}
-  enemyShipSprites: []
-  explosion: {fileID: 678978438138353196, guid: 5a277eb3e90205e4d861a900629ea717, type: 3}
-  enemyState: 0
-  spawnPosition: {x: 0, y: 0, z: 0}
-  spawnOffset: {x: 0, y: 0, z: 0}
-  followOffset: {x: 0, y: 0, z: 0}
-  targetPos: {x: 0, y: 0, z: 0}
-  moveSpeed: 3
-  health: 20
-  shield: 0
-  bullet: {fileID: 1720223694977178309, guid: f2be1212450c0ce47b7a05b60192c67e, type: 3}
-  bulletDamage: 1
-  bulletSpeed: 9
-  range: 5
-  direction: {x: 0, y: 0, z: 0}
-  targetlessDirection: {fileID: 4292239302687491562}
-  shootTimer: 0
-  rateOfFire: 1
-  scrapObject: {fileID: 7208995553872548384, guid: e4ce96b36235d324ab45d2740f1e315f, type: 3}
-  deathSounds:
-    Guid:
-      Data1: 680710326
-      Data2: 1283288082
-      Data3: -2034418766
-      Data4: -1472774716
-    Path: event:/SFX_Explosion_Enemy
 --- !u!61 &3408511721460884545
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -491,6 +447,63 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 7
+--- !u!114 &-3857938838221750294
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8433203508579933445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70e7ed164a4e3d24bb3d47a43e787e7c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunnerEnemy
+  manager: {fileID: 0}
+  cannonPivot: {fileID: 683321287056894688}
+  shipSprite: {fileID: 6315446495707949314}
+  cannonSprite: {fileID: 957403052552614605}
+  targetTurret: {fileID: 0}
+  shootPoint: {fileID: 6862366357581092712}
+  enemyShipSprites: []
+  enemySpritesAT:
+  - {fileID: 2205508729388396506, guid: be52e4358e0767746adb5cbca946c11a, type: 3}
+  - {fileID: -7795941532131742372, guid: be52e4358e0767746adb5cbca946c11a, type: 3}
+  - {fileID: 3486341547834784405, guid: be52e4358e0767746adb5cbca946c11a, type: 3}
+  enemySpritesS:
+  - {fileID: -5462695863935439701, guid: f9cbea84c495ec048a6bd6a8571783ba, type: 3}
+  - {fileID: -619559559791049791, guid: f9cbea84c495ec048a6bd6a8571783ba, type: 3}
+  - {fileID: 5990478150088534016, guid: f9cbea84c495ec048a6bd6a8571783ba, type: 3}
+  enemySpritesWS:
+  - {fileID: 8724801886306647225, guid: 387145d43ccbf1841bcba1d80fa0cc48, type: 3}
+  - {fileID: -6548077079477541308, guid: 387145d43ccbf1841bcba1d80fa0cc48, type: 3}
+  - {fileID: -4253459868025695205, guid: 387145d43ccbf1841bcba1d80fa0cc48, type: 3}
+  explosion: {fileID: 678978438138353196, guid: 5a277eb3e90205e4d861a900629ea717, type: 3}
+  enemyState: 0
+  spawnPosition: {x: 0, y: 0, z: 0}
+  spawnOffset: {x: 0, y: 0, z: 0}
+  followOffset: {x: 0, y: 0, z: 0}
+  targetPos: {x: 0, y: 0, z: 0}
+  moveSpeed: 3
+  health: 20
+  shield: 0
+  bullet: {fileID: 1720223694977178309, guid: f2be1212450c0ce47b7a05b60192c67e, type: 3}
+  bulletDamage: 1
+  bulletSpeed: 9
+  range: 8
+  direction: {x: 0, y: 0, z: 0}
+  targetlessDirection: {fileID: 4292239302687491562}
+  shootTimer: 0
+  rateOfFire: 1
+  scrapObject: {fileID: 7208995553872548384, guid: e4ce96b36235d324ab45d2740f1e315f, type: 3}
+  deathSounds:
+    Guid:
+      Data1: 680710326
+      Data2: 1283288082
+      Data3: -2034418766
+      Data4: -1472774716
+    Path: event:/SFX_Explosion_Enemy
+  isRocket: 0
 --- !u!1 &9172269081458339073
 GameObject:
   m_ObjectHideFlags: 0

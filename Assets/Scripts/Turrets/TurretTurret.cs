@@ -98,6 +98,7 @@ public class TurretTurret : TurretBaseClass
         {
             RocketAOE bulletAOE = shotBullet.GetComponent<RocketAOE>();
             bulletAOE.bulletScript = shotBullet;
+            //ALLOW UPGRADING
             bulletAOE.sizeAOE = 5;
             shotBullet.damage = 1;
             bulletAOE.damage = bulletDamage;

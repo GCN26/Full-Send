@@ -116,6 +116,8 @@ MonoBehaviour:
   - {fileID: 6755921323562603428, guid: 627e8497b7f97714e9b3005a178d1eb3, type: 3}
   - {fileID: 2823689637254700358, guid: 627e8497b7f97714e9b3005a178d1eb3, type: 3}
   - {fileID: 137144651447426732, guid: 627e8497b7f97714e9b3005a178d1eb3, type: 3}
+  scrollSpeed: 2
+  paused: 0
 --- !u!50 &4035924441512556569
 Rigidbody2D:
   serializedVersion: 5

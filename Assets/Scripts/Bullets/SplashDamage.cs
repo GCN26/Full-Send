@@ -1,6 +1,8 @@
 using NUnit.Framework;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class SplashDamage : MonoBehaviour
 {
@@ -20,6 +22,21 @@ public class SplashDamage : MonoBehaviour
     SpriteRenderer spriteRenderer;
     public Sprite[] sprites;
 
+    [SerializeField]
+    private float scrollSpeed = 1;
+    [SerializeField]
+    private bool paused;
+    private float position; 
+    private void FixedUpdate()
+    {
+        //Pause if mission is paused
+        if (!paused)
+        {
+            transform.position = new(transform.position.x - (Time.fixedDeltaTime * scrollSpeed), this.transform.position.y, 0);
+        }
+        
+
+    }
     private void OnEnable()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();

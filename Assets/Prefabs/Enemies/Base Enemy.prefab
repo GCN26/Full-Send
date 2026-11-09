@@ -212,7 +212,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
   m_LocalPosition: {x: -0.1, y: 0, z: 0}
-  m_LocalScale: {x: 3, y: 3, z: 3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 6066743657950509509}
@@ -266,7 +266,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 396bc2be2f84c2c41a54d715b36d5140, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 1b95d4bf51220eb4ba6470626c08a36a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -290,7 +290,7 @@ GameObject:
   - component: {fileID: 3408511721460884545}
   - component: {fileID: 7034145929712707591}
   m_Layer: 7
-  m_Name: Gunner Enemy 1
+  m_Name: Base Enemy
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -393,6 +393,18 @@ MonoBehaviour:
   targetTurret: {fileID: 0}
   shootPoint: {fileID: 6862366357581092712}
   enemyShipSprites: []
+  enemySpritesAT:
+  - {fileID: 2205508729388396506, guid: be52e4358e0767746adb5cbca946c11a, type: 3}
+  - {fileID: -7795941532131742372, guid: be52e4358e0767746adb5cbca946c11a, type: 3}
+  - {fileID: 3486341547834784405, guid: be52e4358e0767746adb5cbca946c11a, type: 3}
+  enemySpritesS:
+  - {fileID: -5462695863935439701, guid: f9cbea84c495ec048a6bd6a8571783ba, type: 3}
+  - {fileID: -619559559791049791, guid: f9cbea84c495ec048a6bd6a8571783ba, type: 3}
+  - {fileID: 5990478150088534016, guid: f9cbea84c495ec048a6bd6a8571783ba, type: 3}
+  enemySpritesWS:
+  - {fileID: 8724801886306647225, guid: 387145d43ccbf1841bcba1d80fa0cc48, type: 3}
+  - {fileID: -6548077079477541308, guid: 387145d43ccbf1841bcba1d80fa0cc48, type: 3}
+  - {fileID: -4253459868025695205, guid: 387145d43ccbf1841bcba1d80fa0cc48, type: 3}
   explosion: {fileID: 678978438138353196, guid: 5a277eb3e90205e4d861a900629ea717, type: 3}
   enemyState: 0
   spawnPosition: {x: 0, y: 0, z: 0}
@@ -401,7 +413,7 @@ MonoBehaviour:
   targetPos: {x: 0, y: 0, z: 0}
   moveSpeed: 3
   health: 20
-  shield: 5
+  shield: 0
   bullet: {fileID: 1720223694977178309, guid: f2be1212450c0ce47b7a05b60192c67e, type: 3}
   bulletDamage: 1
   bulletSpeed: 9
@@ -507,7 +519,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7168436381213969511
 Transform:
   m_ObjectHideFlags: 0

@@ -25,14 +25,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3889009939189248462}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 1, w: 0}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1624235761171544163}
   m_Father: {fileID: 4314415972342907834}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 180}
 --- !u!212 &2436842830777121425
 SpriteRenderer:
   serializedVersion: 2
@@ -82,7 +82,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 8010053985364220366, guid: 6faeff77e2f463e4daa6c37b6346de61, type: 3}
+  m_Sprite: {fileID: -2267162474680376750, guid: 2a371278e0759244aaf5ced61d7b328b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -116,13 +116,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6156251734064549291}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.172, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 1, w: 0}
+  m_LocalPosition: {x: 0, y: 0.25, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1972979536129108920}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 180}
 --- !u!1001 &5433129979417646331
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -278,11 +278,16 @@ MonoBehaviour:
   bullet: {fileID: 1720223694977178309, guid: f193d88bd1ba1444890ac255cbddd22c, type: 3}
   shieldBullet: 0
   animationSprites:
-  - {fileID: 8010053985364220366, guid: 6faeff77e2f463e4daa6c37b6346de61, type: 3}
-  - {fileID: 341162637904655089, guid: 6faeff77e2f463e4daa6c37b6346de61, type: 3}
-  - {fileID: 3386100262573236585, guid: 6faeff77e2f463e4daa6c37b6346de61, type: 3}
+  - {fileID: -2267162474680376750, guid: 2a371278e0759244aaf5ced61d7b328b, type: 3}
+  - {fileID: -2670291472667850821, guid: 2a371278e0759244aaf5ced61d7b328b, type: 3}
+  - {fileID: -298817806716463709, guid: 2a371278e0759244aaf5ced61d7b328b, type: 3}
+  - {fileID: -6692384019991368303, guid: 2a371278e0759244aaf5ced61d7b328b, type: 3}
+  - {fileID: 5584742368227300983, guid: 2a371278e0759244aaf5ced61d7b328b, type: 3}
+  - {fileID: -8212105878833750337, guid: 2a371278e0759244aaf5ced61d7b328b, type: 3}
+  - {fileID: 963448577119259432, guid: 2a371278e0759244aaf5ced61d7b328b, type: 3}
+  - {fileID: -9193608695475203803, guid: 2a371278e0759244aaf5ced61d7b328b, type: 3}
   cannonRenderer: {fileID: 2436842830777121425}
-  frameCount: 2
+  frameCount: 9
   beamPrefab: {fileID: 2773367367291396023, guid: bd3a06a3d411573409bcf4a91897395d, type: 3}
 --- !u!1 &6417257000120898722 stripped
 GameObject:

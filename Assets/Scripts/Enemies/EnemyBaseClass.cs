@@ -14,7 +14,8 @@ public class EnemyBaseClass : MonoBehaviour
 
     [SerializeField] protected Transform shootPoint;
 
-    public Sprite[] enemyShipSprites;
+    public Sprite[] enemyShipSprites; //0 = idle, 1 = moving up, 2 = moving down;
+    [SerializeField] protected Sprite[] enemySpritesAT, enemySpritesS, enemySpritesWS; 
 
     [SerializeField]
     protected SplashDamage explosion;
@@ -41,10 +42,10 @@ public class EnemyBaseClass : MonoBehaviour
     [SerializeField]
     [Range(0, 50)] private int shield;
 
-    [SerializeField] private GameObject bullet;
-    [SerializeField] private int bulletDamage;
-    [SerializeField] private float bulletSpeed;
-    [SerializeField] private float range = 5;
+    [SerializeField] protected GameObject bullet;
+    [SerializeField] protected int bulletDamage;
+    [SerializeField] protected float bulletSpeed;
+    [SerializeField] protected float range = 5;
     public Vector3 direction;
 
     [SerializeField] protected Transform targetlessDirection;
@@ -64,6 +65,15 @@ public class EnemyBaseClass : MonoBehaviour
         targetPos = transform.position;
 
         blackboard = GlobalBlackboard.blackboard;
+        
+        manager = FindFirstObjectByType<MissionManager>();
+        switch (manager.currentMission.faction)
+        {
+            case 0: enemyShipSprites = enemySpritesAT; break;
+            case 1: enemyShipSprites = enemySpritesS; break;
+            case 2: enemyShipSprites = enemySpritesWS; break;
+        }
+        if (enemyShipSprites.Length > 0) shipSprite.sprite = enemyShipSprites[0];
     }
 
     public virtual void Update()
@@ -73,27 +83,6 @@ public class EnemyBaseClass : MonoBehaviour
             case EnemyState.attack:
                 UpdateTarget();
                 moveToTarget();
-
-                if (Vector3.Distance(transform.position, targetTurret.transform.position) <= range)
-                {
-                    getFireDir(targetTurret.transform.position);
-
-                    if (shootTimer >= 1 / rateOfFire)
-                    {
-                        shootTimer = 0;
-                        OnFire();
-                    }
-                    else
-                    {
-                        shootTimer += Time.deltaTime;
-                    }
-                }
-                else
-                {
-                    getFireDir(targetlessDirection.transform.position);
-                    shootTimer = 0;
-                }
-
                     break;
             case EnemyState.spawning:
                 if (moveCoroutine == null && tempMoveSpeed == 0)
@@ -118,7 +107,7 @@ public class EnemyBaseClass : MonoBehaviour
         }
     }
 
-    void moveToTarget()
+    protected void moveToTarget()
     {
         if(targetTurret != null && !enemyMoving)
         {
@@ -180,6 +169,7 @@ public class EnemyBaseClass : MonoBehaviour
 
         while ((newMoveVec - transform.position).sqrMagnitude > Mathf.Epsilon && enemyMoving)
         {
+            AnimateEnemy(moveVec.y);
             //Move position of ship to new position
             transform.position = Vector3.MoveTowards(transform.position, newMoveVec, moveSpeed * Time.deltaTime);
                 //Debug.Log(newMoveVec);
@@ -231,7 +221,7 @@ public class EnemyBaseClass : MonoBehaviour
                     nearestEnemy = enemy.gameObject;
                 }
             }
-            if (Vector3.Distance(transform.position, blackboard.playerObject.transform.position) < shortestDistance)
+            if (blackboard.playerObject != null && Vector3.Distance(transform.position, blackboard.playerObject.transform.position) < shortestDistance)
             {
                 shortestDistance = Vector3.Distance(transform.position, blackboard.playerObject.transform.position);
                 nearestEnemy = blackboard.playerObject.gameObject;
@@ -271,7 +261,7 @@ public class EnemyBaseClass : MonoBehaviour
         ScrapBurst s3 = Instantiate(scrapObject, transform.position, Quaternion.identity);
         s3.direction = new Vector2(-.7f, -.7f);
     }
-    public void OnFire()
+    public virtual void OnFire()
     {
         GameObject bulletGO = Instantiate(bullet, shootPoint.transform.position, shootPoint.transform.rotation);
         GlobalBlackboard.blackboard.checkForBullets();
@@ -335,5 +325,14 @@ public class EnemyBaseClass : MonoBehaviour
     public void TakeShieldDamage(int damage)
     {
         shield -= damage;
+    }
+    public void AnimateEnemy(float yVec)
+    {
+        if (enemyShipSprites.Length > 2)
+        {
+            if (yVec == 0) shipSprite.sprite = enemyShipSprites[0];
+            else if (yVec > 0) shipSprite.sprite = enemyShipSprites[1];
+            else if (yVec < 0) shipSprite.sprite = enemyShipSprites[2];
+        }
     }
 }

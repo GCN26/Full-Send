@@ -412,10 +412,9 @@ MonoBehaviour:
   selectedNode: {fileID: 0}
   vectorLerpSpeed: 0.025
   iconSprites:
-  - {fileID: 21300000, guid: 9882b7c3618420e4694075806963f731, type: 3}
-  - {fileID: 21300000, guid: 243e63e3f9b47b546ad8235033dd9b54, type: 3}
-  - {fileID: 21300000, guid: e4400bfca85f17e4b887c8dacd8bd6ca, type: 3}
-  - {fileID: 3975243297252327961, guid: ee51b1d3a95160843b12bc81328c6726, type: 3}
+  - {fileID: 21300000, guid: 4fbdeda351152dd4c9e81c793b4373ff, type: 3}
+  - {fileID: 21300000, guid: fefe963cc71dac24f8d8e62528c87ced, type: 3}
+  - {fileID: 21300000, guid: 6a2b6b65f8e16d84084ec80575aa7c21, type: 3}
 --- !u!114 &45493011
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2837,7 +2836,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: e0d7ba6658acef04590a24346ae1f626, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 72b74743cfecab449b42645b674f5f4a, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -5981,7 +5980,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: e0d7ba6658acef04590a24346ae1f626, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 72b74743cfecab449b42645b674f5f4a, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

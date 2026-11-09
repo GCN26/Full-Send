@@ -3,38 +3,34 @@
         {
             "name": "Mission A",
             "actions": [ 0, 1, 2, -1, 2, 1, 0 ],
-            "startPlanetHex": "#FF1340",
-            "endPlanetHex": "#FF8000",
             "difficulty": "Easy",
             "baseScrap": 1000,
-            "rewardMoney": 2000
+            "rewardMoney": 2000,
+            "faction":  2
         },
         {
             "name": "Mission B",
             "actions": [ 0, 1, 3, -1, 2, 1, -1, 3, 1 ],
-            "startPlanetHex": "#FF1340",
-            "endPlanetHex": "#FF8000",
             "difficulty": "Normal",
             "baseScrap": 800,
-            "rewardMoney": 5000
+            "rewardMoney": 5000,
+            "faction": 0
         },
         {
             "name": "Mission C",
             "actions": [ 2, 1, 2, -1, 2, 3, 0 ],
-            "startPlanetHex": "#FF1340",
-            "endPlanetHex": "#FF8000",
             "difficulty": "Hard",
             "baseScrap": 400,
-            "rewardMoney": 10000
+            "rewardMoney": 10000,
+            "faction": 0
         },
         {
             "name": "Short Mission",
             "actions": [ 0, -1, 0 ],
-            "startPlanetHex": "#0000FF",
-            "endPlanetHex": "#0F0F0F",
             "difficulty": "Easy",
             "baseScrap": 700,
-            "rewardMoney": 1000
+            "rewardMoney": 1000,
+            "faction": 1
         }
     ]
 }

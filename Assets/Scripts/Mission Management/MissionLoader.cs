@@ -63,14 +63,6 @@ public class MissionLoader : MonoBehaviour
         missionDifficulty.text = "Difficulty: " + selectedMission.difficulty;
         missionSpeed.text = "Reward Money: " + selectedMission.rewardMoney;
         missionScrap.text = "Intial Scrap #: " + selectedMission.baseScrap;
-        if (ColorUtility.TryParseHtmlString(selectedMission.startPlanetHex, out Color s))
-        {
-            startPlanet.color = s;
-        }
-        if (ColorUtility.TryParseHtmlString(selectedMission.endPlanetHex, out Color e))
-        {
-            endPlanet.color = e;
-        }
     }
     public void startMission()
     {
@@ -88,21 +80,19 @@ public class Mission
     public string name;
     public int missionId;
     public int[] actions;
-    public string startPlanetHex;
-    public string endPlanetHex;
     public string difficulty;
     public int baseScrap;
     public int rewardMoney;
+    public int faction;
 
-    public Mission(string name, int[] actions, string startPlanetHex, string endPlanetHex, string difficulty, int baseScrap, int rewardMoney)
+    public Mission(string name, int[] actions, string difficulty, int baseScrap, int rewardMoney, int faction)
     {
         this.name = name;
         this.actions = actions;
-        this.startPlanetHex = startPlanetHex;
-        this.endPlanetHex = endPlanetHex;
         this.difficulty = difficulty;
         this.baseScrap = baseScrap;
         this.rewardMoney = rewardMoney;
+        this.faction = faction;
     }
 }
 [System.Serializable]

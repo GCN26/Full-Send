@@ -83,7 +83,15 @@ public class MissionSelectProcGen : MonoBehaviour
                 if(node.starter) Destroy(startingLines[node.nodeId]);
             }
         }
-        nodeList = nodeList.Where(x => x != null).ToList();
+        //nodeList = nodeList.Where(x => x != null).ToList();
+        for(int i = nodeList.Count - 1; i >= 0; i--)
+        {
+            if (nodeList[i] == null)
+            {
+                nodeList.RemoveAt(i);
+                nodeActiveStates.RemoveAt(i);
+            }
+        }
 
         //With connections done, we unparent all nodes from tiles
         foreach(MapNode node in nodeList)

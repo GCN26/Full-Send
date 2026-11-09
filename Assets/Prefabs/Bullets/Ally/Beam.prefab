@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8770198993629804605}
   - component: {fileID: 7611316861270545215}
   - component: {fileID: 516672209098016008}
+  - component: {fileID: 4960664592574258475}
   m_Layer: 0
   m_Name: Beam
   m_TagString: CannonBeam
@@ -80,9 +81,9 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 2368382258222c54c97716ff4a05d0fb, type: 3}
+  m_Sprite: {fileID: 1323533437554819998, guid: 571f21df460d4ae4187f6de02c616bbe, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -129,8 +130,8 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 0.25}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: -0}
-    oldSize: {x: 0.5, y: 0.5}
+    pivot: {x: 0.5, y: 0}
+    oldSize: {x: 1, y: 1}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -138,3 +139,20 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.2, y: 0.5}
   m_EdgeRadius: 0
+--- !u!114 &4960664592574258475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2773367367291396023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9f39fa70f284cf4d9d5341988fdc923, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BasicAnimLoop
+  sprRend: {fileID: 7611316861270545215}
+  sprites:
+  - {fileID: 1323533437554819998, guid: 571f21df460d4ae4187f6de02c616bbe, type: 3}
+  - {fileID: -2419322976717049206, guid: 571f21df460d4ae4187f6de02c616bbe, type: 3}
+  speed: 1
