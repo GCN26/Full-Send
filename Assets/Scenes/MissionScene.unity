@@ -2408,6 +2408,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 82423494}
     - target: {fileID: 306075688160767553, guid: f557584a8d1d62e4e8d6404e04e68ef9, type: 3}
+      propertyPath: thisMenu
+      value: 
+      objectReference: {fileID: 777540023}
+    - target: {fileID: 306075688160767553, guid: f557584a8d1d62e4e8d6404e04e68ef9, type: 3}
       propertyPath: playerBuild
       value: 
       objectReference: {fileID: 2104744617}

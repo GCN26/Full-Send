@@ -192,10 +192,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrailScript
   sprites:
-  - {fileID: 21300000, guid: 098a7ac442054cb4990286ddf6598339, type: 3}
+  - {fileID: 1046975099875638970, guid: 534f84b33fd543d46ac3635ef42cde4f, type: 3}
+  - {fileID: 2717575170489198446, guid: 534f84b33fd543d46ac3635ef42cde4f, type: 3}
+  - {fileID: 5455558661332870487, guid: 534f84b33fd543d46ac3635ef42cde4f, type: 3}
+  - {fileID: 499253299, guid: 534f84b33fd543d46ac3635ef42cde4f, type: 3}
   sprRenderPrefab: {fileID: 6446714502547525675, guid: 6f3b1d554a96c064ab4cc55362bbc37e, type: 3}
-  timeBetweenSprites: 0.05
-  lifeTime: 0.75
+  timeBetweenSprites: 0.01
+  lifeTime: 0.25
   currentSprites: []
   spriteLifetime: []
   randomRotation: 0
