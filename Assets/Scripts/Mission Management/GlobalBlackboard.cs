@@ -359,7 +359,7 @@ public class GlobalBlackboard : MonoBehaviour
         new(2,50,15,0.3f,9.9f,20,0,0,150), //Rocket
         new(3,25,10,0,0,0,1,0,100), //Grapple
         new(4,35,15,5,10,5,1,0,150), //Anti
-        new(5,25,3.7f,0.05f,10,0,0,0,200), //Repair
+        new(5,25,3.7f,0.5f,10,0,0,0,200), //Repair
         new(6,25,7,0.33f,7,12,0,0,120), //Heavy Gunner
         new(7,25,7,0.33f,7,12,0,0,100), //Anti Shield
         new(8,75,20,0.15f,7,12,0,0,200) //Cannon

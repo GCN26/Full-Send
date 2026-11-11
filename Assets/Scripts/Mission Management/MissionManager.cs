@@ -181,9 +181,9 @@ public class MissionManager : MonoBehaviour
         if (currentWave.enemySpawns.Length > 0 && enemySpawnIndex < currentWave.enemySpawns.Length && currentWave.enemySpawns[enemySpawnIndex] == waveProgInt && !blockSpawn)
         {
             blockSpawn = true;
-            enemySpawnIndex++;
             Debug.Log("Spawn Enemy");
             addEnemies();
+            enemySpawnIndex++;
         }
         else if (currentWave.debrisSpawns.Length > 0 && debrisSpawnIndex < currentWave.debrisSpawns.Length && currentWave.debrisSpawns[debrisSpawnIndex] == waveProgInt && !blockSpawn)
         {
@@ -247,8 +247,14 @@ public class MissionManager : MonoBehaviour
     }
     IEnumerator enemySpawnCo(float warningTime)
     {
-        int position = Random.Range(0, enemySpawns.Length);
-        float timer = 0;
+        int position = 0;
+
+        if (currentWave.enemyPrefabs[enemySpawnIndex] == -1) position = Random.Range(0, enemySpawns.Length);
+        else position = currentWave.enemyPrefabs[enemySpawnIndex];
+
+            float timer = 0;
+
+        if (position > enemySpawns.Length - 1) position = 0; //Fallback for if a wave is loaded for the wrong faction.
         PrefabSpawnScript enemySpawnGroup = enemySpawns[position];
 
 

@@ -49,7 +49,7 @@ public class PlayerAttackMode : MonoBehaviour
 
     void Update()
     {
-        UpdateTarget();
+        //UpdateTarget();
 
         if (target != null)
         {

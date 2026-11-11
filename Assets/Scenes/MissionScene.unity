@@ -8126,7 +8126,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a6e835626b9b406468c60184cd26d8b9, type: 3}
   m_Color: {r: 0, g: 0, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -11134,7 +11134,7 @@ SpriteMask:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a6e835626b9b406468c60184cd26d8b9, type: 3}
   m_MaskAlphaCutoff: 0.2
   m_FrontSortingLayerID: 0
   m_BackSortingLayerID: 0
@@ -11194,7 +11194,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a6e835626b9b406468c60184cd26d8b9, type: 3}
   m_Color: {r: 0.4867924, g: 0.4867924, b: 0.4867924, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -16429,6 +16429,7 @@ MonoBehaviour:
   currentWave:
     waveId: 0
     enemySpawns: 
+    enemyPrefabs: 
     debrisSpawns: 
     cometSpawns: 
     timeMult: 0
@@ -16444,10 +16445,17 @@ MonoBehaviour:
   - {fileID: 4983672872725621963, guid: 2fd306c3d095d5e448530f536be03db5, type: 3}
   - {fileID: 8219985073794414513, guid: 21f5252c1fffb2a4fa1588f9d2d99f9f, type: 3}
   enemySpawnsAT:
-  - {fileID: 778654674363849204, guid: 1362be6b701d5324eba5dce8a8393461, type: 3}
-  enemySpawnsS:
+  - {fileID: 8219985073794414513, guid: 21f5252c1fffb2a4fa1588f9d2d99f9f, type: 3}
+  - {fileID: -5307685887203828148, guid: fe978b4b8a47afb44a2e646541204639, type: 3}
   - {fileID: 4983672872725621963, guid: 2fd306c3d095d5e448530f536be03db5, type: 3}
+  - {fileID: 57970648629583510, guid: 4be5443524b07e3498dd318f813cd0d0, type: 3}
+  enemySpawnsS:
+  - {fileID: 5739784479303608127, guid: 05108e92343ea784a8124df62dda4440, type: 3}
+  - {fileID: -5307685887203828148, guid: 7a6ff7572b1aef349868b2cdc7c3e20e, type: 3}
+  - {fileID: 4983672872725621963, guid: 13dcc31b1f9ab684ab163223477dfc9b, type: 3}
   enemySpawnsWS:
+  - {fileID: -5307685887203828148, guid: fe978b4b8a47afb44a2e646541204639, type: 3}
+  - {fileID: 4983672872725621963, guid: 2fd306c3d095d5e448530f536be03db5, type: 3}
   - {fileID: 8219985073794414513, guid: 21f5252c1fffb2a4fa1588f9d2d99f9f, type: 3}
   debrisPrefab: {fileID: 1926805536185246042, guid: c5d672d93da8f1b40971f013560c20ca, type: 3}
   cometPrefab: {fileID: 1926805536185246042, guid: ad172975322a45447a74a349db66db3f, type: 3}
@@ -20717,7 +20725,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 3
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a6e835626b9b406468c60184cd26d8b9, type: 3}
   m_Color: {r: 0.2679245, g: 0.2679245, b: 0.2679245, a: 1}
   m_FlipX: 0
   m_FlipY: 0

@@ -100,13 +100,15 @@ public class Wave
 {
     public int waveId;
     public int[] enemySpawns;
+    public int[] enemyPrefabs;
     public int[] debrisSpawns;
     public int[] cometSpawns;
     public float timeMult;
 
-    public Wave(int[] enemySpawns, int[] debrisSpawns, int[] cometSpawns, float timeMult)
+    public Wave(int[] enemySpawns, int[] enemyPrefabs, int[] debrisSpawns, int[] cometSpawns, float timeMult)
     {
         this.enemySpawns = enemySpawns;
+        this.enemyPrefabs = enemyPrefabs;
         this.debrisSpawns = debrisSpawns;
         this.cometSpawns = cometSpawns;
         this.timeMult = timeMult;

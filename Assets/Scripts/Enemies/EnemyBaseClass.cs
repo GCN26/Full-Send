@@ -28,7 +28,8 @@ public class EnemyBaseClass : MonoBehaviour
     public EnemyState enemyState;
 
     //Movement
-    [SerializeField] private Vector3 spawnPosition, spawnOffset;
+    [SerializeField] private Vector3 spawnOffset;
+    private Vector3 spawnPosition;
     private Vector3 movePos, currentPos, prevPos;
     [SerializeField] private Vector3 followOffset;
     public Vector3 targetPos;
@@ -60,7 +61,8 @@ public class EnemyBaseClass : MonoBehaviour
     void Start()
     {
         enemyState = EnemyState.spawning;
-        transform.position = spawnPosition + spawnOffset;
+        spawnPosition = transform.position;
+        transform.position += spawnOffset;
 
         targetPos = transform.position;
 

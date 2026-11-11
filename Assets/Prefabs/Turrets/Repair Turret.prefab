@@ -27,7 +27,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 2775304579793750031}
@@ -81,7 +81,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: fd92313ab245cc4468fac2da5df70abf, type: 3}
+  m_Sprite: {fileID: 8010053985364220366, guid: 6faeff77e2f463e4daa6c37b6346de61, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -260,6 +260,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34c1d4ee3d9c4f44588ea50a0730b1f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RepairRadius
+  turretList: []
 --- !u!1001 &6213388957974830926
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -356,6 +357,14 @@ PrefabInstance:
       propertyPath: rateOfFire
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8435146993020954791, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8435146993020954791, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 1977764027977606720, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
     m_RemovedGameObjects: []
@@ -446,7 +455,15 @@ MonoBehaviour:
     Path: 
   healAmount: 10
   turretHealTargets: []
+  currentHealTarget: {fileID: 0}
   radius: {fileID: 741676315645183359}
+  animationSprites:
+  - {fileID: 8010053985364220366, guid: 6faeff77e2f463e4daa6c37b6346de61, type: 3}
+  - {fileID: 341162637904655089, guid: 6faeff77e2f463e4daa6c37b6346de61, type: 3}
+  - {fileID: 3386100262573236585, guid: 6faeff77e2f463e4daa6c37b6346de61, type: 3}
+  cannonRenderer: {fileID: 6174707610613635475}
+  frameCount: 2
+  dronePrefab: {fileID: 5188164681790786993, guid: 0580d93897df99546aa3bf01ccbc2a4a, type: 3}
 --- !u!50 &-7721836488039388396
 Rigidbody2D:
   serializedVersion: 5
