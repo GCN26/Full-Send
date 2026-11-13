@@ -27,6 +27,7 @@ public class ScrapPickup : MonoBehaviour
     }
     private void Update()
     {
+        transform.position += new Vector3(-1, 0, 0) * Time.deltaTime * moveSpeed;
         if (player != null)
         {
             if (Vector3.Distance(transform.position, player.transform.position) <= playerDist)
@@ -37,7 +38,15 @@ public class ScrapPickup : MonoBehaviour
             }
             else
             {
-                transform.position += new Vector3(-1, 0, 0) * Time.deltaTime * moveSpeed;
+                foreach(GameObject harvester in GlobalBlackboard.blackboard.harvesters)
+                {
+                    if (Vector3.Distance(transform.position, harvester.transform.position) <= playerDist*2)
+                    {
+
+                        timer += Time.deltaTime * drawSpeed;
+                        transform.position = Vector3.Lerp(transform.position, harvester.transform.position, timer);
+                    }
+                }
             }
         }
         else
@@ -51,6 +60,23 @@ public class ScrapPickup : MonoBehaviour
         if (col.CompareTag("Player"))
         {
             playerPickup();
+        }
+        if(col.CompareTag("Turret"))
+        {
+            TurretHarvester aHarvester = null;
+            try
+            {
+                aHarvester = col.GetComponent<TurretHarvester>();
+                if (aHarvester.pickupCheck())
+                {
+                    aHarvester.pickupScrap(scrapCount);
+                    Destroy(gameObject);
+                }
+            }
+            catch
+            {
+                Debug.LogWarning("Turret is not a harvester!");
+            }
         }
     }
     private void playerPickup()

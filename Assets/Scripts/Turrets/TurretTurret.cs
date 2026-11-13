@@ -22,7 +22,6 @@ public class TurretTurret : TurretBaseClass
     /// </summary>
     [SerializeField] private Sprite[] animationSprites;
     [SerializeField] private SpriteRenderer cannonRenderer;
-    private int currentFrame = 0;
     private int frameSet = 0;
     [SerializeField] private int frameSetCount;
     [SerializeField] private int frameCount;

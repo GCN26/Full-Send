@@ -34,6 +34,8 @@ public class RepairRadius : MonoBehaviour
         {
             TurretBaseClass turret = collision.GetComponent<TurretBaseClass>();
             turretList.Remove(turret);
+            parentTurret.turretHealTargets.Remove(turret);
+            if(parentTurret.currentHealTarget == turret) parentTurret.currentHealTarget = null;
         }
     }
 }

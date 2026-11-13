@@ -262,6 +262,7 @@ public class EnemyBaseClass : MonoBehaviour
         s2.direction = new Vector2(.7f, -.7f);
         ScrapBurst s3 = Instantiate(scrapObject, transform.position, Quaternion.identity);
         s3.direction = new Vector2(-.7f, -.7f);
+        blackboard.updateScrapObjects();
     }
     public virtual void OnFire()
     {

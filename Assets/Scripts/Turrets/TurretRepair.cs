@@ -15,7 +15,6 @@ public class TurretRepair : TurretBaseClass
     /// </summary>
     [SerializeField] private Sprite[] animationSprites;
     [SerializeField] private SpriteRenderer cannonRenderer;
-    private int currentFrame = 0;
     [SerializeField] private int frameCount;
     [SerializeField] private RepairDrone dronePrefab;
     void Start()

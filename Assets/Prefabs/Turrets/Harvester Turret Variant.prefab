@@ -1,0 +1,138 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &1997765872220376356
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 252574387395295049, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+      propertyPath: m_Name
+      value: Harvester Turret Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 288284427511746175, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 288284427511746175, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 288284427511746175, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 288284427511746175, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 288284427511746175, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 288284427511746175, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 288284427511746175, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 288284427511746175, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 288284427511746175, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 288284427511746175, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8435146993020954791, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8435146993020954791, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 1977764027977606720, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 252574387395295049, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1745590495135316315}
+  m_SourcePrefab: {fileID: 100100000, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+--- !u!1 &1745195883409373805 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 252574387395295049, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+  m_PrefabInstance: {fileID: 1997765872220376356}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1745590495135316315
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1745195883409373805}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63b1d075d7b9ec74fabdcbdfcbd186a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TurretHarvester
+  turretIndex: 0
+  turretTypeStr: 
+  health: 100
+  maxHealth: 100
+  targetlessDirection: {fileID: 5732652460075009534}
+  explosion: {fileID: 678978438138353196, guid: 5a277eb3e90205e4d861a900629ea717, type: 3}
+  turnSpeed: 1
+  healthBar: {fileID: 1779805758155646540}
+  allyShipSprites:
+  - {fileID: 8994528586945093371, guid: c7362613d2fb76b48807c0a269316af3, type: 3}
+  - {fileID: -5164262504308640374, guid: c7362613d2fb76b48807c0a269316af3, type: 3}
+  - {fileID: -7472183929007049139, guid: c7362613d2fb76b48807c0a269316af3, type: 3}
+  sprRender: {fileID: 7363992301315446645}
+  deathSounds:
+    Guid:
+      Data1: 1481241910
+      Data2: 1143505259
+      Data3: -1869653589
+      Data4: -1239694145
+    Path: event:/SFX_Explosion
+  fireSounds:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  targetScrap: {fileID: 0}
+  moveSpeed: 5
+--- !u!114 &1779805758155646540 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 219091511530744680, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+  m_PrefabInstance: {fileID: 1997765872220376356}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
+--- !u!224 &5732652460075009534 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 6068323919059896538, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+  m_PrefabInstance: {fileID: 1997765872220376356}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &7363992301315446645 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 9046423793152973393, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+  m_PrefabInstance: {fileID: 1997765872220376356}
+  m_PrefabAsset: {fileID: 0}

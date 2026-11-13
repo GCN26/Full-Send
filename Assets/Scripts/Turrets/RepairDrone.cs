@@ -75,7 +75,7 @@ public class RepairDrone : MonoBehaviour
             {
                 hasHealed = true;
                 repairTarget.Heal(healAmount);
-                shadowRenderer.gameObject.transform.position = repairTarget.transform.position - new Vector3(0,0.5f,0);
+                shadowRenderer.gameObject.transform.position = repairTarget.transform.position;// - new Vector3(0,0.5f,0);
                 shadowRenderer.gameObject.SetActive(true);
             }
 

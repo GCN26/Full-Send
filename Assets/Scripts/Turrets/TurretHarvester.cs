@@ -1,0 +1,167 @@
+using System.Collections;
+using UnityEngine;
+
+public class TurretHarvester : TurretBaseClass
+{
+    public GameObject targetScrap;
+    public Coroutine moveCoroutine;
+    private bool isMoving;
+    private Vector3 prevPos;
+    public float moveSpeed = 5;
+
+    public int carriedScrap = 0;
+    public int pickupNum = 0;
+
+    public readonly int maxPickupNum = 5;
+    public readonly float playerDepositDist = 2;
+    private readonly Vector3 playerDepositCoordOffset = new Vector3(-2, 0, 0);
+
+    private PlayerMovement player;
+
+    protected override void OnEnable()
+    {
+        player = GlobalBlackboard.blackboard.playerObject;
+        base.OnEnable();
+        GlobalBlackboard.blackboard.addNewHarvester(this);
+    }
+    public override void Update()
+    {
+        if(placementState != turretPlacementState.harvester) placementState = turretPlacementState.harvester;
+        base.Update();
+        if (spawned)
+        {
+            if (targetScrap != null && pickupCheck())
+            {
+                UpdateTarget();
+                moveToTarget();
+            }
+            else if (!pickupCheck())
+            {
+                moveToPlayer();
+                tryDeposit();
+            }
+            else
+            {
+                if(player.missionManager.missionActive) moveToPlayer();
+                UpdateTarget();
+            }
+        }
+        
+    }
+    public override void UpdateTarget()
+    {
+        if (targetScrap == null)
+        {
+            float shortestDistance = Mathf.Infinity;
+            GameObject nearestScrap = null;
+            foreach (GameObject scrap in GlobalBlackboard.blackboard.scrapPickups)
+            {
+                if (scrap == null) continue;
+                float distanceToScrap = Vector3.Distance(transform.position, scrap.transform.position);
+                if (distanceToScrap < shortestDistance)
+                {
+                    shortestDistance = distanceToScrap;
+                    nearestScrap = scrap;
+                }
+            }
+
+            if (nearestScrap != null && shortestDistance <= range)
+            {
+                targetScrap = nearestScrap;
+                //turnTimer = 0;
+                //currentRot = cannonPivot.transform.rotation;
+            }
+            else
+            {
+                targetScrap = null;
+            }
+        }
+    }
+    protected void moveToTarget()
+    {
+        if (targetScrap != null && !isMoving)
+        {
+            Vector3 direction = targetScrap.transform.position - this.transform.position;
+
+            //direction = new Vector3(direction.x / Mathf.Abs(direction.x), direction.y / Mathf.Abs(direction.y), 0);
+            direction.Normalize();
+            direction = new Vector3(Mathf.RoundToInt(direction.x), Mathf.RoundToInt(direction.y), 0);
+            //if (!checkForCollision(Vector2Int.zero)) direction += new Vector3(Random.Range(-1, 2), Random.Range(-1, 2), 0);
+            if (moveCoroutine == null) moveCoroutine = StartCoroutine(moveShip(direction, this.transform.position));
+        }
+    }
+    protected void moveToPlayer()
+    {
+        if (player != null && !isMoving)
+        {
+            Vector3 direction = player.transform.position + playerDepositCoordOffset - this.transform.position;
+
+            //direction = new Vector3(direction.x / Mathf.Abs(direction.x), direction.y / Mathf.Abs(direction.y), 0);
+            direction.Normalize();
+            direction = new Vector3(Mathf.RoundToInt(direction.x), Mathf.RoundToInt(direction.y), 0);
+            //if (!checkForCollision(Vector2Int.zero)) direction += new Vector3(Random.Range(-1, 2), Random.Range(-1, 2), 0);
+            if (moveCoroutine == null) moveCoroutine = StartCoroutine(moveShip(direction, this.transform.position));
+        }
+    }
+
+    IEnumerator moveShip(Vector3 moveVec, Vector3 currentPos)
+    {
+        isMoving = true;
+        prevPos = currentPos;
+        if (!checkForCollision(new Vector2Int((int)moveVec.x, (int)moveVec.y)))
+        {
+            if (!checkForCollision(new Vector2Int((int)moveVec.x, 0))) moveVec.x = 0;
+            if (!checkForCollision(new Vector2Int(0, (int)moveVec.y))) moveVec.y = 0;
+        }
+        if (moveVec.x == 0 && moveVec.y == 0) isMoving = false;
+
+        Vector3Int newMoveVec = new Vector3Int((int)moveVec.x, (int)moveVec.y, 0) + new Vector3Int((int)currentPos.x, (int)currentPos.y, 0);
+        //targetPos = newMoveVec;
+
+        while ((newMoveVec - transform.position).sqrMagnitude > Mathf.Epsilon && isMoving)
+        {
+            //AnimateEnemy(moveVec.y);
+            //Move position of ship to new position
+            transform.position = Vector3.MoveTowards(transform.position, newMoveVec, moveSpeed * Time.deltaTime);
+            //Debug.Log(newMoveVec);
+            yield return null;
+        }
+
+        if (isMoving)
+        {
+            transform.position = newMoveVec;
+            prevPos = transform.position;
+            turretPosition = new((int)transform.position.x, (int)transform.position.y);
+        }
+        else
+        {
+            transform.position = prevPos;
+            turretPosition = new((int)transform.position.x, (int)transform.position.y);
+        }
+        isMoving = false;
+        moveCoroutine = null;
+    }
+    protected override void turretDeath()
+    {
+        base.turretDeath();
+        GlobalBlackboard.blackboard.updateHarvesters();
+    }
+    public void pickupScrap(int scrapValue)
+    {
+        carriedScrap += scrapValue;
+        pickupNum++;
+    }
+    public bool pickupCheck()
+    {
+        return pickupNum < maxPickupNum;
+    }
+    public void tryDeposit()
+    {
+        if(Vector3.Distance(this.transform.position,player.transform.position) < playerDepositDist)
+        {
+            GlobalBlackboard.blackboard.getScrap(carriedScrap);
+            carriedScrap = 0;
+            pickupNum = 0;
+        }
+    }
+}

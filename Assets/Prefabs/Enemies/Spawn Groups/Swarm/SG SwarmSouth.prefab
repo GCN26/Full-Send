@@ -59,29 +59,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4246640272681921776}
     m_Modifications:
-    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
-      propertyPath: health
-      value: 15
-      objectReference: {fileID: 0}
-    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+    - target: {fileID: -3857938838221750294, guid: 81d6f17f526c31f49a2094827b729995, type: 3}
       propertyPath: moveSpeed
       value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
-      propertyPath: spawnOffset.x
-      value: -10
-      objectReference: {fileID: 0}
-    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
-      propertyPath: spawnOffset.y
-      value: -25
-      objectReference: {fileID: 0}
-    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
-      propertyPath: spawnPosition.x
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
-      propertyPath: spawnPosition.y
-      value: -5
       objectReference: {fileID: 0}
     - target: {fileID: -3857938838221750294, guid: 81d6f17f526c31f49a2094827b729995, type: 3}
       propertyPath: spawnOffset.x
@@ -143,6 +123,30 @@ PrefabInstance:
       propertyPath: m_Name
       value: Gunner Enemy
       objectReference: {fileID: 0}
+    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: health
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: moveSpeed
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: spawnOffset.x
+      value: -10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: spawnOffset.y
+      value: -25
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: spawnPosition.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: spawnPosition.y
+      value: -5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -172,25 +176,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4246640272681921776}
     m_Modifications:
-    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
-      propertyPath: health
-      value: 15
-      objectReference: {fileID: 0}
-    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+    - target: {fileID: -3857938838221750294, guid: 81d6f17f526c31f49a2094827b729995, type: 3}
       propertyPath: moveSpeed
       value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
-      propertyPath: spawnOffset.x
-      value: -10
-      objectReference: {fileID: 0}
-    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
-      propertyPath: spawnOffset.y
-      value: -25
-      objectReference: {fileID: 0}
-    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
-      propertyPath: spawnPosition.y
-      value: -6
       objectReference: {fileID: 0}
     - target: {fileID: -3857938838221750294, guid: 81d6f17f526c31f49a2094827b729995, type: 3}
       propertyPath: spawnOffset.x
@@ -248,6 +236,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: Gunner Enemy (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: health
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: moveSpeed
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: spawnOffset.x
+      value: -10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: spawnOffset.y
+      value: -25
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: spawnPosition.y
+      value: -6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -277,29 +285,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4246640272681921776}
     m_Modifications:
-    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
-      propertyPath: health
-      value: 15
-      objectReference: {fileID: 0}
-    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+    - target: {fileID: -3857938838221750294, guid: 81d6f17f526c31f49a2094827b729995, type: 3}
       propertyPath: moveSpeed
       value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
-      propertyPath: spawnOffset.x
-      value: -10
-      objectReference: {fileID: 0}
-    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
-      propertyPath: spawnOffset.y
-      value: -25
-      objectReference: {fileID: 0}
-    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
-      propertyPath: spawnPosition.x
-      value: -5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
-      propertyPath: spawnPosition.y
-      value: -7
       objectReference: {fileID: 0}
     - target: {fileID: -3857938838221750294, guid: 81d6f17f526c31f49a2094827b729995, type: 3}
       propertyPath: spawnOffset.x
@@ -360,6 +348,30 @@ PrefabInstance:
     - target: {fileID: 8433203508579933445, guid: 81d6f17f526c31f49a2094827b729995, type: 3}
       propertyPath: m_Name
       value: Gunner Enemy (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: health
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: moveSpeed
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: spawnOffset.x
+      value: -10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: spawnOffset.y
+      value: -25
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: spawnPosition.x
+      value: -5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043840910534802805, guid: 349ff586961b43243afc93022706fb89, type: 3}
+      propertyPath: spawnPosition.y
+      value: -7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

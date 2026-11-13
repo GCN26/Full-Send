@@ -20,7 +20,6 @@ public class TurretAnti : TurretBaseClass
 
     [SerializeField] private Sprite[] animationSprites;
     [SerializeField] private SpriteRenderer cannonRenderer;
-    private int currentFrame = 0;
     [SerializeField] private int frameCount;
     public override void Update()
     {

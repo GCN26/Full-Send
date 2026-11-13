@@ -35,6 +35,8 @@ public class Blackboard
     public GameObject[] enemyBullets = new GameObject[0];
     public GameObject[] debrisBullets = new GameObject[0];
     public GameObject[] antiTargets = new GameObject[0];
+    public GameObject[] scrapPickups = new GameObject[0];
+    public GameObject[] harvesters = new GameObject[0];
 
     /// <summary>
     /// Play Area Clamps give the boundary coordinates for where the player can move and place turrets.
@@ -113,11 +115,26 @@ public class Blackboard
     {
         playerScrap += scrap;
     }
+    public void updateScrapObjects()
+    {
+        scrapPickups = GameObject.FindGameObjectsWithTag("Scrap");
+        scrapPickups = scrapPickups.Where(x => x != null).ToArray();
+    }
+    public void addNewHarvester(TurretHarvester newguy)
+    {
+        updateHarvesters();
+        GameObject[] h2 = new GameObject[harvesters.Length + 1];
+        for (int i = 0; i < harvesters.Length; i++)
+        {
+            h2[i] = harvesters[i];
+        }
+        h2[h2.Length - 1] = newguy.gameObject;
+    }
+    public void updateHarvesters()
+    {
+        harvesters = harvesters.Where(x => x != null).ToArray();
+    }
     public void indexTurrets()
     {
-        for(int i = 0; i < turrets.Count; i++)
-        {
-            turrets[i].turretIndex = i;
-        }
     }
 }

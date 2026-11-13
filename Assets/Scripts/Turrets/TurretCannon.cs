@@ -17,7 +17,6 @@ public class TurretCannon : TurretBaseClass
 
     [SerializeField] private Sprite[] animationSprites;
     [SerializeField] private SpriteRenderer cannonRenderer;
-    private int currentFrame = 0;
     [SerializeField] private int frameCount;
 
     private GameObject trackBullet;

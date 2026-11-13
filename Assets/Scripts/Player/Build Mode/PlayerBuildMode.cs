@@ -26,9 +26,10 @@ public class PlayerBuildMode : MonoBehaviour
         Repair,
         Heavy,
         Shield,
-        Cannon
+        Cannon,
+        Harvest
     }
-    [System.NonSerialized] public int[] TurretCosts = { 50, 100, 150, 100, 150, 200, 120, 100, 200 };
+    [System.NonSerialized] public int[] TurretCosts = { 50, 100, 150, 100, 150, 200, 120, 100, 200, 200 };
     [SerializeField] private TurretBaseClass baseTurret;
     [SerializeField] private TurretTurret turretTurret;
     [SerializeField]  private TurretTurret rocketTurret;
@@ -38,6 +39,7 @@ public class PlayerBuildMode : MonoBehaviour
     [SerializeField] private TurretTurret heavyTurret;
     [SerializeField] private TurretTurret antiShieldTurret;
     [SerializeField] private TurretCannon cannonTurret;
+    [SerializeField] private TurretHarvester harvesterTurret;
 
     public TurretTypes currentSelection = TurretTypes.Base;
 
@@ -166,6 +168,15 @@ public class PlayerBuildMode : MonoBehaviour
                         turretTurretC = (TurretCannon)adjustTurret(turretTurretC, "Turret_Cannon", coordinates);
                         turretRef = turretTurretC;
                     }
+                    break;
+                case TurretTypes.Harvest:
+                    if (blackboard.spendScrap(TurretCosts[9]))
+                    {
+                        TurretHarvester turretTurretH = Instantiate(harvesterTurret, vec3Coords, Quaternion.identity);
+                        spendFunc(TurretCosts[9], vec3Coords);
+                        turretTurretH = (TurretHarvester)adjustTurret(turretTurretH, "Turret_Harvester", coordinates);
+                        turretRef = turretTurretH;
+                    }
                     else lowScrapFunc();
                     break;
                 default:
@@ -177,7 +188,8 @@ public class PlayerBuildMode : MonoBehaviour
 
                 blackboard.builds++;
                 blackboard.turrets.Add(turretRef);
-                blackboard.indexTurrets();
+                //blackboard.indexTurrets();
+                turretRef.turretIndex = GlobalBlackboard.shipDeck.IndexOf(currentShip);
                 //If turret is placed within range of player specified in blackboard
                 if (turretRef.turretPosition-player.currentPos == player.playerShipOffset)
                 {
@@ -250,8 +262,13 @@ public class PlayerBuildMode : MonoBehaviour
             cTurret.bulletSpeed = currentShip.bulletSpeed;
             return cTurret;
         }
+        else if(turret is TurretHarvester)
+        {
+            TurretHarvester hTurret = (TurretHarvester)turret;
+            return hTurret;
+        }
 
-        return turret;
+            return turret;
     }
     public void spawnGrid()
     {

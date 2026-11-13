@@ -14,7 +14,8 @@ public class TurretBaseClass : MonoBehaviour
     public enum turretPlacementState
     {
         stationary,
-        followPlayer
+        followPlayer,
+        harvester
     }
     [System.NonSerialized] public turretPlacementState placementState;
 
@@ -58,7 +59,7 @@ public class TurretBaseClass : MonoBehaviour
     private Vector3 spawnPos;
 
     [System.NonSerialized] public bool spawnProc = true;
-    private bool spawned = false;
+    protected bool spawned = false;
 
     public Sprite[] allyShipSprites;
     public SpriteRenderer sprRender;
@@ -66,7 +67,7 @@ public class TurretBaseClass : MonoBehaviour
     [SerializeField] private EventReference deathSounds;
     [SerializeField] protected EventReference fireSounds; //Don't use other sounds for firing apart from these!
 
-    private void OnEnable()
+    protected virtual void OnEnable()
     {
         missionManager = GameObject.FindGameObjectWithTag("MissionManager").GetComponent<MissionManager>();
         if (spawnProc)
@@ -176,7 +177,7 @@ public class TurretBaseClass : MonoBehaviour
         FMODSFXManager.instance.PlayOneShot(deathSounds, transform.position);
 
         GlobalBlackboard.blackboard.turrets.Remove(this);
-        GlobalBlackboard.blackboard.indexTurrets();
+        //GlobalBlackboard.blackboard.indexTurrets();
 
         GlobalBlackboard.shipDeck[turretIndex].dead = true;
 

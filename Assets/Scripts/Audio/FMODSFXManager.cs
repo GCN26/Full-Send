@@ -33,6 +33,7 @@ public class FMODSFXManager : MonoBehaviour
     }
     public void PlayOneShot(EventReference sound, Vector3 position)
     {
-        RuntimeManager.PlayOneShot(sound, position);
+        //Removing position for now for testing.
+        RuntimeManager.PlayOneShot(sound, new Vector3(0,-1.5f,-10));
     }
 }

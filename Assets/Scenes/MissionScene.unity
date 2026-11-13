@@ -5464,6 +5464,7 @@ GameObject:
   - component: {fileID: 519420031}
   - component: {fileID: 519420030}
   - component: {fileID: 519420033}
+  - component: {fileID: 519420034}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -5593,6 +5594,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7af92481347f88489446432ffda4da9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraShake
+--- !u!114 &519420034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86c6556701af9e04380698b89f691b6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioListener
+  nonRigidbodyVelocity: 0
+  attenuationObject: {fileID: 0}
 --- !u!1 &551357526
 GameObject:
   m_ObjectHideFlags: 0
@@ -20855,7 +20870,6 @@ GameObject:
   - component: {fileID: 2104744612}
   - component: {fileID: 2104744618}
   - component: {fileID: 2104744617}
-  - component: {fileID: 2104744619}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -21366,6 +21380,7 @@ MonoBehaviour:
   heavyTurret: {fileID: 7773997453488138184, guid: 1afa9e2f4f3ac564d829c046ebaa4bc0, type: 3}
   antiShieldTurret: {fileID: 7773997453488138184, guid: 2331599f93f33b54cb993d95ed25337c, type: 3}
   cannonTurret: {fileID: 4100996608660423323, guid: bac8fefc4e44c494382151733ae91403, type: 3}
+  harvesterTurret: {fileID: 1745590495135316315, guid: 518f82e5c57a40646b12afba1e4ee70a, type: 3}
   currentSelection: 1
   currentShip:
     shipTypeName: 
@@ -21437,20 +21452,6 @@ MonoBehaviour:
   rateOfFire: 0
   shootTimer: 0
   fireCooldown: 0
---- !u!114 &2104744619
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2104744611}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 86c6556701af9e04380698b89f691b6e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioListener
-  nonRigidbodyVelocity: 0
-  attenuationObject: {fileID: 0}
 --- !u!1 &2111815585
 GameObject:
   m_ObjectHideFlags: 0
@@ -22311,6 +22312,22 @@ PrefabInstance:
       propertyPath: playerInput
       value: 
       objectReference: {fileID: 2104744612}
+    - target: {fileID: 2268565953329829668, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2268565953329829668, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2268565953329829668, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 2268565953329829668, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -60
+      objectReference: {fileID: 0}
     - target: {fileID: 2350588327136768042, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -22325,6 +22342,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2350588327136768042, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2438193911024202350, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2451914973934036819, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
