@@ -7,6 +7,12 @@ public class GunnerEnemy : EnemyBaseClass
     public override void Update()
     {
         base.Update();
+        if (stunned)
+        {
+            stunFunc();
+            return;
+        }
+
         switch (enemyState)
         {
             case EnemyState.attack:

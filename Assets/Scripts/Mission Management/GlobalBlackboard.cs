@@ -75,7 +75,7 @@ public class GlobalBlackboard : MonoBehaviour
     public static void newDeck()
     {
         shipDeck.Clear();
-        populateBasicDeck(4, 2, 1, 1, 1,2,1);
+        populateBasicDeck(4, 2, 0, 1, 1,2,1);
     }
     public static void populateBasicDeck(int gunnerCount, int rocketCount, int grappleCount, int antiCount, int repairCount, int heavyCount, int shieldCount)
     {
@@ -147,6 +147,7 @@ public class GlobalBlackboard : MonoBehaviour
         //Honestly if the upgrade counts are being used these could be exclusively used for display
         public int hp;
         public float range;
+        public float aoeScale;
 
         public float rateOfFire;
 
@@ -199,7 +200,7 @@ public class GlobalBlackboard : MonoBehaviour
                     hasBullets = true;
                     hasRange = true;
                     hasROF = true;
-                    //Has AOE
+                    hasAOE = true;
                     break;
                 case 3:
                     shipTypeName = "Grapple";
@@ -238,6 +239,13 @@ public class GlobalBlackboard : MonoBehaviour
                     break;
                 case 9:
                     shipTypeName = "Harvester";
+                    break;
+                case 10:
+                    shipTypeName = "Stun";
+                    hasBullets = true;
+                    hasRange = true;
+                    hasROF = true;
+                    hasStun = true;
                     break;
 
                 default: break;
@@ -301,9 +309,10 @@ public class GlobalBlackboard : MonoBehaviour
             if (hasBullets) bulletDamage = Mathf.CeilToInt((float)baseTurrets[typeInt].bulletDamage * BaseTurretValues.damageUpgrades[damageUpgradeCount]);
             if (hasRange) range = baseTurrets[typeInt].range * BaseTurretValues.rangeUpgrades[rangeUpgradeCount];
             if (hasROF) rateOfFire = baseTurrets[typeInt].rateOfFire * BaseTurretValues.rofUpgrades[rofUpgradeCount];
-            if (hasAOE) range = baseTurrets[typeInt].range * BaseTurretValues.aoeUpgrades[aoeUpgradeCount];
+            if (hasAOE && typeInt != 2) aoeScale = baseTurrets[typeInt].range * BaseTurretValues.aoeUpgrades[aoeUpgradeCount];
+            else if(hasAOE && typeInt == 2) aoeScale = 5 * BaseTurretValues.aoeUpgrades[aoeUpgradeCount];
             if (hasTargetUpgrade) targetCount = baseTurrets[typeInt].targetCount + BaseTurretValues.targetCountUpgrades[targetCountUpgradeCount];
-            //if (hasStun)
+            if (hasStun) stunTimer = baseTurrets[typeInt].stunTimer * BaseTurretValues.stunUpgrades[stunUpgradeCount];
             value = baseTurrets[typeInt].cost + (healthUpgradeCount * BaseTurretValues.healthUpgradeCost) + (damageUpgradeCount * BaseTurretValues.damageUpgradeCost) + (rangeUpgradeCount * BaseTurretValues.rangeUpgradeCost) + (rofUpgradeCount * BaseTurretValues.rofUpgradeCost) + (aoeUpgradeCount * BaseTurretValues.aoeUpgradeCost) + (targetCountUpgradeCount * BaseTurretValues.targetCountUpgradeCost);
         }
     }
@@ -356,16 +365,25 @@ public class GlobalBlackboard : MonoBehaviour
             this.cost = cost;
         }
     }
+    //Turret Parameters
     public static BaseTurretValues[] baseTurrets = {
-        new(0,25,5,0.33f,7,8,0,0,50), //Base - Just to not break shit
-        new(1,25,5,4,7,8,0,0,100), //Gunner
-        new(2,50,15,0.3f,9.9f,20,0,0,150), //Rocket
-        new(3,25,10,0,0,0,1,0,100), //Grapple
-        new(4,35,15,2,10,5,1,0,150), //Anti Projectile
-        new(5,25,3.7f,0.5f,10,0,0,0,200), //Repair
-        new(6,25,7,3,7,12,0,0,120), //Heavy Gunner
-        new(7,25,7,0.33f,7,12,0,0,100), //Anti Shield
-        new(8,75,20,0.15f,7,12,0,0,200), //Cannon
-        new(9,100,100,0,0,0,1,0,200) //Harvester
+        //  #   HP      Rng/AoE RoF     BulSpe  Dmg     Trg#    Stun    BaseCost
+        new(0,  25,     5,      0.33f,  7,      8,      0,      0,      50),    //Base - Just to not break shit
+        new(1,  25,     5,      4,      7,      8,      0,      0,      100),   //Gunner
+        new(2,  50,     15,     0.3f,   9.9f,   20,     0,      0,      150),   //Rocket
+        new(3,  25,     10,     0,      0,      0,      1,      0,      100),   //Grapple
+        new(4,  35,     15,     2,      10,     5,      1,      0,      150),   //Anti Projectile
+        new(5,  25,     3.5f,   0.5f,   10,     0,      0,      0,      200),   //Repair
+        new(6,  25,     7,      3,      7,      12,     0,      0,      120),   //Heavy Gunner
+        new(7,  25,     7,      0.33f,  7,      12,     0,      0,      100),   //Anti Shield
+        new(8,  75,     20,     0.15f,  7,      12,     0,      0,      200),   //Cannon
+        new(9,  100,    100,    0,      0,      0,      1,      0,      200),   //Harvester
+        new(10, 25,     10,     3,      12,     0,      0,      1,      100)    //Stun
     };
+
+    // NOTES ABOUT BASE TURRET VALUES
+    //
+    // Parameters 
+    //
+    // For most turrets, only one of Range or AOE is used. Because rocket utilizes both range and AOE, it has the AOE value baked in as a unique variable.
 }

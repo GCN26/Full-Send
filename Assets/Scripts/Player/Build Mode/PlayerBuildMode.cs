@@ -27,19 +27,21 @@ public class PlayerBuildMode : MonoBehaviour
         Heavy,
         Shield,
         Cannon,
-        Harvest
+        Harvest,
+        Stun
     }
-    [System.NonSerialized] public int[] TurretCosts = { 50, 100, 150, 100, 150, 200, 120, 100, 200, 200 };
+    [System.NonSerialized] public int[] TurretCosts = { 50, 100, 150, 100, 150, 200, 120, 100, 200, 200, 100 };
     [SerializeField] private TurretBaseClass baseTurret;
     [SerializeField] private TurretTurret turretTurret;
-    [SerializeField]  private TurretTurret rocketTurret;
+    [SerializeField] private TurretTurret rocketTurret;
     [SerializeField] private TurretGrapple grappleTurret;
     [SerializeField] private TurretAnti antiAirTurret;
-    [SerializeField]  private TurretRepair repairTurret;
+    [SerializeField] private TurretRepair repairTurret;
     [SerializeField] private TurretTurret heavyTurret;
     [SerializeField] private TurretTurret antiShieldTurret;
     [SerializeField] private TurretCannon cannonTurret;
     [SerializeField] private TurretHarvester harvesterTurret;
+    [SerializeField] private TurretTurret stunTurret;
 
     public TurretTypes currentSelection = TurretTypes.Base;
 
@@ -168,6 +170,7 @@ public class PlayerBuildMode : MonoBehaviour
                         turretTurretC = (TurretCannon)adjustTurret(turretTurretC, "Turret_Cannon", coordinates);
                         turretRef = turretTurretC;
                     }
+                    else lowScrapFunc();
                     break;
                 case TurretTypes.Harvest:
                     if (blackboard.spendScrap(TurretCosts[9]))
@@ -176,6 +179,16 @@ public class PlayerBuildMode : MonoBehaviour
                         spendFunc(TurretCosts[9], vec3Coords);
                         turretTurretH = (TurretHarvester)adjustTurret(turretTurretH, "Turret_Harvester", coordinates);
                         turretRef = turretTurretH;
+                    }
+                    else lowScrapFunc();
+                    break;
+                case TurretTypes.Stun:
+                    if (blackboard.spendScrap(TurretCosts[10]))
+                    {
+                        TurretTurret turretTurretSt = Instantiate(stunTurret, vec3Coords, Quaternion.identity);
+                        spendFunc(TurretCosts[10], vec3Coords);
+                        turretTurretSt = (TurretTurret)adjustTurret(turretTurretSt, "Turret_Stun", coordinates);
+                        turretRef = turretTurretSt;
                     }
                     else lowScrapFunc();
                     break;
@@ -233,6 +246,8 @@ public class PlayerBuildMode : MonoBehaviour
             TurretTurret tTurret = (TurretTurret)turret;
             tTurret.bulletDamage = Mathf.CeilToInt(currentShip.bulletDamage);
             tTurret.bulletSpeed = currentShip.bulletSpeed;
+            tTurret.splashAOE = currentShip.aoeScale; //Only used for rocket but I don't think theres any real harm to setting it for others
+            tTurret.stunTime = currentShip.stunTimer;
             return tTurret;
         }
         else if(turret is TurretGrapple)
@@ -252,7 +267,7 @@ public class PlayerBuildMode : MonoBehaviour
         else if(turret is TurretRepair)
         {
             TurretRepair rTurret = (TurretRepair)turret;
-            rTurret.radius.gameObject.transform.localScale = Vector3.one * currentShip.range;
+            rTurret.radius.gameObject.transform.localScale = Vector3.one * currentShip.aoeScale;
             return rTurret;
         }
         else if (turret is TurretCannon)

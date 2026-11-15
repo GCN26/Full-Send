@@ -27,7 +27,14 @@ public class TurretHarvester : TurretBaseClass
     public override void Update()
     {
         if(placementState != turretPlacementState.harvester) placementState = turretPlacementState.harvester;
+
         base.Update();
+        if (stunned)
+        {
+            stunFunc();
+            return;
+        }
+
         if (spawned)
         {
             if (targetScrap != null && pickupCheck())
@@ -108,11 +115,11 @@ public class TurretHarvester : TurretBaseClass
     {
         isMoving = true;
         prevPos = currentPos;
-        if (!checkForCollision(new Vector2Int((int)moveVec.x, (int)moveVec.y)))
-        {
-            if (!checkForCollision(new Vector2Int((int)moveVec.x, 0))) moveVec.x = 0;
-            if (!checkForCollision(new Vector2Int(0, (int)moveVec.y))) moveVec.y = 0;
-        }
+        //if (!checkForCollision(new Vector2Int((int)moveVec.x, (int)moveVec.y)))
+        //{
+        //    if (!checkForCollision(new Vector2Int((int)moveVec.x, 0))) moveVec.x = 0;
+        //    if (!checkForCollision(new Vector2Int(0, (int)moveVec.y))) moveVec.y = 0;
+        //}
         if (moveVec.x == 0 && moveVec.y == 0) isMoving = false;
 
         Vector3Int newMoveVec = new Vector3Int((int)moveVec.x, (int)moveVec.y, 0) + new Vector3Int((int)currentPos.x, (int)currentPos.y, 0);
@@ -120,10 +127,13 @@ public class TurretHarvester : TurretBaseClass
 
         while ((newMoveVec - transform.position).sqrMagnitude > Mathf.Epsilon && isMoving)
         {
-            //AnimateEnemy(moveVec.y);
-            //Move position of ship to new position
-            transform.position = Vector3.MoveTowards(transform.position, newMoveVec, moveSpeed * Time.deltaTime);
-            //Debug.Log(newMoveVec);
+            if (!stunned)
+            {
+                //AnimateEnemy(moveVec.y);
+                //Move position of ship to new position
+                transform.position = Vector3.MoveTowards(transform.position, newMoveVec, moveSpeed * Time.deltaTime);
+                //Debug.Log(newMoveVec);
+            }
             yield return null;
         }
 

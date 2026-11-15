@@ -36,7 +36,12 @@ public class EnemyBaseClass : MonoBehaviour
     private bool enemyMoving;
     [SerializeField] private float moveSpeed = 1;
     private float tempMoveSpeed;
-    
+
+    public bool canMove = true;
+
+    public bool stunned = false;
+    public float stunTime = 0;
+
     public Coroutine moveCoroutine = null;
 
     [SerializeField] [Range(0, 100)] private int health;
@@ -80,6 +85,11 @@ public class EnemyBaseClass : MonoBehaviour
 
     public virtual void Update()
     {
+
+        if (health <= 0)
+        {
+            enemyDeath();
+        }
         switch (enemyState)
         {
             case EnemyState.attack:
@@ -101,11 +111,6 @@ public class EnemyBaseClass : MonoBehaviour
                     break;
             case EnemyState.fleeRight:
                 break;
-        }
-
-        if(health <= 0)
-        {
-            enemyDeath();
         }
     }
 
@@ -171,14 +176,15 @@ public class EnemyBaseClass : MonoBehaviour
 
         while ((newMoveVec - transform.position).sqrMagnitude > Mathf.Epsilon && enemyMoving)
         {
-            AnimateEnemy(moveVec.y);
-            //Move position of ship to new position
-            transform.position = Vector3.MoveTowards(transform.position, newMoveVec, moveSpeed * Time.deltaTime);
+            if (!stunned)
+            {
+                AnimateEnemy(moveVec.y);
+                //Move position of ship to new position
+                transform.position = Vector3.MoveTowards(transform.position, newMoveVec, moveSpeed * Time.deltaTime);
                 //Debug.Log(newMoveVec);
-                yield return null;
+            }
+            yield return null;
         }
-
-
 
         if (enemyMoving)
         {
@@ -291,7 +297,11 @@ public class EnemyBaseClass : MonoBehaviour
             if (bullet.team == BulletScript.bulletTeam.Ally || bullet.team == BulletScript.bulletTeam.Player)
             {
                 if(bullet.hitFunc != null) bullet.hitFunc();
-
+                if (bullet.stunBullet)
+                {
+                    Debug.Log("Stunned");
+                    GetStunned(bullet.stunTime);
+                }
                 if (shield <= 0)
                 {
                     if (!bullet.shieldBullet)
@@ -328,6 +338,24 @@ public class EnemyBaseClass : MonoBehaviour
     public void TakeShieldDamage(int damage)
     {
         shield -= damage;
+    }
+    public void GetStunned(float timeAmt)
+    {
+        shootTimer = 0;
+        stunTime = timeAmt;
+        if (stunTime > 0) stunned = true;
+    }
+    public virtual void stunFunc()
+    {
+        if (stunTime > 0)
+        {
+            stunTime -= Time.deltaTime;
+            return;
+        }
+        else
+        {
+            stunned = false;
+        }
     }
     public void AnimateEnemy(float yVec)
     {

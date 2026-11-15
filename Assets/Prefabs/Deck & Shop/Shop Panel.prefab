@@ -771,6 +771,7 @@ MonoBehaviour:
     dead: 0
     hp: 0
     range: 0
+    aoeScale: 0
     rateOfFire: 0
     bulletSpeed: 0
     bulletDamage: 0
@@ -801,10 +802,10 @@ MonoBehaviour:
     pivotOffset: {x: 0, y: 0}
     dimensions: {x: 18, y: 25}
     zAngle: 180
-  - cannonSprite: {fileID: 21300000, guid: 3cc502d24bd7300478c92e9b78ac8667, type: 3}
-    pivotOffset: {x: 0, y: 3.8}
-    dimensions: {x: 64, y: 64}
-    zAngle: 0
+  - cannonSprite: {fileID: -3112837794492524181, guid: e9696e99362a8b44dabe53efe5da31ea, type: 3}
+    pivotOffset: {x: 0, y: 0}
+    dimensions: {x: 32, y: 32}
+    zAngle: 90
   - cannonSprite: {fileID: 21300000, guid: 6a73f92e0990f45409b87161914fe382, type: 3}
     pivotOffset: {x: 0, y: 3.8}
     dimensions: {x: 64, y: 64}
@@ -813,9 +814,9 @@ MonoBehaviour:
     pivotOffset: {x: 0, y: 0}
     dimensions: {x: 12, y: 27}
     zAngle: 0
-  - cannonSprite: {fileID: 21300000, guid: fd92313ab245cc4468fac2da5df70abf, type: 3}
-    pivotOffset: {x: 0, y: 3.8}
-    dimensions: {x: 64, y: 64}
+  - cannonSprite: {fileID: 8010053985364220366, guid: 6faeff77e2f463e4daa6c37b6346de61, type: 3}
+    pivotOffset: {x: 0, y: 0}
+    dimensions: {x: 16, y: 16}
     zAngle: 0
   - cannonSprite: {fileID: 7060382304381613216, guid: 15ec7964adda5284f911350e6db41e75, type: 3}
     pivotOffset: {x: 0, y: 0}
@@ -824,6 +825,10 @@ MonoBehaviour:
   - cannonSprite: {fileID: 7060382304381613216, guid: 15ec7964adda5284f911350e6db41e75, type: 3}
     pivotOffset: {x: 0, y: 0}
     dimensions: {x: 24, y: 25}
+    zAngle: 180
+  - cannonSprite: {fileID: -2267162474680376750, guid: 2a371278e0759244aaf5ced61d7b328b, type: 3}
+    pivotOffset: {x: 0, y: 0}
+    dimensions: {x: 16, y: 29}
     zAngle: 180
   - cannonSprite: {fileID: 7060382304381613216, guid: 15ec7964adda5284f911350e6db41e75, type: 3}
     pivotOffset: {x: 0, y: 0}
@@ -1629,9 +1634,29 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 367760664409356764, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 367760664409356764, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 367760664409356764, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 367760664409356764, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 475814864794447042, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_text
       value: Buy Repair $200
+      objectReference: {fileID: 0}
+    - target: {fileID: 652552799834005400, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_text
+      value: Buy Stun $100
       objectReference: {fileID: 0}
     - target: {fileID: 788093698998387169, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
@@ -1903,11 +1928,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3797173616131664716, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3797173616131664716, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3797173616131664716, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1915,11 +1940,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3797173616131664716, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 250
       objectReference: {fileID: 0}
     - target: {fileID: 3797173616131664716, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -360
       objectReference: {fileID: 0}
     - target: {fileID: 3970450615407963848, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_AnchorMax.y
@@ -2011,6 +2036,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5127829123727742716, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5129080628399288629, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5507960626266504167, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}

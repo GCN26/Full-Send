@@ -55,6 +55,9 @@ public class TurretBaseClass : MonoBehaviour
     private bool tookDamage;
     private int currentHP;
 
+    [SerializeField] protected bool stunned;
+    public float stunTime = 0;
+
     private Vector3 spawnOffset = new(25,0,0);
     private Vector3 spawnPos;
 
@@ -81,6 +84,8 @@ public class TurretBaseClass : MonoBehaviour
     }
     public virtual void Update()
     {
+        //Most update stuff in the base class relates to either enemy spawning, player ship placement, and health.
+        //Specific functions for turret types should be done in their own child class as opposed to here.
         if (spawnProc)
         {
             if (turretPosition != new Vector2(transform.position.x, transform.position.y) && !spawned)
@@ -128,8 +133,28 @@ public class TurretBaseClass : MonoBehaviour
         {
             turretDeath();
         }
+        // Running stunFunc in the base update script will not impact any overriding functions.
+        // Because of this and to prevent any issues related to a separate function taking the role of update,
+        // stunning will be included in every update function of the child classes.
+        //if (stunned)
+        //{
+        //    stunFunc();
+        //}
+    }
+    public virtual void stunFunc()
+    {
+        if(stunTime > 0)
+        {
+            stunTime -= Time.deltaTime;
+            return;
+        }
+        else
+        {
+            stunned = false;
+        }
     }
 
+    // Functions related to incoming attacks
     public void TakeDamage(int damage)
     {
         tookDamage = true;
@@ -148,6 +173,12 @@ public class TurretBaseClass : MonoBehaviour
         health += amount;
         health = Mathf.Min(health, maxHealth);
     }
+    public void GetStunned(float timeAmt)
+    {
+        shootTimer = 0;
+        stunTime += timeAmt;
+        if (stunTime > 0) stunned = true;
+    }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -157,9 +188,16 @@ public class TurretBaseClass : MonoBehaviour
 
             if (bullet.team == BulletScript.bulletTeam.Enemy)
             {
-                TakeDamage(bullet.damage);
+                if (!bullet.stunBullet)
+                {
+                    TakeDamage(bullet.damage);
+                }
+                else
+                {
+                    Debug.Log("A");
+                    GetStunned(1);
+                }
                 if (bullet.hitFunc != null) bullet.hitFunc();
-
                 Destroy(bullet.gameObject);
             }
         }
@@ -168,7 +206,6 @@ public class TurretBaseClass : MonoBehaviour
             TakeDamage(maxHealth/2);
         }
     }
-    //Function will execute when turret's health is below or at zero.
     protected virtual void turretDeath()
     {
         SplashDamage kaboom = Instantiate(explosion, transform.position, transform.rotation);
@@ -186,21 +223,7 @@ public class TurretBaseClass : MonoBehaviour
         return;
     }
 
-    //REPLACE WHEN WORKING ON AI
-    IEnumerator LerpShipToPos(float duration)
-    {
-        float timer = 0;
-        Vector3 start = this.transform.position;
-        Vector3 end = new Vector3(turretPosition.x, turretPosition.y, 0);
-
-        while (timer < duration)
-        {
-            transform.position = Vector3.Lerp(start, end, timer / duration);
-            timer += Time.deltaTime;
-            yield return null;
-        }
-        transform.position = end;
-    }
+    //Functions related to attacking
     protected virtual void OnFire()
     {
         if(!fireSounds.IsNull) FMODSFXManager.instance.PlayOneShot(fireSounds, transform.position);
@@ -234,6 +257,7 @@ public class TurretBaseClass : MonoBehaviour
             }
         }
     }
+    //Functions related to movement
     public bool checkForCollision(Vector2Int direction)
     {
         Vector2 dir = direction + new Vector2Int(turretPosition.x,turretPosition.y);
@@ -243,6 +267,20 @@ public class TurretBaseClass : MonoBehaviour
             return false;
         }
         return true;
+    }
+    IEnumerator LerpShipToPos(float duration)
+    {
+        float timer = 0;
+        Vector3 start = this.transform.position;
+        Vector3 end = new Vector3(turretPosition.x, turretPosition.y, 0);
+
+        while (timer < duration)
+        {
+            transform.position = Vector3.Lerp(start, end, timer / duration);
+            timer += Time.deltaTime;
+            yield return null;
+        }
+        transform.position = end;
     }
     private void OnMouseOver()
     {

@@ -143,6 +143,7 @@ public class TurretMenu : MonoBehaviour
         }
         updateAllButtons();
     }
+    //NEEDS TO BE UPDATED FOR POTENTIAL FUTURE LOCALIZATIONS
     public string returnData(GlobalBlackboard.ShipCard ship)
     {
         if (shop != null && shop.shipRef != ship) shop.enableRelevantButtons(ship);
@@ -153,6 +154,7 @@ public class TurretMenu : MonoBehaviour
         rString += "HP: " + ship.hp + "\n";
         rString += "Damage: " + ship.bulletDamage + "\n";
         rString += "Range: " + ship.range + "\n";
+        rString += "AOE: " + ship.aoeScale + "\n";
         rString += "ROF: " + ship.rateOfFire + "\n";
         rString += "Target Count: " + ship.targetCount + "\n";
         rString += "Stun Timer: " + ship.stunTimer + "\n";

@@ -49,7 +49,7 @@ public class PlayerAttackMode : MonoBehaviour
 
     void Update()
     {
-        //UpdateTarget();
+        UpdateTarget();
 
         if (target != null)
         {
@@ -76,6 +76,7 @@ public class PlayerAttackMode : MonoBehaviour
             EnemyBaseClass nearestEnemy = null;
             foreach (EnemyBaseClass enemy in GlobalBlackboard.blackboard.enemies)
             {
+                if (enemy == null) continue;
                 float distanceToEnemy = Vector3.Distance(transform.position, enemy.transform.position);
                 if (distanceToEnemy < shortestDistance)
                 {
@@ -99,7 +100,7 @@ public class PlayerAttackMode : MonoBehaviour
     public void getFireDir(Vector3 targetPos)
     {
         turnTimer += Time.deltaTime;
-        var heading = targetPos - cannonPivot.transform.position;
+        var heading = targetPos - this.transform.position;
         direction = heading / heading.magnitude;
         float angle;
         if (heading.x != 0) angle = Vector3.Angle(direction, Vector3.up) * -(heading.x / Mathf.Abs(heading.x));
@@ -107,7 +108,8 @@ public class PlayerAttackMode : MonoBehaviour
         else angle = Vector3.Angle(direction, Vector3.right);
         Quaternion newRot = Quaternion.Euler(0, 0, angle);
         if (target == null) currentRot = cannonPivot.transform.rotation;
-        cannonPivot.transform.rotation = Quaternion.Lerp(currentRot, newRot, turnTimer);
+        //cannonPivot.transform.rotation = Quaternion.Lerp(currentRot, newRot, turnTimer);
+        cannonPivot.transform.rotation = newRot;
     }
     public void OnFire()
     {

@@ -129,6 +129,7 @@ public class Blackboard
             h2[i] = harvesters[i];
         }
         h2[h2.Length - 1] = newguy.gameObject;
+        harvesters = h2;
     }
     public void updateHarvesters()
     {

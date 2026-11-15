@@ -23,6 +23,12 @@ public class TurretGrapple : TurretBaseClass
     public override void Update()
     {
         base.Update();
+        if (stunned)
+        {
+            stunFunc();
+            return;
+        }
+
         UpdateTarget();
 
         if (target != null)
@@ -47,6 +53,7 @@ public class TurretGrapple : TurretBaseClass
     {
         if (target != null && pullCoroutine == null)
         {
+            Debug.Log(target.name);
             pullCoroutine = StartCoroutine(pullEnemyEnumerator());
         }
     }
@@ -66,6 +73,7 @@ public class TurretGrapple : TurretBaseClass
 
         if (nearestEnemy != null && shortestDistance <= range)
         {
+            if (target != null) { target.canMove = true; }
             target = nearestEnemy;
             targetRB = target.GetComponent<Rigidbody2D>();
         }
@@ -79,11 +87,17 @@ public class TurretGrapple : TurretBaseClass
         pullingEnemy = true;
         while (target != null && (transform.position-target.transform.position).sqrMagnitude > 1 && pullingEnemy)
         {
+            target.canMove = false;
             //Move position of ship to new position
             target.transform.position = Vector3.MoveTowards(target.transform.position, transform.position, pullSpeed * Time.deltaTime);
             yield return null;
         }
         pullingEnemy = false;
         pullCoroutine = null;
+    }
+    protected override void turretDeath()
+    {
+        base.turretDeath();
+        target.canMove = true;
     }
 }

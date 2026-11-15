@@ -40,11 +40,14 @@ public class ScrapPickup : MonoBehaviour
             {
                 foreach(GameObject harvester in GlobalBlackboard.blackboard.harvesters)
                 {
-                    if (Vector3.Distance(transform.position, harvester.transform.position) <= playerDist*2)
+                    if (Vector3.Distance(transform.position, harvester.transform.position) <= playerDist)
                     {
-
-                        timer += Time.deltaTime * drawSpeed;
-                        transform.position = Vector3.Lerp(transform.position, harvester.transform.position, timer);
+                        TurretHarvester h = harvester.GetComponent<TurretHarvester>();
+                        if (h.pickupCheck())
+                        {
+                            timer += Time.deltaTime * drawSpeed;
+                            transform.position = Vector3.Lerp(transform.position, harvester.transform.position, timer);
+                        }
                     }
                 }
             }

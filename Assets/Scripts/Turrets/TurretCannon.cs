@@ -29,6 +29,13 @@ public class TurretCannon : TurretBaseClass
     public override void Update()
     {
         base.Update();
+        if (cannonRenderer != null) animateCannon(shootTimer * rateOfFire, frameCount);
+        if (stunned)
+        {
+            stunFunc();
+            return;
+        }
+
         UpdateTarget();
 
         if (target != null)
@@ -48,7 +55,6 @@ public class TurretCannon : TurretBaseClass
             shootTimer = 0 - fireCooldown;
             OnFire();
         }
-        if (cannonRenderer != null) animateCannon(shootTimer * rateOfFire, frameCount);
 
         if (beam != null)
         {

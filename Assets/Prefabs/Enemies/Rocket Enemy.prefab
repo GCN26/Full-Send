@@ -475,16 +475,16 @@ MonoBehaviour:
   - {fileID: -619559559791049791, guid: f9cbea84c495ec048a6bd6a8571783ba, type: 3}
   - {fileID: 5990478150088534016, guid: f9cbea84c495ec048a6bd6a8571783ba, type: 3}
   enemySpritesWS:
-  - {fileID: 8724801886306647225, guid: 387145d43ccbf1841bcba1d80fa0cc48, type: 3}
-  - {fileID: -6548077079477541308, guid: 387145d43ccbf1841bcba1d80fa0cc48, type: 3}
-  - {fileID: -4253459868025695205, guid: 387145d43ccbf1841bcba1d80fa0cc48, type: 3}
+  - {fileID: -3887095724153989800, guid: 49253a1583296fb4697411a4ae34ee3e, type: 3}
+  - {fileID: 7334789598014966719, guid: 49253a1583296fb4697411a4ae34ee3e, type: 3}
+  - {fileID: 7808005372527927318, guid: 49253a1583296fb4697411a4ae34ee3e, type: 3}
   explosion: {fileID: 678978438138353196, guid: 5a277eb3e90205e4d861a900629ea717, type: 3}
   enemyState: 0
-  spawnPosition: {x: 0, y: 0, z: 0}
   spawnOffset: {x: 0, y: 0, z: 0}
   followOffset: {x: 0, y: 0, z: 0}
   targetPos: {x: 0, y: 0, z: 0}
   moveSpeed: 3
+  canMove: 1
   health: 20
   shield: 0
   bullet: {fileID: 1720223694977178309, guid: 7459866f5c23bd5498e069d0b007fb7b, type: 3}

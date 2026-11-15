@@ -3348,7 +3348,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0e9265bad8c63f48bbf4164ac62e1fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FMODMusicManager
-  musicVol: 0.35
+  musicVol: 0.45
   enemyCount: 0
   eventEmitter: {fileID: 1514412662}
 --- !u!1 &1529317395

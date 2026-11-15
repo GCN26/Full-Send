@@ -25,6 +25,13 @@ public class TurretRepair : TurretBaseClass
     public override void Update()
     {
         base.Update();
+        if (cannonRenderer != null) animateCannon(shootTimer * rateOfFire, frameCount);
+        if (stunned)
+        {
+            stunFunc();
+            return;
+        }
+
         if (turretHealTargets.Count > 0)
         {
             currentHealTarget = turretHealTargets[0];
@@ -50,7 +57,6 @@ public class TurretRepair : TurretBaseClass
             shootTimer = 0;
             OnFire();
         }
-        if (cannonRenderer != null) animateCannon(shootTimer * rateOfFire, frameCount);
     }
 
     protected override void OnFire()

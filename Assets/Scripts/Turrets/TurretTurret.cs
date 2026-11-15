@@ -15,6 +15,7 @@ public class TurretTurret : TurretBaseClass
     [System.NonSerialized] public float bulletSpeed;
     [System.NonSerialized] public int bulletDamage;
     [SerializeField] private bool shieldBullet;
+    [SerializeField] private bool stunBullet;
 
     /// <summary>
     /// Sprite 0 is used when turret is idle.
@@ -26,9 +27,18 @@ public class TurretTurret : TurretBaseClass
     [SerializeField] private int frameSetCount;
     [SerializeField] private int frameCount;
 
+    [System.NonSerialized] public float splashAOE = 5;
+
     public override void Update()
     {
         base.Update();
+        if (cannonRenderer != null) animateCannon(shootTimer * rateOfFire, frameCount);
+        if (stunned)
+        {
+            stunFunc();
+            return;
+        }
+
         UpdateTarget();
         
         if (target != null)
@@ -50,7 +60,6 @@ public class TurretTurret : TurretBaseClass
             frameSet++;
         }
         if (frameSet >= frameSetCount) frameSet = 0;
-        if (cannonRenderer != null) animateCannon(shootTimer* rateOfFire, frameCount);
     }
     public void getFireDir(Vector3 targetPos)
     {
@@ -92,13 +101,13 @@ public class TurretTurret : TurretBaseClass
         GlobalBlackboard.blackboard.checkForAllyBullets();
 
         BulletScript shotBullet = bulletGO.GetComponent<BulletScript>();
-        shotBullet.shootBullet(BulletScript.bulletTeam.Player, bulletDamage, direction, bulletSpeed, shieldBullet);
+        shotBullet.shootBullet(BulletScript.bulletTeam.Player, bulletDamage, direction, bulletSpeed, shieldBullet, stunBullet: this.stunBullet, stunTime: this.stunTime);
+
         if(turretTypeStr == "Turret_Rocket")
         {
             RocketAOE bulletAOE = shotBullet.GetComponent<RocketAOE>();
             bulletAOE.bulletScript = shotBullet;
-            //ALLOW UPGRADING
-            bulletAOE.sizeAOE = 5;
+            bulletAOE.sizeAOE = splashAOE;
             shotBullet.damage = 1;
             bulletAOE.damage = bulletDamage;
         }

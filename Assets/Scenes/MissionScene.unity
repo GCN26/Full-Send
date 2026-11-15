@@ -271,7 +271,7 @@ Transform:
   m_GameObject: {fileID: 19194249}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.14, z: 0}
+  m_LocalPosition: {x: 0, y: -0.15, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -16472,6 +16472,7 @@ MonoBehaviour:
   - {fileID: -5307685887203828148, guid: fe978b4b8a47afb44a2e646541204639, type: 3}
   - {fileID: 4983672872725621963, guid: 2fd306c3d095d5e448530f536be03db5, type: 3}
   - {fileID: 8219985073794414513, guid: 21f5252c1fffb2a4fa1588f9d2d99f9f, type: 3}
+  - {fileID: 2597876401943915486, guid: e54e546e1587f3645b1458b5978cc626, type: 3}
   debrisPrefab: {fileID: 1926805536185246042, guid: c5d672d93da8f1b40971f013560c20ca, type: 3}
   cometPrefab: {fileID: 1926805536185246042, guid: ad172975322a45447a74a349db66db3f, type: 3}
   playerScrapDisplay: {fileID: 1195519010}
@@ -16501,6 +16502,7 @@ MonoBehaviour:
     dead: 0
     hp: 0
     range: 0
+    aoeScale: 0
     rateOfFire: 0
     bulletSpeed: 0
     bulletDamage: 0
@@ -17815,14 +17817,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1861286827}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.036, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_LocalRotation: {x: 0, y: 0, z: 1, w: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 19194250}
   m_Father: {fileID: 968977199}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 180}
 --- !u!212 &1861286829
 SpriteRenderer:
   serializedVersion: 2
@@ -17872,7 +17874,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 9825271088101644a908334e1e00db18, type: 3}
+  m_Sprite: {fileID: 7060382304381613216, guid: 15ec7964adda5284f911350e6db41e75, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -21381,6 +21383,7 @@ MonoBehaviour:
   antiShieldTurret: {fileID: 7773997453488138184, guid: 2331599f93f33b54cb993d95ed25337c, type: 3}
   cannonTurret: {fileID: 4100996608660423323, guid: bac8fefc4e44c494382151733ae91403, type: 3}
   harvesterTurret: {fileID: 1745590495135316315, guid: 518f82e5c57a40646b12afba1e4ee70a, type: 3}
+  stunTurret: {fileID: 7773997453488138184, guid: 92dd2df13adfe374ca30daa536466091, type: 3}
   currentSelection: 1
   currentShip:
     shipTypeName: 
@@ -21390,6 +21393,7 @@ MonoBehaviour:
     dead: 0
     hp: 0
     range: 0
+    aoeScale: 0
     rateOfFire: 0
     bulletSpeed: 0
     bulletDamage: 0
@@ -21446,10 +21450,10 @@ MonoBehaviour:
   bullet: {fileID: 1720223694977178309, guid: 6fea5235ae654704c98778013ef92727, type: 3}
   bulletSpeed: 10
   bulletDamage: 3
-  range: 0
+  range: 10
   target: {fileID: 0}
   targetlessDirection: {fileID: 298778330}
-  rateOfFire: 0
+  rateOfFire: 3
   shootTimer: 0
   fireCooldown: 0
 --- !u!1 &2111815585
@@ -22180,6 +22184,22 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 367760664409356764, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 367760664409356764, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 367760664409356764, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 367760664409356764, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -60
+      objectReference: {fileID: 0}
     - target: {fileID: 475814864794447042, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 1
@@ -22649,6 +22669,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7971949857939270879, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7993484469510806383, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
