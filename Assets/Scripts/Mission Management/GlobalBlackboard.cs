@@ -13,6 +13,7 @@ public class GlobalBlackboard : MonoBehaviour
     public static int money = 5000;
     public static int savedId = 0;
     public static List<bool> savedActiveStates = new();
+    public static int lastFaction =0;
 
     public static List<ShipCard> shipDeck = new();
 

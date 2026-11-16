@@ -254,6 +254,8 @@ MonoBehaviour:
   explosion: {fileID: 678978438138353196, guid: 5a277eb3e90205e4d861a900629ea717, type: 3}
   turnSpeed: 0.5
   healthBar: {fileID: 5218551014132629395}
+  stunned: 0
+  stunTime: 0
   allyShipSprites:
   - {fileID: 8994528586945093371, guid: c7362613d2fb76b48807c0a269316af3, type: 3}
   - {fileID: -5164262504308640374, guid: c7362613d2fb76b48807c0a269316af3, type: 3}
@@ -287,7 +289,7 @@ MonoBehaviour:
   - {fileID: 963448577119259432, guid: 2a371278e0759244aaf5ced61d7b328b, type: 3}
   - {fileID: -9193608695475203803, guid: 2a371278e0759244aaf5ced61d7b328b, type: 3}
   cannonRenderer: {fileID: 2436842830777121425}
-  frameCount: 9
+  frameCount: 7
   beamPrefab: {fileID: 2773367367291396023, guid: bd3a06a3d411573409bcf4a91897395d, type: 3}
 --- !u!1 &6417257000120898722 stripped
 GameObject:

@@ -13,7 +13,7 @@ public class TurretHarvester : TurretBaseClass
     public int pickupNum = 0;
 
     public readonly int maxPickupNum = 5;
-    public readonly float playerDepositDist = 2;
+    public readonly float playerDepositDist = 3;
     private readonly Vector3 playerDepositCoordOffset = new Vector3(-2, 0, 0);
 
     private PlayerMovement player;
@@ -57,6 +57,7 @@ public class TurretHarvester : TurretBaseClass
     }
     public override void UpdateTarget()
     {
+        //Fix targeting to be unique per turret
         if (targetScrap == null)
         {
             float shortestDistance = Mathf.Infinity;

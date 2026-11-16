@@ -16522,6 +16522,11 @@ MonoBehaviour:
     hasAOE: 0
     hasTargetUpgrade: 0
     hasStun: 0
+  planets:
+  - {fileID: 21300000, guid: 72b74743cfecab449b42645b674f5f4a, type: 3}
+  - {fileID: 21300000, guid: 4fbdeda351152dd4c9e81c793b4373ff, type: 3}
+  - {fileID: 21300000, guid: fefe963cc71dac24f8d8e62528c87ced, type: 3}
+  - {fileID: 21300000, guid: 6a2b6b65f8e16d84084ec80575aa7c21, type: 3}
 --- !u!4 &1723668236
 Transform:
   m_ObjectHideFlags: 0

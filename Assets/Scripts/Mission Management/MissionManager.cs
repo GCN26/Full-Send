@@ -79,6 +79,9 @@ public class MissionManager : MonoBehaviour
 
     public List<GlobalBlackboard.ShipCard> shipCards;
     public GlobalBlackboard.ShipCard selectedShipCard;
+
+    public Sprite[] planets;
+
     void Start()
     {
         blackboard = GlobalBlackboard.blackboard;
@@ -89,15 +92,20 @@ public class MissionManager : MonoBehaviour
         switch (currentMission.faction) {
             case 0: //AirTillery
                 enemySpawns = enemySpawnsAT;
+                planetEnd.planetSprite.sprite = planets[1];
                 break;
             case 1: //Swarm
                 enemySpawns = enemySpawnsS;
+                planetEnd.planetSprite.sprite = planets[2];
                 break;
             case 2: //Watt Supply
                 enemySpawns = enemySpawnsWS;
+                planetEnd.planetSprite.sprite = planets[3];
                 break;
             default: break;
         }
+
+        if(GlobalBlackboard.lastFaction != 0) planetStart.planetSprite.sprite = planets[GlobalBlackboard.lastFaction+1];
 
 
         shipCards = GlobalBlackboard.shipDeck;
@@ -138,7 +146,7 @@ public class MissionManager : MonoBehaviour
         {
             //Safe Area
             Debug.Log("SafeArea");
-            currentWave = MissionLoader.wav.waves[4];
+            currentWave = MissionLoader.wav.waves[6];
             openSafeAreaMenu();
         }
         waveIndex++;
@@ -152,7 +160,7 @@ public class MissionManager : MonoBehaviour
 
 
         waveProgInt = (int)(waveProgress * 100);
-        progress = ((waveIndex / totalWaves)*100) + waveProgInt;
+        progress = Mathf.RoundToInt(((float)waveIndex / (float)totalWaves+1)*100 + ((float)waveProgress/100));
         if (waveIndex == 1)
         {
             planetProgress = Mathf.Min(50, waveProgress*100);
@@ -172,6 +180,7 @@ public class MissionManager : MonoBehaviour
                 if(waveIndex != totalWaves) nextWaveButton.SetActive(true);
                 else
                 {
+                    GlobalBlackboard.lastFaction = currentMission.faction;
                     stopMission("Delivery Successful");
                 }
                     Debug.Log("Wave Ended");
