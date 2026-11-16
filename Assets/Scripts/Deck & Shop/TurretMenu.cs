@@ -19,6 +19,9 @@ public class TurretMenu : MonoBehaviour
     public TextMeshProUGUI pageIndicator;
 
     public List<TurretMenuButton> buttons;
+    public TurretMenuButton buttonPrefab;
+    public RectTransform buttonParent;
+
     public Button next, prev;
 
     public List<GlobalBlackboard.ShipCard> shipCards;
@@ -28,9 +31,11 @@ public class TurretMenu : MonoBehaviour
     public GameObject thisMenu;
 
     public ShopHandler shop;
+    private int currentListIndex;
 
     private void OnEnable()
     {
+        getAllTurrets();
         try{
             playerBuild = FindFirstObjectByType<PlayerBuildMode>();
         }
@@ -40,9 +45,6 @@ public class TurretMenu : MonoBehaviour
             playerInput = FindFirstObjectByType<PlayerMovement>();
         }
         catch { }
-        pageCount = (GlobalBlackboard.shipDeck.Count-1) / itemsPerPage;
-
-        setPageCount();
         try
         {
             shop = FindFirstObjectByType<ShopHandler>();
@@ -52,36 +54,6 @@ public class TurretMenu : MonoBehaviour
     private void Update()
     {
         shipCards = GlobalBlackboard.shipDeck;
-    }
-
-    public void nextPage()
-    {
-        if (page < pageCount)
-        {
-            page++;
-            foreach (TurretMenuButton button in buttons)
-            {
-                button.setPage(page);
-            }
-            setPageCount();
-
-        }
-    }
-    public void prevPage()
-    {
-        if (page > 0)
-        {
-            page--;
-            foreach (TurretMenuButton button in buttons)
-            {
-                button.setPage(page);
-            }
-            setPageCount();
-        }
-    }
-    public void setPageCount()
-    {
-        pageIndicator.text = "Page " + (page+1) + "/" + (pageCount+1);
     }
     public void upgradeShip(int upgradeIndex)
     {
@@ -119,8 +91,10 @@ public class TurretMenu : MonoBehaviour
             
             GlobalBlackboard.money += GlobalBlackboard.shipDeck[selectedId].value; //Temp?
             GlobalBlackboard.removeFromDeck(selectedId);
+            Destroy(buttons[selectedId].gameObject);
+            buttons.RemoveAt(selectedId);
 
-            if(selectedId == GlobalBlackboard.shipDeck.Count)
+            if (selectedId == GlobalBlackboard.shipDeck.Count)
             {
                 selectedId--;
             }
@@ -129,15 +103,6 @@ public class TurretMenu : MonoBehaviour
             else turretStats.text = "";
 
             Debug.Log(GlobalBlackboard.shipDeck.Count - 1);
-            pageCount = (GlobalBlackboard.shipDeck.Count - 1) / itemsPerPage;
-            if (pageCount < page)
-            {
-                page = pageCount;
-                foreach (TurretMenuButton button in buttons)
-                {
-                    button.setPage(page);
-                }
-            }
 
             
         }
@@ -176,11 +141,28 @@ public class TurretMenu : MonoBehaviour
             button.updateButton();
         }
     }
+    public TurretMenuButton addNewButton()
+    {
+        TurretMenuButton newButton = Instantiate(buttonPrefab, parent: buttonParent);
+        newButton.slotId = currentListIndex;
+        currentListIndex++;
+        newButton.menu = this;
+        newButton.updateButton();
+        return newButton;
+    }
+    public void getAllTurrets()
+    {
+        for(int i = 0; i < GlobalBlackboard.shipDeck.Count;i++)
+        {
+            buttons.Add(addNewButton());
+        }
+        updateAllButtons();
+    }
     public void buyTurret(int index)
     {
         GlobalBlackboard.buyShip(index);
-        pageCount = (GlobalBlackboard.shipDeck.Count - 1) / itemsPerPage;
+        //pageCount = (GlobalBlackboard.shipDeck.Count - 1) / itemsPerPage;
+        buttons.Add(addNewButton());
         updateAllButtons();
-        setPageCount();
     }
 }

@@ -49,7 +49,8 @@
             "enemyPrefabs": [],
             "debrisSpawns": [],
             "cometSpawns": [],
-            "timeMult": 0
+            "timeMult": 0,
+            "notes": "KEEP THIS EMPTY MISSION HERE"
         }
     ]
 }

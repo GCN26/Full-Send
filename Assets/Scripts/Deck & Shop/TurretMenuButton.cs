@@ -6,8 +6,7 @@ public class TurretMenuButton : MonoBehaviour
 {
     public Button thisButton;
     [SerializeField] private TextMeshProUGUI text;
-    [System.NonSerialized] public int slotId;
-    [SerializeField] private int baseSlotId;
+    public int slotId;
     private GlobalBlackboard.ShipCard card;
 
     [SerializeField] private Sprite sprSelect, sprDesel;
@@ -16,13 +15,6 @@ public class TurretMenuButton : MonoBehaviour
     public TurretMenu menu;
     private void Start()
     {
-        slotId = baseSlotId;
-        updateButton();
-    }
-    public void setPage(int page)
-    {
-        slotId = baseSlotId + (page*menu.itemsPerPage);
-        selected = (slotId == menu.selectedId);
         updateButton();
     }
 
@@ -78,10 +70,7 @@ public class TurretMenuButton : MonoBehaviour
             GlobalBlackboard.shipDeck[slotId] = GlobalBlackboard.shipDeck[slotId - 1];
             GlobalBlackboard.shipDeck[slotId - 1] = temp;
             updateButton();
-            if(baseSlotId > 0)
-            {
-                menu.buttons[baseSlotId-1].updateButton();
-            }
+            menu.buttons[slotId - 1].updateButton();
         }
     }
     public void shiftDown()
@@ -92,10 +81,7 @@ public class TurretMenuButton : MonoBehaviour
             GlobalBlackboard.shipDeck[slotId] = GlobalBlackboard.shipDeck[slotId + 1];
             GlobalBlackboard.shipDeck[slotId + 1] = temp;
             updateButton();
-            if (baseSlotId < menu.itemsPerPage-1)
-            {
-                menu.buttons[baseSlotId + 1].updateButton();
-            }
+            menu.buttons[slotId + 1].updateButton();
         }
     }
 }
