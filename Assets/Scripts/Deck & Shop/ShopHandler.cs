@@ -26,6 +26,7 @@ public class ShopHandler : MonoBehaviour
 
     void Start()
     {
+        GlobalBlackboard.cleanShips();
         updateMoney();
         setUpShop();
     }
@@ -52,6 +53,7 @@ public class ShopHandler : MonoBehaviour
         upgrades[3].cost = GlobalBlackboard.BaseTurretValues.rofUpgradeCost;
         upgrades[4].cost = GlobalBlackboard.BaseTurretValues.aoeUpgradeCost;
         upgrades[5].cost = GlobalBlackboard.BaseTurretValues.targetCountUpgradeCost;
+        upgrades[6].cost = GlobalBlackboard.BaseTurretValues.stunUpgradeCost;
 
         for (int i = 0; i < upgrades.Length; i++)
         {
@@ -80,6 +82,7 @@ public class ShopHandler : MonoBehaviour
         upgradeUIPanels[3].gameObject.SetActive(ship.hasROF);
         upgradeUIPanels[4].gameObject.SetActive(ship.hasAOE);
         upgradeUIPanels[5].gameObject.SetActive(ship.hasTargetUpgrade);
+        upgradeUIPanels[6].gameObject.SetActive(ship.hasStun);
 
         upgradeUIPanels[0].setVariables(ship.healthUpgradeCount);
         upgradeUIPanels[1].setVariables(ship.damageUpgradeCount);
@@ -87,6 +90,7 @@ public class ShopHandler : MonoBehaviour
         upgradeUIPanels[3].setVariables(ship.rofUpgradeCount);
         upgradeUIPanels[4].setVariables(ship.aoeUpgradeCount);
         upgradeUIPanels[5].setVariables(ship.targetCountUpgradeCount);
+        upgradeUIPanels[6].setVariables(ship.stunUpgradeCount);
 
         cannonSprite.sprite = shopTurrets[ship.typeInt].cannonSprite;
         cannonSprite.rectTransform.localPosition = shopTurrets[ship.typeInt].pivotOffset;

@@ -33,7 +33,7 @@ public class TurretMenu : MonoBehaviour
     public ShopHandler shop;
     private int currentListIndex;
 
-    private void OnEnable()
+    private void Start()
     {
         getAllTurrets();
         try{

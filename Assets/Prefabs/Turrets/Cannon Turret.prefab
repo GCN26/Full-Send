@@ -275,6 +275,7 @@ MonoBehaviour:
       Data3: 0
       Data4: 0
     Path: 
+  damageNumbers: {fileID: 3900796198241134180, guid: a74b9783b4828d244a3337c6d121a6a6, type: 3}
   cannonPivot: {fileID: 6417257000120898722}
   shootPoint: {fileID: 6156251734064549291}
   bullet: {fileID: 1720223694977178309, guid: f193d88bd1ba1444890ac255cbddd22c, type: 3}

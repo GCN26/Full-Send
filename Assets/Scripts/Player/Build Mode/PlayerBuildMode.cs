@@ -223,7 +223,7 @@ public class PlayerBuildMode : MonoBehaviour
     private void spendFunc(int cost, Vector2 pos)
     {
         MoneySpent money = Instantiate(costDisplay,pos,Quaternion.identity);
-        money.setText("-" + cost.ToString() + " Scr");
+        money.setText("-" + cost.ToString() + " Scr",Color.red);
         FMODSFXManager.instance.PlayOneShot(placeSound, transform.position);
     }
 

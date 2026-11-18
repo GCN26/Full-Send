@@ -1,3 +1,4 @@
+using FMODUnity;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -41,7 +42,7 @@ public class PlayerAttackMode : MonoBehaviour
 
     private float turnTimer;
     private Quaternion currentRot;
-
+    [SerializeField] protected EventReference fireSounds;
     void Start()
     {
         
@@ -100,7 +101,7 @@ public class PlayerAttackMode : MonoBehaviour
     public void getFireDir(Vector3 targetPos)
     {
         turnTimer += Time.deltaTime;
-        var heading = targetPos - this.transform.position;
+        var heading = targetPos - cannonPivot.transform.position;
         direction = heading / heading.magnitude;
         float angle;
         if (heading.x != 0) angle = Vector3.Angle(direction, Vector3.up) * -(heading.x / Mathf.Abs(heading.x));
@@ -119,6 +120,7 @@ public class PlayerAttackMode : MonoBehaviour
             GlobalBlackboard.blackboard.checkForAllyBullets();
             BulletScript shotBullet = bulletGO.GetComponent<BulletScript>();
             shotBullet.shootBullet(BulletScript.bulletTeam.Player, bulletDamage, direction, bulletSpeed);
+            if (!fireSounds.IsNull) FMODSFXManager.instance.PlayOneShot(fireSounds, transform.position);
         }
     }
 

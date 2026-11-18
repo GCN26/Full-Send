@@ -17,10 +17,12 @@ public class TurretHarvester : TurretBaseClass
     private readonly Vector3 playerDepositCoordOffset = new Vector3(-2, 0, 0);
 
     private PlayerMovement player;
+    private Vector3 randomPos;
 
     protected override void OnEnable()
     {
         player = GlobalBlackboard.blackboard.playerObject;
+        getRandomPos();
         base.OnEnable();
         GlobalBlackboard.blackboard.addNewHarvester(this);
     }
@@ -47,10 +49,21 @@ public class TurretHarvester : TurretBaseClass
                 moveToPlayer();
                 tryDeposit();
             }
+            else if (targetScrap == null && pickupNum > 0)
+            {
+                moveToPlayer();
+                tryDeposit();
+                UpdateTarget();
+            }
             else
             {
-                if(player.missionManager.missionActive) moveToPlayer();
+                if (player.missionManager.missionActive) moveToRandomPos();
                 UpdateTarget();
+            }
+
+            if(isMoving && (randomPos - transform.position).sqrMagnitude > Mathf.Epsilon)
+            {
+                getRandomPos();
             }
         }
         
@@ -65,6 +78,9 @@ public class TurretHarvester : TurretBaseClass
             foreach (GameObject scrap in GlobalBlackboard.blackboard.scrapPickups)
             {
                 if (scrap == null) continue;
+                if(!checkOtherHarvesters(scrap)) {
+                    continue;
+                }
                 float distanceToScrap = Vector3.Distance(transform.position, scrap.transform.position);
                 if (distanceToScrap < shortestDistance)
                 {
@@ -111,7 +127,19 @@ public class TurretHarvester : TurretBaseClass
             if (moveCoroutine == null) moveCoroutine = StartCoroutine(moveShip(direction, this.transform.position));
         }
     }
+    protected void moveToRandomPos()
+    {
+        if (!isMoving)
+        {
+            Vector3 direction = randomPos - this.transform.position;
 
+            //direction = new Vector3(direction.x / Mathf.Abs(direction.x), direction.y / Mathf.Abs(direction.y), 0);
+            direction.Normalize();
+            direction = new Vector3(Mathf.RoundToInt(direction.x), Mathf.RoundToInt(direction.y), 0);
+            //if (!checkForCollision(Vector2Int.zero)) direction += new Vector3(Random.Range(-1, 2), Random.Range(-1, 2), 0);
+            if (moveCoroutine == null) moveCoroutine = StartCoroutine(moveShip(direction, this.transform.position));
+        }
+    }
     IEnumerator moveShip(Vector3 moveVec, Vector3 currentPos)
     {
         isMoving = true;
@@ -174,5 +202,21 @@ public class TurretHarvester : TurretBaseClass
             carriedScrap = 0;
             pickupNum = 0;
         }
+    }
+    public bool checkOtherHarvesters(GameObject scrap)
+    {
+        foreach(GameObject otherHarvester in GlobalBlackboard.blackboard.harvesters)
+        {
+            if(otherHarvester != this.gameObject)
+            {
+                TurretHarvester otherH = otherHarvester.GetComponent<TurretHarvester>();
+                if (scrap == otherH.targetScrap) return false;
+            }
+        }
+        return true;
+    }
+    public void getRandomPos()
+    {
+        randomPos = new Vector3((int)Random.Range(GlobalBlackboard.blackboard.worldClamps.z, GlobalBlackboard.blackboard.worldClamps.x), (int)Random.Range(GlobalBlackboard.blackboard.worldClamps.w, GlobalBlackboard.blackboard.worldClamps.y), 0);
     }
 }

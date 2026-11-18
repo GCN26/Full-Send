@@ -13,7 +13,7 @@ public class GlobalBlackboard : MonoBehaviour
     public static int money = 5000;
     public static int savedId = 0;
     public static List<bool> savedActiveStates = new();
-    public static int lastFaction =0;
+    public static int lastFaction = 0;
 
     public static List<ShipCard> shipDeck = new();
 
@@ -67,7 +67,10 @@ public class GlobalBlackboard : MonoBehaviour
                 }
                 break;
             case 6:
-                //stun
+                if (ship.stunUpgradeCount < 3 && spendMoney(BaseTurretValues.stunUpgradeCost))
+                {
+                    ship.upgradeStun();
+                }
                 break;
         }
         ship.parseValues();
@@ -128,6 +131,15 @@ public class GlobalBlackboard : MonoBehaviour
         newShip.targetCount = baseTurrets[typeInt].targetCount;
         newShip.stunTimer = baseTurrets[typeInt].stunTimer;
         return newShip;
+    }
+    public static void cleanShips()
+    {
+        foreach (ShipCard ship in shipDeck)
+        {
+            if (ship.dead) shipDeck.Remove(ship);
+            Debug.Log(ship.deployed);
+            ship.deployed = false;
+        }
     }
     public static ShipCard removeFromDeck(int index)
     {
@@ -342,7 +354,7 @@ public class GlobalBlackboard : MonoBehaviour
         public static int rofUpgradeCost = 50;
         public static int aoeUpgradeCost = 75;
         public static int targetCountUpgradeCost = 100;
-        public static int stunUpgradeCount = 50;
+        public static int stunUpgradeCost = 50;
 
         //Upgrade Values
         public static int[] hpUpgrades = {0, 10, 20, 30}; //ADDITITIVE
@@ -351,7 +363,7 @@ public class GlobalBlackboard : MonoBehaviour
         public static float[] rofUpgrades = { 1, 1.25f, 1.5f, 2 }; //MULTIPLICATIVE
         public static float[] aoeUpgrades = { 1, 1.33f, 1.66f, 2 }; //MULTIPLICATIVE
         public static int[] targetCountUpgrades = { 0,1,2,4 }; //ADDITITIVE
-        public static float[] stunUpgrades = { 1, 1.33f, 1.66f, 2 };//MULTIPLICATIVE - For stun timer
+        public static float[] stunUpgrades = { 1, 1.33f, 1.66f, 2 };//MULTIPLICATIVE
 
         public BaseTurretValues(int type, int hp, float range, float rateOfFire, float bulletSpeed, int bulletDamage, int targetCount, float stunTimer, int cost)
         {
@@ -377,7 +389,7 @@ public class GlobalBlackboard : MonoBehaviour
         new(5,  25,     3.5f,   0.5f,   10,     0,      0,      0,      200),   //Repair
         new(6,  25,     7,      3,      7,      12,     0,      0,      120),   //Heavy Gunner
         new(7,  25,     7,      0.33f,  7,      12,     0,      0,      100),   //Anti Shield
-        new(8,  75,     20,     0.15f,  7,      12,     0,      0,      200),   //Cannon
+        new(8,  75,     20,     0.15f,  7,      3,      0,      0,      200),   //Cannon
         new(9,  100,    100,    0,      0,      0,      1,      0,      200),   //Harvester
         new(10, 25,     10,     3,      12,     0,      0,      1,      100)    //Stun
     };

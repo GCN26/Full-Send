@@ -1,3 +1,4 @@
+using FMOD;
 using TMPro;
 using UnityEngine;
 
@@ -19,8 +20,9 @@ public class MoneySpent : MonoBehaviour
             Destroy(gameObject);
         }
     }
-    public void setText(string text)
+    public void setText(string text, Color textColor)
     {
         textDisplay.text = text;
+        textDisplay.color = textColor;
     }
 }

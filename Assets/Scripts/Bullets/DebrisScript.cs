@@ -25,7 +25,7 @@ public class DebrisScript : MonoBehaviour
     public void launchDebris(float speed, float startingAngle)
     {
         GlobalBlackboard.blackboard.checkForDebris();
-        rb.AddForce(new Vector2(Mathf.Sin(startingAngle)*-1, Mathf.Cos(startingAngle))*speed,ForceMode2D.Impulse);
+        rb.AddForce(new Vector2(-1, 0)*speed,ForceMode2D.Impulse);
     }
     public void destroyDebris()
     {

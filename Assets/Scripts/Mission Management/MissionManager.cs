@@ -220,7 +220,7 @@ public class MissionManager : MonoBehaviour
     }
     public void addDebris()
     {
-        int randomPos = Random.Range(-8, 8);
+        int randomPos = Random.Range(-5, 5);
         int sign = 1;
         if (randomPos != 0)
         {
@@ -238,7 +238,7 @@ public class MissionManager : MonoBehaviour
     }
     public void addComet()
     {
-        int randomPos = Random.Range(-8, 8);
+        int randomPos = Random.Range(-5, 5);
         int sign = 1;
         if (randomPos != 0)
         {
@@ -333,11 +333,7 @@ public class MissionManager : MonoBehaviour
     //The following functions all deal with player death and mission ending. 
     public void stopMission(string status)
     {
-        foreach(GlobalBlackboard.ShipCard ship in GlobalBlackboard.shipDeck)
-        {
-            if(ship.dead) GlobalBlackboard.shipDeck.Remove(ship);
-            if (ship.deployed) ship.deployed = false;
-        }
+        GlobalBlackboard.cleanShips();
         StartCoroutine(slowMission(status));
     }
     IEnumerator slowMission(string status)
@@ -386,10 +382,12 @@ public class MissionManager : MonoBehaviour
     }
     public void restartMission()
     {
+        GlobalBlackboard.cleanShips();
         sceneLoader.fsLoadScene("MissionScene");
     }
     public void quitToMenu()
     {
+        GlobalBlackboard.cleanShips();
         Random.InitState(GlobalBlackboard.seed);
         sceneLoader.fsLoadScene("MissionSelect");
     }

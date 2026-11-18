@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class TurretMenuButton : MonoBehaviour
@@ -11,11 +12,13 @@ public class TurretMenuButton : MonoBehaviour
 
     [SerializeField] private Sprite sprSelect, sprDesel;
     public bool selected = false;
+    [SerializeField] private GameObject reorderPanel;
 
     public TurretMenu menu;
     private void Start()
     {
         updateButton();
+        reorderPanel.SetActive(SceneManager.GetActiveScene().name != "MissionScene");
     }
 
     public void updateButton()

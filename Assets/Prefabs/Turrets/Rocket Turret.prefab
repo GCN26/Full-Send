@@ -301,6 +301,8 @@ MonoBehaviour:
   explosion: {fileID: 678978438138353196, guid: 5a277eb3e90205e4d861a900629ea717, type: 3}
   turnSpeed: 10
   healthBar: {fileID: 7215028686324602833}
+  stunned: 0
+  stunTime: 0
   allyShipSprites:
   - {fileID: 8994528586945093371, guid: c7362613d2fb76b48807c0a269316af3, type: 3}
   - {fileID: -5164262504308640374, guid: c7362613d2fb76b48807c0a269316af3, type: 3}
@@ -320,10 +322,12 @@ MonoBehaviour:
       Data3: 0
       Data4: 0
     Path: 
+  damageNumbers: {fileID: 3900796198241134180, guid: a74b9783b4828d244a3337c6d121a6a6, type: 3}
   cannonPivot: {fileID: 8449394050973891808}
   shootPoint: {fileID: 3195556518012764569}
   bullet: {fileID: 1720223694977178309, guid: 1b24fd51daf5d0a479dc85d568a09f89, type: 3}
   shieldBullet: 0
+  stunBullet: 0
   animationSprites:
   - {fileID: -3112837794492524181, guid: e9696e99362a8b44dabe53efe5da31ea, type: 3}
   - {fileID: -7653853302972822521, guid: e9696e99362a8b44dabe53efe5da31ea, type: 3}

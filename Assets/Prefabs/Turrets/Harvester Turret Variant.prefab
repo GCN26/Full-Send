@@ -261,6 +261,7 @@ MonoBehaviour:
       Data3: 0
       Data4: 0
     Path: 
+  damageNumbers: {fileID: 3900796198241134180, guid: a74b9783b4828d244a3337c6d121a6a6, type: 3}
   targetScrap: {fileID: 0}
   moveSpeed: 5
   carriedScrap: 0

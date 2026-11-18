@@ -2,6 +2,7 @@ using FMODUnity;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+using static UnityEditor.PlayerSettings;
 
 public class TurretBaseClass : MonoBehaviour
 {
@@ -69,6 +70,8 @@ public class TurretBaseClass : MonoBehaviour
 
     [SerializeField] private EventReference deathSounds;
     [SerializeField] protected EventReference fireSounds; //Don't use other sounds for firing apart from these!
+
+    [SerializeField] private MoneySpent damageNumbers;
 
     protected virtual void OnEnable()
     {
@@ -150,6 +153,7 @@ public class TurretBaseClass : MonoBehaviour
         }
         else
         {
+            stunTime = 0;
             stunned = false;
         }
     }
@@ -161,8 +165,12 @@ public class TurretBaseClass : MonoBehaviour
         hpLerpTimer = 0;
         currentHP = health;
 
+
+
         health -= damage;
         health = Mathf.Max(health, 0);
+
+        showDamageTaken(damage);
     }
     public void Heal(int amount)
     {
@@ -172,12 +180,26 @@ public class TurretBaseClass : MonoBehaviour
 
         health += amount;
         health = Mathf.Min(health, maxHealth);
+
+        showHealNumbers(amount);
     }
     public void GetStunned(float timeAmt)
     {
         shootTimer = 0;
         stunTime += timeAmt;
         if (stunTime > 0) stunned = true;
+    }
+    public void showDamageTaken(int damage)
+    {
+        MoneySpent money = Instantiate(damageNumbers, this.transform.position + new Vector3(Random.Range(-0.5f, 0.5f), 0.5f,0), Quaternion.identity);
+        money.setText(damage.ToString(), Color.red);
+        money.textDisplay.fontSize *= 2;
+    }
+    public void showHealNumbers(int damage)
+    {
+        MoneySpent money = Instantiate(damageNumbers, this.transform.position + new Vector3(Random.Range(-0.5f, 0.5f), 0.5f, 0), Quaternion.identity);
+        money.setText(damage.ToString(), Color.green);
+        money.textDisplay.fontSize *= 2;
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -204,6 +226,10 @@ public class TurretBaseClass : MonoBehaviour
         else if (collision.CompareTag("Hazard"))
         {
             TakeDamage(maxHealth/2);
+        }
+        else if (collision.CompareTag("Hazard_Comet"))
+        {
+            GetStunned(1.5f);
         }
     }
     protected virtual void turretDeath()

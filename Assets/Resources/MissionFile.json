@@ -18,7 +18,7 @@
         },
         {
             "name": "Generator's Route",
-            "actions": [ 4, 1, -1, 2, 4, 4, -1, 2, 1, 4],
+            "actions": [ 7, 4, -1, 2, 7, 4, -1, 7, 1, 4],
             "difficulty": "Normal",
             "baseScrap": 1000,
             "rewardMoney": 10000,

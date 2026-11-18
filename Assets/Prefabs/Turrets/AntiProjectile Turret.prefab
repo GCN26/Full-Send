@@ -305,6 +305,8 @@ MonoBehaviour:
   explosion: {fileID: 678978438138353196, guid: 5a277eb3e90205e4d861a900629ea717, type: 3}
   turnSpeed: 7
   healthBar: {fileID: 7215028686324602833}
+  stunned: 0
+  stunTime: 0
   allyShipSprites:
   - {fileID: 8994528586945093371, guid: c7362613d2fb76b48807c0a269316af3, type: 3}
   - {fileID: -5164262504308640374, guid: c7362613d2fb76b48807c0a269316af3, type: 3}
@@ -324,6 +326,7 @@ MonoBehaviour:
       Data3: -669790589
       Data4: 1359513371
     Path: event:/SFX_Turret_AP_Shoot
+  damageNumbers: {fileID: 3900796198241134180, guid: a74b9783b4828d244a3337c6d121a6a6, type: 3}
   cannonPivot: {fileID: 8449394050973891808}
   shootPoint: {fileID: 3195556518012764569}
   targets: []

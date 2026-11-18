@@ -34,6 +34,7 @@ public class Blackboard
     public GameObject[] allyBullets2 = new GameObject[0];
     public GameObject[] enemyBullets = new GameObject[0];
     public GameObject[] debrisBullets = new GameObject[0];
+    public GameObject[] cometBullets = new GameObject[0];
     public GameObject[] antiTargets = new GameObject[0];
     public GameObject[] scrapPickups = new GameObject[0];
     public GameObject[] harvesters = new GameObject[0];
@@ -84,21 +85,29 @@ public class Blackboard
     {
         debrisBullets = GameObject.FindGameObjectsWithTag("Hazard");
         debrisBullets = debrisBullets.Where(x => x != null).ToArray();
+        checkForCometDebris();
+    }
+    public void checkForCometDebris()
+    {
+        cometBullets = GameObject.FindGameObjectsWithTag("Hazard_Comet");
+        cometBullets = cometBullets.Where(x => x != null).ToArray();
         compileAntiTargets();
     }
     public void compileAntiTargets()
     {
-        antiTargets = new GameObject[enemyBullets.Length+debrisBullets.Length];
+        antiTargets = new GameObject[enemyBullets.Length+debrisBullets.Length+cometBullets.Length];
+
         for(int i = 0; i < enemyBullets.Length; i++)
         {
             antiTargets[i] = enemyBullets[i];
         }
-        if (debrisBullets.Length > 0)
+        for(int j = enemyBullets.Length; j < enemyBullets.Length+debrisBullets.Length; j++)
         {
-            for (int j = enemyBullets.Length; j < antiTargets.Length; j++)
-            {
-                antiTargets[j] = debrisBullets[j - enemyBullets.Length];
-            }
+            antiTargets[j] = debrisBullets[j - enemyBullets.Length];
+        }
+        for(int k = enemyBullets.Length+debrisBullets.Length;k < antiTargets.Length; k++)
+        {
+            antiTargets[k] = cometBullets[k - enemyBullets.Length - debrisBullets.Length];
         }
     }
     public bool spendScrap(int scrap)

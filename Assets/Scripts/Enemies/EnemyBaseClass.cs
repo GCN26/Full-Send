@@ -62,6 +62,12 @@ public class EnemyBaseClass : MonoBehaviour
 
     [SerializeField] private FMODUnity.EventReference deathSounds;
 
+    [SerializeField] private GameObject shieldObject;
+    [SerializeField] private MoneySpent damageNumbers;
+
+    private float dotTimer = 0;
+    private readonly float dotRate = 0.25f;//Every 0.25 seconds, an enemy afflicted by Damage Over Time will take damage
+    public int dotDamage = 1;
 
     void Start()
     {
@@ -112,6 +118,7 @@ public class EnemyBaseClass : MonoBehaviour
             case EnemyState.fleeRight:
                 break;
         }
+        shieldObject.SetActive(shield > 0);
     }
 
     protected void moveToTarget()
@@ -328,16 +335,27 @@ public class EnemyBaseClass : MonoBehaviour
         }
         else if (collision.CompareTag("CannonBeam"))
         {
-            enemyDeath();
+            //enemyDeath();
+        }
+        else if (collision.CompareTag("Hazard_Comet"))
+        {
+            GetStunned(1.5f);
         }
     }
     public void TakeDamage(int damage)
     {
         health -= damage;
+        showDamageTaken(damage);
     }
     public void TakeShieldDamage(int damage)
     {
         shield -= damage;
+    }
+    public void showDamageTaken(int damage)
+    {
+        MoneySpent money = Instantiate(damageNumbers, this.transform.position + new Vector3(Random.Range(-0.5f, 0.5f), 0.5f, 0), Quaternion.identity);
+        money.setText(damage.ToString(), Color.white);
+        money.textDisplay.fontSize *= 2.5f;
     }
     public void GetStunned(float timeAmt)
     {
@@ -354,6 +372,7 @@ public class EnemyBaseClass : MonoBehaviour
         }
         else
         {
+            stunTime = 0;
             stunned = false;
         }
     }
