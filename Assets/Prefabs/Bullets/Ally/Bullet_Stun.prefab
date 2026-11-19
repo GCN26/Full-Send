@@ -14,6 +14,8 @@ GameObject:
   - component: {fileID: 8773872441100099765}
   - component: {fileID: 7114014544856665533}
   - component: {fileID: -5748814366549388004}
+  - component: {fileID: 2477140448589119428}
+  - component: {fileID: -3702956564799561669}
   m_Layer: 0
   m_Name: Bullet_Stun
   m_TagString: Bullet
@@ -85,7 +87,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: f6038eb3c38d6a34ba27c4ec7e52c7ea, type: 3}
+  m_Sprite: {fileID: 8984606006362631711, guid: ff90b8714614bf348b0cfa6ef96e2858, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -178,6 +180,7 @@ MonoBehaviour:
   bulletSpeed: 0
   shieldBullet: 0
   stunBullet: 1
+  stunTime: 0
 --- !u!114 &-5748814366549388004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -198,3 +201,42 @@ MonoBehaviour:
   currentSprites: []
   spriteLifetime: []
   randomRotation: 0
+--- !u!114 &2477140448589119428
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1720223694977178309}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c67568d20fe32224d9d3313a2ce2da34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AdvancedSpriteAnimLoop
+  sprRend: {fileID: 5000183679500720075}
+  sprites:
+  - {fileID: 8984606006362631711, guid: ff90b8714614bf348b0cfa6ef96e2858, type: 3}
+  - {fileID: 8020098169369446645, guid: ff90b8714614bf348b0cfa6ef96e2858, type: 3}
+  - {fileID: -1145316472147611778, guid: ff90b8714614bf348b0cfa6ef96e2858, type: 3}
+  - {fileID: 6452076912970974688, guid: ff90b8714614bf348b0cfa6ef96e2858, type: 3}
+  - {fileID: -1837404416246334359, guid: ff90b8714614bf348b0cfa6ef96e2858, type: 3}
+  - {fileID: -9058151554567549716, guid: ff90b8714614bf348b0cfa6ef96e2858, type: 3}
+  - {fileID: -1837404416246334359, guid: ff90b8714614bf348b0cfa6ef96e2858, type: 3}
+  speed: 5
+  loopStartIndex: 3
+  killOnLoopEnd: 0
+--- !u!114 &-3702956564799561669
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1720223694977178309}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 843d2f55da6e73140aa4d715a3770e79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StunBullet
+  bulletScript: {fileID: 7114014544856665533}
+  stunTime: 0
+  stunAOE: {fileID: 4605892278221928694, guid: 6eba7da82d9963445aefcc4fea7bc95b, type: 3}

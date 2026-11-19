@@ -208,6 +208,11 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 6068323919059896538, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
   m_PrefabInstance: {fileID: 5433129979417646331}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2361208104679428531 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7756017337903744328, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+  m_PrefabInstance: {fileID: 5433129979417646331}
+  m_PrefabAsset: {fileID: 0}
 --- !u!212 &3957820114324197034 stripped
 SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 9046423793152973393, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
@@ -256,6 +261,7 @@ MonoBehaviour:
   healthBar: {fileID: 5218551014132629395}
   stunned: 0
   stunTime: 0
+  stunEffect: {fileID: 2361208104679428531}
   allyShipSprites:
   - {fileID: 8994528586945093371, guid: c7362613d2fb76b48807c0a269316af3, type: 3}
   - {fileID: -5164262504308640374, guid: c7362613d2fb76b48807c0a269316af3, type: 3}

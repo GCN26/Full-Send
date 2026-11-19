@@ -28,6 +28,7 @@ public class TurretTurret : TurretBaseClass
     [SerializeField] private int frameCount;
 
     [System.NonSerialized] public float splashAOE = 5;
+    [System.NonSerialized] public float stunBulletTime = 0;
 
     public override void Update()
     {
@@ -41,7 +42,7 @@ public class TurretTurret : TurretBaseClass
 
         UpdateTarget();
         
-        if (target != null)
+        if (target != null && Vector3.Distance(this.transform.position,target.transform.position) <= range)
         {
             getFireDir(target.targetPos);
             shootTimer += Time.deltaTime;
@@ -51,10 +52,14 @@ public class TurretTurret : TurretBaseClass
             getFireDir(targetlessDirection.position);
             shootTimer = 0;
         }
-
-        if(shootTimer >= 1/rateOfFire)
+        else if(Vector3.Distance(this.transform.position, target.transform.position) > range)
         {
-            shootTimer = 0-fireCooldown;
+            target = null;
+        }
+
+        if (shootTimer >= 1 / rateOfFire)
+        {
+            shootTimer = 0 - fireCooldown;
             OnFire();
 
             frameSet++;
@@ -111,6 +116,13 @@ public class TurretTurret : TurretBaseClass
             shotBullet.damage = 1;
             bulletAOE.damage = bulletDamage;
         }
+        if(turretTypeStr == "Turret_Stun")
+        {
+            StunBullet stunB = shotBullet.GetComponent<StunBullet>();
+            stunB.bulletScript = shotBullet;
+            stunB.stunTime = stunBulletTime;
+            stunB.sizeAOE = splashAOE;
+        }
     }
     private void animateCannon(float fireTime, int frameCount)
     {
@@ -127,6 +139,8 @@ public class TurretTurret : TurretBaseClass
             foreach (EnemyBaseClass enemy in GlobalBlackboard.blackboard.enemies)
             {
                 if(enemy == null) continue;
+                if (!enemy.targetable) continue;
+                if (turretTypeStr == "Turret_AntiShield" && enemy.shield <= 0) continue;
                 float distanceToEnemy = Vector3.Distance(transform.position, enemy.transform.position);
                 if (distanceToEnemy < shortestDistance)
                 {

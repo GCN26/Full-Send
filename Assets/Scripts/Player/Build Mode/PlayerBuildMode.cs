@@ -247,7 +247,7 @@ public class PlayerBuildMode : MonoBehaviour
             tTurret.bulletDamage = Mathf.CeilToInt(currentShip.bulletDamage);
             tTurret.bulletSpeed = currentShip.bulletSpeed;
             tTurret.splashAOE = currentShip.aoeScale; //Only used for rocket but I don't think theres any real harm to setting it for others
-            tTurret.stunTime = currentShip.stunTimer;
+            tTurret.stunBulletTime = currentShip.stunTimer;
             return tTurret;
         }
         else if(turret is TurretGrapple)

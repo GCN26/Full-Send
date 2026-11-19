@@ -25,14 +25,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1101056216585597801}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 1, w: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 301392136139760071}
   m_Father: {fileID: 1698710647220857848}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 180}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &6216984422858178942
 SpriteRenderer:
   serializedVersion: 2
@@ -82,7 +82,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7060382304381613216, guid: 15ec7964adda5284f911350e6db41e75, type: 3}
+  m_Sprite: {fileID: 829095701466446690, guid: 65cc7a96d479fdc48888990dabb90beb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -250,6 +250,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 7462449269570505442}
   m_SourcePrefab: {fileID: 100100000, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+--- !u!1 &903068896157792753 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7756017337903744328, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+  m_PrefabInstance: {fileID: 7433948527878110393}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1698710647220857848 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8122726374461118273, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
@@ -303,6 +308,7 @@ MonoBehaviour:
   healthBar: {fileID: 7215028686324602833}
   stunned: 0
   stunTime: 0
+  stunEffect: {fileID: 903068896157792753}
   allyShipSprites:
   - {fileID: 8994528586945093371, guid: c7362613d2fb76b48807c0a269316af3, type: 3}
   - {fileID: -5164262504308640374, guid: c7362613d2fb76b48807c0a269316af3, type: 3}
@@ -329,17 +335,15 @@ MonoBehaviour:
   shieldBullet: 1
   stunBullet: 0
   animationSprites:
-  - {fileID: 7060382304381613216, guid: 15ec7964adda5284f911350e6db41e75, type: 3}
-  - {fileID: 1623502546544063787, guid: 15ec7964adda5284f911350e6db41e75, type: 3}
-  - {fileID: 7696830621459289819, guid: 15ec7964adda5284f911350e6db41e75, type: 3}
-  - {fileID: -4003249413163978864, guid: 15ec7964adda5284f911350e6db41e75, type: 3}
-  - {fileID: 6482366237377829210, guid: 15ec7964adda5284f911350e6db41e75, type: 3}
-  - {fileID: 4248777944954640185, guid: 15ec7964adda5284f911350e6db41e75, type: 3}
-  - {fileID: -6053186814785965324, guid: 15ec7964adda5284f911350e6db41e75, type: 3}
-  - {fileID: 2554694304541795246, guid: 15ec7964adda5284f911350e6db41e75, type: 3}
+  - {fileID: 829095701466446690, guid: 65cc7a96d479fdc48888990dabb90beb, type: 3}
+  - {fileID: 161597775444360592, guid: 65cc7a96d479fdc48888990dabb90beb, type: 3}
+  - {fileID: -819602962810923426, guid: 65cc7a96d479fdc48888990dabb90beb, type: 3}
+  - {fileID: 9026919920882464587, guid: 65cc7a96d479fdc48888990dabb90beb, type: 3}
+  - {fileID: 413272898835859430, guid: 65cc7a96d479fdc48888990dabb90beb, type: 3}
+  - {fileID: 3285877359557253062, guid: 65cc7a96d479fdc48888990dabb90beb, type: 3}
   cannonRenderer: {fileID: 6216984422858178942}
   frameSetCount: 1
-  frameCount: 6
+  frameCount: 5
 --- !u!50 &7462449269570505442
 Rigidbody2D:
   serializedVersion: 5

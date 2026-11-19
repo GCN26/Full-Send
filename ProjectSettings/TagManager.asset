@@ -18,6 +18,7 @@ TagManager:
   - Hazard_Comet
   - ShieldBullet
   - CannonBeam
+  - StunAOE
   layers:
   - Default
   - TransparentFX

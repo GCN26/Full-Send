@@ -41,12 +41,13 @@ public class EnemyBaseClass : MonoBehaviour
 
     public bool stunned = false;
     public float stunTime = 0;
+    public GameObject stunEffect;
 
     public Coroutine moveCoroutine = null;
 
     [SerializeField] [Range(0, 100)] private int health;
     [SerializeField]
-    [Range(0, 50)] private int shield;
+    [Range(0, 50)] public int shield;
 
     [SerializeField] protected GameObject bullet;
     [SerializeField] protected int bulletDamage;
@@ -68,6 +69,8 @@ public class EnemyBaseClass : MonoBehaviour
     private float dotTimer = 0;
     private readonly float dotRate = 0.25f;//Every 0.25 seconds, an enemy afflicted by Damage Over Time will take damage
     public int dotDamage = 1;
+
+    public bool targetable; // True if on camera, false otherwise.
 
     void Start()
     {
@@ -91,6 +94,10 @@ public class EnemyBaseClass : MonoBehaviour
 
     public virtual void Update()
     {
+        if (!targetable)
+        {
+            targetable = (transform.position.x > blackboard.worldClamps.z && transform.position.x < blackboard.worldClamps.x && transform.position.y < blackboard.worldClamps.y && transform.position.y > blackboard.worldClamps.w);
+        }
 
         if (health <= 0)
         {
@@ -341,6 +348,14 @@ public class EnemyBaseClass : MonoBehaviour
         {
             GetStunned(1.5f);
         }
+        else if (collision.CompareTag("StunAOE"))
+        {
+            StunAOE stun = collision.GetComponent<StunAOE>();
+            if(stun.team == BulletScript.bulletTeam.Ally || stun.team == BulletScript.bulletTeam.Player)
+            {
+                GetStunned(stun.stunTime);
+            }
+        }
     }
     public void TakeDamage(int damage)
     {
@@ -367,11 +382,13 @@ public class EnemyBaseClass : MonoBehaviour
     {
         if (stunTime > 0)
         {
+            stunEffect.SetActive(true);
             stunTime -= Time.deltaTime;
             return;
         }
         else
         {
+            stunEffect.SetActive(false);
             stunTime = 0;
             stunned = false;
         }

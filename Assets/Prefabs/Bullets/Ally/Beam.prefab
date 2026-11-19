@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8770198993629804605}
   - component: {fileID: 7611316861270545215}
   - component: {fileID: 516672209098016008}
-  - component: {fileID: 4960664592574258475}
+  - component: {fileID: 1442863180052225942}
   m_Layer: 0
   m_Name: Beam
   m_TagString: CannonBeam
@@ -139,7 +139,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.2, y: 0.5}
   m_EdgeRadius: 0
---- !u!114 &4960664592574258475
+--- !u!114 &1442863180052225942
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -148,11 +148,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 2773367367291396023}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b9f39fa70f284cf4d9d5341988fdc923, type: 3}
+  m_Script: {fileID: 11500000, guid: c67568d20fe32224d9d3313a2ce2da34, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BasicAnimLoop
+  m_EditorClassIdentifier: Assembly-CSharp::AdvancedSpriteAnimLoop
   sprRend: {fileID: 7611316861270545215}
   sprites:
-  - {fileID: 1323533437554819998, guid: 571f21df460d4ae4187f6de02c616bbe, type: 3}
-  - {fileID: -2419322976717049206, guid: 571f21df460d4ae4187f6de02c616bbe, type: 3}
-  speed: 1
+  - {fileID: 108605178175164784, guid: 0af07bf99400f364ca1dc6b0a64d65e8, type: 3}
+  - {fileID: 4116990314595817806, guid: 0af07bf99400f364ca1dc6b0a64d65e8, type: 3}
+  - {fileID: 7905470492867480732, guid: 0af07bf99400f364ca1dc6b0a64d65e8, type: 3}
+  - {fileID: -8915018983046064753, guid: 0af07bf99400f364ca1dc6b0a64d65e8, type: 3}
+  speed: 15
+  loopStartIndex: 1

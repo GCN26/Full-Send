@@ -123,6 +123,7 @@ public class TurretCannon : TurretBaseClass
             EnemyBaseClass nearestEnemy = null;
             foreach (EnemyBaseClass enemy in GlobalBlackboard.blackboard.enemies)
             {
+                if (!enemy.targetable) continue;
                 float distanceToEnemy = Vector3.Distance(transform.position, enemy.transform.position);
                 if (distanceToEnemy < shortestDistance)
                 {

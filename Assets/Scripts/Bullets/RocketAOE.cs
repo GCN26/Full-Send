@@ -22,5 +22,6 @@ public class RocketAOE : MonoBehaviour
         splash.transform.localScale = new Vector3(sizeAOE, sizeAOE, 1);
         splash.transform.position = this.transform.position;
         FMODSFXManager.instance.PlayOneShot(sounds, transform.position);
+        CameraShake.instance.shakeCamera(0.7f, 0.2f);
     }
 }

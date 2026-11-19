@@ -175,8 +175,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.078431375}
+  m_Sprite: {fileID: 21300000, guid: a6e835626b9b406468c60184cd26d8b9, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.20784314}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -393,6 +393,11 @@ SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 9046423793152973393, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
   m_PrefabInstance: {fileID: 6213388957974830926}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &4438452440876620294 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7756017337903744328, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+  m_PrefabInstance: {fileID: 6213388957974830926}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &5925142261753041201 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 288284427511746175, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
@@ -436,6 +441,7 @@ MonoBehaviour:
   healthBar: {fileID: 6138470922731615270}
   stunned: 0
   stunTime: 0
+  stunEffect: {fileID: 4438452440876620294}
   allyShipSprites:
   - {fileID: 8994528586945093371, guid: c7362613d2fb76b48807c0a269316af3, type: 3}
   - {fileID: -5164262504308640374, guid: c7362613d2fb76b48807c0a269316af3, type: 3}
