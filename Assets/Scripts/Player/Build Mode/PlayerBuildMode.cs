@@ -38,7 +38,7 @@ public class PlayerBuildMode : MonoBehaviour
     [SerializeField] private TurretAnti antiAirTurret;
     [SerializeField] private TurretRepair repairTurret;
     [SerializeField] private TurretTurret heavyTurret;
-    [SerializeField] private TurretTurret antiShieldTurret;
+    [SerializeField] private TurretShieldBreaker antiShieldTurret;
     [SerializeField] private TurretCannon cannonTurret;
     [SerializeField] private TurretHarvester harvesterTurret;
     [SerializeField] private TurretTurret stunTurret;
@@ -155,9 +155,9 @@ public class PlayerBuildMode : MonoBehaviour
                 case TurretTypes.Shield:
                     if (blackboard.spendScrap(TurretCosts[7]))
                     {
-                        TurretTurret turretTurretAS = Instantiate(antiShieldTurret, vec3Coords, Quaternion.identity);
+                        TurretShieldBreaker turretTurretAS = Instantiate(antiShieldTurret, vec3Coords, Quaternion.identity);
                         spendFunc(TurretCosts[7], vec3Coords);
-                        turretTurretAS = (TurretTurret)adjustTurret(turretTurretAS, "Turret_AntiShield", coordinates);
+                        turretTurretAS = (TurretShieldBreaker)adjustTurret(turretTurretAS, "Turret_AntiShield", coordinates);
                         turretRef = turretTurretAS;
                     }
                     else lowScrapFunc();
@@ -282,8 +282,14 @@ public class PlayerBuildMode : MonoBehaviour
             TurretHarvester hTurret = (TurretHarvester)turret;
             return hTurret;
         }
+        else if (turret is TurretShieldBreaker)
+        {
+            TurretShieldBreaker sbTurret = (TurretShieldBreaker)turret;
+            sbTurret.damageArea.transform.localScale = Vector3.one * currentShip.aoeScale;
+            return sbTurret;
+        }
 
-            return turret;
+        return turret;
     }
     public void spawnGrid()
     {

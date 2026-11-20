@@ -203,7 +203,7 @@ public class GlobalBlackboard : MonoBehaviour
             switch (type)
             {
                 case 1:
-                    shipTypeName = "Gunner";
+                    shipTypeName = "Light Gunner";
                     hasBullets = true;
                     hasRange = true;
                     hasROF = true;
@@ -221,7 +221,7 @@ public class GlobalBlackboard : MonoBehaviour
                     hasTargetUpgrade = true;
                     break;
                 case 4:
-                    shipTypeName = "Anti";
+                    shipTypeName = "Anti-Projectile";
                     hasBullets = true;
                     hasRange = true;
                     hasTargetUpgrade = true;
@@ -239,10 +239,10 @@ public class GlobalBlackboard : MonoBehaviour
                     hasROF = true;
                     break;
                 case 7:
-                    shipTypeName = "Anti Shield";
-                    hasBullets = true;
+                    shipTypeName = "Shieldbreaker";
                     hasRange = true;
                     hasROF = true;
+                    hasAOE = true;
                     break;
                 case 8:
                     shipTypeName = "Cannon";
@@ -322,8 +322,9 @@ public class GlobalBlackboard : MonoBehaviour
             if (hasBullets) bulletDamage = Mathf.CeilToInt((float)baseTurrets[typeInt].bulletDamage * BaseTurretValues.damageUpgrades[damageUpgradeCount]);
             if (hasRange) range = baseTurrets[typeInt].range * BaseTurretValues.rangeUpgrades[rangeUpgradeCount];
             if (hasROF) rateOfFire = baseTurrets[typeInt].rateOfFire * BaseTurretValues.rofUpgrades[rofUpgradeCount];
-            if (hasAOE && typeInt != 2 && typeInt != 10) aoeScale = baseTurrets[typeInt].range * BaseTurretValues.aoeUpgrades[aoeUpgradeCount];
-            else if(hasAOE && typeInt == 2) aoeScale = 5 * BaseTurretValues.aoeUpgrades[aoeUpgradeCount];
+            if (hasAOE && typeInt == 2) aoeScale = 5 * BaseTurretValues.aoeUpgrades[aoeUpgradeCount];
+            else if (hasAOE && typeInt == 5) aoeScale = baseTurrets[typeInt].range * BaseTurretValues.aoeUpgrades[aoeUpgradeCount];
+            else if (hasAOE && typeInt == 7) aoeScale = 1 * BaseTurretValues.aoeUpgrades[aoeUpgradeCount];
             else if (hasAOE && typeInt == 10) aoeScale = 1 * BaseTurretValues.aoeUpgrades[aoeUpgradeCount];
             if (hasTargetUpgrade) targetCount = baseTurrets[typeInt].targetCount + BaseTurretValues.targetCountUpgrades[targetCountUpgradeCount];
             if (hasStun) stunTimer = baseTurrets[typeInt].stunTimer * BaseTurretValues.stunUpgrades[stunUpgradeCount];
@@ -389,7 +390,7 @@ public class GlobalBlackboard : MonoBehaviour
         new(4,  35,     15,     2,      10,     5,      1,      0,      150),   //Anti Projectile
         new(5,  25,     3.5f,   0.5f,   10,     0,      0,      0,      200),   //Repair
         new(6,  25,     7,      3,      7,      12,     0,      0,      120),   //Heavy Gunner
-        new(7,  25,     7,      1f,     7,      12,     0,      0,      100),   //Anti Shield
+        new(7,  75,     3,      1f,     7,      12,     0,      0,      100),   //Anti Shield
         new(8,  75,     20,     0.15f,  7,      3,      0,      0,      200),   //Cannon
         new(9,  100,    100,    0,      0,      0,      1,      0,      200),   //Harvester
         new(10, 25,     10,     3,      12,     0,      0,      1,      100)    //Stun

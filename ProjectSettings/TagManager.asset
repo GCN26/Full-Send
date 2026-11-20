@@ -19,6 +19,7 @@ TagManager:
   - ShieldBullet
   - CannonBeam
   - StunAOE
+  - ShieldBreakArea
   layers:
   - Default
   - TransparentFX

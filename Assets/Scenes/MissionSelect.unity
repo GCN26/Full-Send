@@ -2661,7 +2661,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0e9265bad8c63f48bbf4164ac62e1fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FMODMusicManager
-  musicVol: 0.35
   enemyCount: 0
   eventEmitter: {fileID: 1098858961}
 --- !u!1001 &1106049355
@@ -4375,7 +4374,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 039bfbc41155af540bd51e4b89cad42b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FMODSFXManager
-  sfxVol: 0.75
 --- !u!224 &1587723372 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 9024945174957968193, guid: f557584a8d1d62e4e8d6404e04e68ef9, type: 3}

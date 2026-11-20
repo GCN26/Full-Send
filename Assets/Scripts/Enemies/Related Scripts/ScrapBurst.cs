@@ -18,6 +18,7 @@ public class ScrapBurst : MonoBehaviour
     public void shootScrap(Vector2 direction,float damp = 1)
     {
         rb.linearDamping = damp;
-        rb.AddForce(direction * speed);
+        rb.AddForce(direction * speed * Random.Range(1,2));
+        rb.transform.eulerAngles = new Vector3(0, 0, Random.Range(0, 359));
     }
 }

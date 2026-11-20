@@ -10,7 +10,7 @@ public class ScrapPickup : MonoBehaviour
     public PlayerMovement player;
     private float drawSpeed = 0.1125f;
     private float timer = 0;
-    private float playerDist = 5;
+    private float playerDist = 3;
 
     public float moveSpeed = 0.5f;
 
@@ -85,6 +85,7 @@ public class ScrapPickup : MonoBehaviour
     private void playerPickup()
     {
         GlobalBlackboard.blackboard.getScrap(scrapCount);
+        //Play sound here!
         Destroy(gameObject);
     }
 }

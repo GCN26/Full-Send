@@ -3775,7 +3775,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 039bfbc41155af540bd51e4b89cad42b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FMODSFXManager
-  sfxVol: 0.75
 --- !u!1 &397071565
 GameObject:
   m_ObjectHideFlags: 0
@@ -20049,7 +20048,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0e9265bad8c63f48bbf4164ac62e1fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FMODMusicManager
-  musicVol: 0.45
   enemyCount: 0
   eventEmitter: {fileID: 2049162650}
 --- !u!1 &2079243491
@@ -20769,7 +20767,7 @@ MonoBehaviour:
   antiAirTurret: {fileID: 3739030843855472977, guid: b1c6bd8a9dc842a4580f2f60af7c2194, type: 3}
   repairTurret: {fileID: 1241948285045637852, guid: e99a13d372eeb3f428f8924cff590410, type: 3}
   heavyTurret: {fileID: 7773997453488138184, guid: 1afa9e2f4f3ac564d829c046ebaa4bc0, type: 3}
-  antiShieldTurret: {fileID: 7773997453488138184, guid: 2331599f93f33b54cb993d95ed25337c, type: 3}
+  antiShieldTurret: {fileID: 4084515109118432366, guid: 2331599f93f33b54cb993d95ed25337c, type: 3}
   cannonTurret: {fileID: 4100996608660423323, guid: bac8fefc4e44c494382151733ae91403, type: 3}
   harvesterTurret: {fileID: 1745590495135316315, guid: 518f82e5c57a40646b12afba1e4ee70a, type: 3}
   stunTurret: {fileID: 7773997453488138184, guid: 92dd2df13adfe374ca30daa536466091, type: 3}

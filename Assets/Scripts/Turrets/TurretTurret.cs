@@ -34,6 +34,7 @@ public class TurretTurret : TurretBaseClass
     {
         base.Update();
         if (cannonRenderer != null) animateCannon(shootTimer * rateOfFire, frameCount);
+
         if (stunned)
         {
             stunFunc();
@@ -106,7 +107,6 @@ public class TurretTurret : TurretBaseClass
         GlobalBlackboard.blackboard.checkForAllyBullets();
 
         BulletScript shotBullet = bulletGO.GetComponent<BulletScript>();
-        shotBullet.shootBullet(BulletScript.bulletTeam.Player, bulletDamage, direction, bulletSpeed, shieldBullet, stunBullet: this.stunBullet, stunTime: this.stunTime);
 
         if(turretTypeStr == "Turret_Rocket")
         {
@@ -123,6 +123,7 @@ public class TurretTurret : TurretBaseClass
             stunB.stunTime = stunBulletTime;
             stunB.sizeAOE = splashAOE;
         }
+        shotBullet.shootBullet(BulletScript.bulletTeam.Player, bulletDamage, direction, bulletSpeed, shieldBullet, stunBullet: this.stunBullet, stunTime: this.stunTime);
     }
     private void animateCannon(float fireTime, int frameCount)
     {
@@ -132,7 +133,9 @@ public class TurretTurret : TurretBaseClass
 
     public override void UpdateTarget()
     {
-        if (target == null)
+        bool stunCond = (turretTypeStr == "Turret_Stun" && target != null && target.stunned);
+
+        if (target == null || stunCond)
         {
             float shortestDistance = Mathf.Infinity;
             EnemyBaseClass nearestEnemy = null;
@@ -140,7 +143,8 @@ public class TurretTurret : TurretBaseClass
             {
                 if(enemy == null) continue;
                 if (!enemy.targetable) continue;
-                if (turretTypeStr == "Turret_AntiShield" && enemy.shield <= 0) continue;
+                if (turretTypeStr == "Turret_Stun" && enemy.stunned) continue;
+                //if (turretTypeStr == "Turret_AntiShield" && enemy.shield <= 0) continue;
                 float distanceToEnemy = Vector3.Distance(transform.position, enemy.transform.position);
                 if (distanceToEnemy < shortestDistance)
                 {

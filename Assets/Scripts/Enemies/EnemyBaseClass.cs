@@ -356,6 +356,10 @@ public class EnemyBaseClass : MonoBehaviour
                 GetStunned(stun.stunTime);
             }
         }
+        else if (collision.CompareTag("ShieldBreakArea"))
+        {
+            TakeShieldDamage(10);
+        }
     }
     public void TakeDamage(int damage)
     {

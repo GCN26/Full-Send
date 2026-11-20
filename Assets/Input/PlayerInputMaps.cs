@@ -456,7 +456,7 @@ public partial class @PlayerInputMaps: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""9b55a0d6-83c1-494c-833d-1bf4405609d9"",
-                    ""path"": ""<Gamepad>/rightTrigger"",
+                    ""path"": ""<Gamepad>/leftTrigger"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";Gamepad"",

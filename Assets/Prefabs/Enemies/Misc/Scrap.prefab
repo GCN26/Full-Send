@@ -81,8 +81,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_MaskInteraction: 1
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 1, g: 1, b: 0, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 346ca6cc39a29aa4fa061319993649e3, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -244,7 +244,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScrapPickup
   scrapCount: 15
   scrapSprites:
-  - {fileID: 21300000, guid: 14559413dd4fdc74da47e8b8fc658724, type: 3}
+  - {fileID: 21300000, guid: 9f6c4b9ea7208aa4fa81dc8d651c173f, type: 3}
+  - {fileID: 21300000, guid: 8bf79c1d6c3332c4f9a65260cfe6a795, type: 3}
+  - {fileID: 21300000, guid: 55f7e597b14c74c4c8f1d3ac4206f9dd, type: 3}
+  - {fileID: 21300000, guid: 23eb40ad8b666fb4d952839a42c8f44d, type: 3}
   player: {fileID: 0}
   moveSpeed: 3
 --- !u!61 &-3599001725690376093

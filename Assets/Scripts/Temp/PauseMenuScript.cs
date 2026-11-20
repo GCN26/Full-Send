@@ -7,6 +7,7 @@ public class PauseMenuScript : MonoBehaviour
 
     public PlayerMovement player;
     private PlayerInputMaps inputs;
+    [SerializeField] private GameObject options;
 
     [SerializeField] private FSSceneLoad sceneLoader;
 
@@ -24,6 +25,7 @@ public class PauseMenuScript : MonoBehaviour
     private void OnDisable()
     {
         if(player == null) inputs.Disable();
+        options.SetActive(false);
     }
     public void pauseGame(InputAction.CallbackContext action)
     {
@@ -42,6 +44,7 @@ public class PauseMenuScript : MonoBehaviour
     }
     public void resumeGame()
     {
+        options.SetActive(false);
         foreach (GameObject go in pauseObjects)
         {
             go.SetActive(false);
@@ -61,5 +64,9 @@ public class PauseMenuScript : MonoBehaviour
     {
         Time.timeScale = 1;
         sceneLoader.fsLoadScene("MissionSelect");
+    }
+    public void toggleOptions()
+    {
+        options.SetActive(!options.activeSelf);
     }
 }

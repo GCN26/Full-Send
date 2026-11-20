@@ -8,7 +8,7 @@ public class FMODSFXManager : MonoBehaviour
     {
         get; private set;
     }
-    public float sfxVol = 0.5f;
+    //public float sfxVol = 0.5f;
 
     private string sfxVCAPath = "vca:/SFX";
     private VCA sfxVCA; 
@@ -29,7 +29,7 @@ public class FMODSFXManager : MonoBehaviour
     }
     public void Update()
     {
-        sfxVCA.setVolume(sfxVol);
+        sfxVCA.setVolume(VolumeMaster.instance.getSFXVol());
     }
     public void PlayOneShot(EventReference sound, Vector3 position)
     {

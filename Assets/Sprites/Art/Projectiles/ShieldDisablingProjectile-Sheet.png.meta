@@ -1,0 +1,555 @@
+fileFormatVersion: 2
+guid: 62de1855fe8d54740a8a187142b7f0a5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3006510229251091612
+    second: ShieldDisablingProjectile-Sheet_0
+  - first:
+      213: 7183938146041264925
+    second: ShieldDisablingProjectile-Sheet_1
+  - first:
+      213: -2677321980589502956
+    second: ShieldDisablingProjectile-Sheet_2
+  - first:
+      213: -4114234622490536986
+    second: ShieldDisablingProjectile-Sheet_3
+  - first:
+      213: -2967531821329157079
+    second: ShieldDisablingProjectile-Sheet_4
+  - first:
+      213: -2594602900193703970
+    second: ShieldDisablingProjectile-Sheet_5
+  - first:
+      213: 7998759178770403669
+    second: ShieldDisablingProjectile-Sheet_6
+  - first:
+      213: -8501027032403223858
+    second: ShieldDisablingProjectile-Sheet_7
+  - first:
+      213: 1497005378224287056
+    second: ShieldDisablingProjectile-Sheet_8
+  - first:
+      213: 1377023715286977884
+    second: ShieldDisablingProjectile-Sheet_9
+  - first:
+      213: -8808146311243400872
+    second: ShieldDisablingProjectile-Sheet_10
+  - first:
+      213: -8742406894430485496
+    second: ShieldDisablingProjectile-Sheet_11
+  - first:
+      213: 5128293823516804311
+    second: ShieldDisablingProjectile-Sheet_12
+  - first:
+      213: -3099540660323074227
+    second: ShieldDisablingProjectile-Sheet_13
+  - first:
+      213: 557037838393584093
+    second: ShieldDisablingProjectile-Sheet_14
+  - first:
+      213: -876896982921342796
+    second: ShieldDisablingProjectile-Sheet_15
+  - first:
+      213: 2292652337813075074
+    second: ShieldDisablingProjectile-Sheet_16
+  - first:
+      213: 8167959529526101322
+    second: ShieldDisablingProjectile-Sheet_17
+  - first:
+      213: 8172608546125245633
+    second: ShieldDisablingProjectile-Sheet_18
+  - first:
+      213: -1041719334276308572
+    second: ShieldDisablingProjectile-Sheet_19
+  - first:
+      213: -210550603696873926
+    second: ShieldDisablingProjectile-Sheet_20
+  - first:
+      213: 3153486079121794678
+    second: ShieldDisablingProjectile-Sheet_21
+  - first:
+      213: 811596889893952244
+    second: ShieldDisablingProjectile-Sheet_22
+  - first:
+      213: 3506215386498495132
+    second: ShieldDisablingProjectile-Sheet_23
+  - first:
+      213: -8716131888589592564
+    second: ShieldDisablingProjectile-Sheet_24
+  - first:
+      213: -8969102143005714281
+    second: ShieldDisablingProjectile-Sheet_25
+  - first:
+      213: 8757555854766573899
+    second: ShieldDisablingProjectile-Sheet_26
+  - first:
+      213: -6324903938856908397
+    second: ShieldDisablingProjectile-Sheet_27
+  - first:
+      213: 8114952853604197926
+    second: ShieldDisablingProjectile-Sheet_28
+  - first:
+      213: 6129256543707098140
+    second: ShieldDisablingProjectile-Sheet_29
+  - first:
+      213: 9197313781003932854
+    second: ShieldDisablingProjectile-Sheet_30
+  - first:
+      213: -5008768370041344468
+    second: ShieldDisablingProjectile-Sheet_31
+  - first:
+      213: 1019825891917354457
+    second: ShieldDisablingProjectile-Sheet_32
+  - first:
+      213: 335929915912622041
+    second: ShieldDisablingProjectile-Sheet_33
+  - first:
+      213: 5002718858730632071
+    second: ShieldDisablingProjectile-Sheet_34
+  - first:
+      213: 3884760509086618632
+    second: ShieldDisablingProjectile-Sheet_35
+  - first:
+      213: -5781958243712016265
+    second: ShieldDisablingProjectile-Sheet_36
+  - first:
+      213: 1335274874705551926
+    second: ShieldDisablingProjectile-Sheet_37
+  - first:
+      213: -1182617879544191597
+    second: ShieldDisablingProjectile-Sheet_38
+  - first:
+      213: -5736527805141948861
+    second: ShieldDisablingProjectile-Sheet_39
+  - first:
+      213: -7096168289285606960
+    second: ShieldDisablingProjectile-Sheet_40
+  - first:
+      213: 5533613319546530800
+    second: ShieldDisablingProjectile-Sheet_41
+  - first:
+      213: 5927717519972754417
+    second: ShieldDisablingProjectile-Sheet_42
+  - first:
+      213: 4208592419483518490
+    second: ShieldDisablingProjectile-Sheet_43
+  - first:
+      213: 8807854407702559462
+    second: ShieldDisablingProjectile-Sheet_44
+  - first:
+      213: 2289600998090624629
+    second: ShieldDisablingProjectile-Sheet_45
+  - first:
+      213: -809393066285540182
+    second: ShieldDisablingProjectile-Sheet_46
+  - first:
+      213: -8522105910956837179
+    second: ShieldDisablingProjectile-Sheet_47
+  - first:
+      213: 1089660496872611297
+    second: ShieldDisablingProjectile-Sheet_48
+  - first:
+      213: -8413898635842298303
+    second: ShieldDisablingProjectile-Sheet_49
+  - first:
+      213: 3275071153104428316
+    second: ShieldDisablingProjectile-Sheet_50
+  - first:
+      213: -2703108905973092375
+    second: ShieldDisablingProjectile-Sheet_51
+  - first:
+      213: -1452450808902665820
+    second: ShieldDisablingProjectile-Sheet_52
+  - first:
+      213: -1561359687158836146
+    second: ShieldDisablingProjectile-Sheet_53
+  - first:
+      213: 8981028394289123463
+    second: ShieldDisablingProjectile-Sheet_54
+  - first:
+      213: -1695052535877891055
+    second: ShieldDisablingProjectile-Sheet_55
+  - first:
+      213: -8579261613920828966
+    second: ShieldDisablingProjectile-Sheet_56
+  - first:
+      213: 3432993400993380104
+    second: ShieldDisablingProjectile-Sheet_57
+  - first:
+      213: 5351647334497530255
+    second: ShieldDisablingProjectile-Sheet_58
+  - first:
+      213: -7428458769381092715
+    second: ShieldDisablingProjectile-Sheet_59
+  - first:
+      213: -7045158510380343455
+    second: ShieldDisablingProjectile-Sheet_60
+  - first:
+      213: 8747156483328844472
+    second: ShieldDisablingProjectile-Sheet_61
+  - first:
+      213: 5564075893000811063
+    second: ShieldDisablingProjectile-Sheet_62
+  - first:
+      213: 6307512060733511502
+    second: ShieldDisablingProjectile-Sheet_63
+  - first:
+      213: 3375204105507800569
+    second: ShieldDisablingProjectile-Sheet_64
+  - first:
+      213: -6229516873358838921
+    second: ShieldDisablingProjectile-Sheet_65
+  - first:
+      213: -1442586655496205094
+    second: ShieldDisablingProjectile-Sheet_66
+  - first:
+      213: 3407101293539432445
+    second: ShieldDisablingProjectile-Sheet_67
+  - first:
+      213: -2156475489367953651
+    second: ShieldDisablingProjectile-Sheet_68
+  - first:
+      213: -6839585782061297557
+    second: ShieldDisablingProjectile-Sheet_69
+  - first:
+      213: 2530961095940789334
+    second: ShieldDisablingProjectile-Sheet_70
+  - first:
+      213: -3784429464806544151
+    second: ShieldDisablingProjectile-Sheet_71
+  - first:
+      213: -768855459979767875
+    second: ShieldDisablingProjectile-Sheet_72
+  - first:
+      213: 3436792551158185283
+    second: ShieldDisablingProjectile-Sheet_73
+  - first:
+      213: -1571300846434950418
+    second: ShieldDisablingProjectile-Sheet_74
+  - first:
+      213: 3404335410398845027
+    second: ShieldDisablingProjectile-Sheet_75
+  - first:
+      213: 7144533985233725326
+    second: ShieldDisablingProjectile-Sheet_76
+  - first:
+      213: -3990464299194863955
+    second: ShieldDisablingProjectile-Sheet_77
+  - first:
+      213: 1304689717419545123
+    second: ShieldDisablingProjectile-Sheet_78
+  - first:
+      213: 6730875781283112647
+    second: ShieldDisablingProjectile-Sheet_79
+  - first:
+      213: -2899616762397489830
+    second: ShieldDisablingProjectile-Sheet_80
+  - first:
+      213: 846632097049098383
+    second: ShieldDisablingProjectile-Sheet_81
+  - first:
+      213: 4450933619897692942
+    second: ShieldDisablingProjectile-Sheet_82
+  - first:
+      213: 5589978406812147756
+    second: ShieldDisablingProjectile-Sheet_83
+  - first:
+      213: 4771428099164355041
+    second: ShieldDisablingProjectile-Sheet_84
+  - first:
+      213: 4805260162772874774
+    second: ShieldDisablingProjectile-Sheet_85
+  - first:
+      213: -4023342698937839397
+    second: ShieldDisablingProjectile-Sheet_86
+  - first:
+      213: -2223196951609546055
+    second: ShieldDisablingProjectile-Sheet_87
+  - first:
+      213: -4148687717715425523
+    second: ShieldDisablingProjectile-Sheet_88
+  - first:
+      213: 2474583137506592177
+    second: ShieldDisablingProjectile-Sheet_89
+  - first:
+      213: -3571036107815291486
+    second: ShieldDisablingProjectile-Sheet_90
+  - first:
+      213: -4240762933962216669
+    second: ShieldDisablingProjectile-Sheet_91
+  - first:
+      213: 199820848152773160
+    second: ShieldDisablingProjectile-Sheet_92
+  - first:
+      213: 3900798368785722235
+    second: ShieldDisablingProjectile-Sheet_93
+  - first:
+      213: 6095325592046358777
+    second: ShieldDisablingProjectile-Sheet_94
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ShieldDisablingProjectile-Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 112
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9ce614df1549b920800000000000000
+      internalID: 3006510229251091612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldDisablingProjectile-Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 112
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1bfa238ea972b360800000000000000
+      internalID: 7183938146041264925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldDisablingProjectile-Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 112
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41e0e9df7dd38dad0800000000000000
+      internalID: -2677321980589502956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldDisablingProjectile-Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 112
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e396d3b86d47e6c0800000000000000
+      internalID: -4114234622490536986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldDisablingProjectile-Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 96
+        height: 112
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 924f10af78531d6d0800000000000000
+      internalID: -2967531821329157079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShieldDisablingProjectile-Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 96
+        height: 112
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed781c8b86e1efbd0800000000000000
+      internalID: -2594602900193703970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9914eae14ec12e54096e5e42d5bbf001
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":96.0,"y":112.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      ShieldDisablingProjectile-Sheet_0: 3006510229251091612
+      ShieldDisablingProjectile-Sheet_1: 7183938146041264925
+      ShieldDisablingProjectile-Sheet_2: -2677321980589502956
+      ShieldDisablingProjectile-Sheet_3: -4114234622490536986
+      ShieldDisablingProjectile-Sheet_4: -2967531821329157079
+      ShieldDisablingProjectile-Sheet_5: -2594602900193703970
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
