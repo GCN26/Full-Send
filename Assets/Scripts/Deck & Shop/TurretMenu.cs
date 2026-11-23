@@ -160,9 +160,16 @@ public class TurretMenu : MonoBehaviour
     }
     public void buyTurret(int index)
     {
-        GlobalBlackboard.buyShip(index);
-        //pageCount = (GlobalBlackboard.shipDeck.Count - 1) / itemsPerPage;
-        buttons.Add(addNewButton());
-        updateAllButtons();
+        if (GlobalBlackboard.buyShip(index))
+        {
+            //pageCount = (GlobalBlackboard.shipDeck.Count - 1) / itemsPerPage;
+            buttons.Add(addNewButton());
+            updateAllButtons();
+            buttons[buttons.Count - 1].clickMe();
+        }
+        else
+        {
+            Debug.Log("lmao youre broke");
+        }
     }
 }

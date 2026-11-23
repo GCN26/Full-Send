@@ -301,7 +301,7 @@ GameObject:
   - component: {fileID: 16978967702915838}
   - component: {fileID: 8788205199239055446}
   m_Layer: 5
-  m_Name: Button
+  m_Name: BuyButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -797,6 +797,7 @@ MonoBehaviour:
     hasStun: 0
   costText: {fileID: 7748399590436386920}
   buyButton: {fileID: 8788205199239055446}
+  buyButtonText: {fileID: 3571451527654052991}
   shopTurrets:
   - cannonSprite: {fileID: 0}
     pivotOffset: {x: 0, y: 0}
@@ -826,22 +827,22 @@ MonoBehaviour:
     pivotOffset: {x: 0, y: 0}
     dimensions: {x: 24, y: 25}
     zAngle: 180
-  - cannonSprite: {fileID: 7060382304381613216, guid: 15ec7964adda5284f911350e6db41e75, type: 3}
+  - cannonSprite: {fileID: 829095701466446690, guid: 65cc7a96d479fdc48888990dabb90beb, type: 3}
     pivotOffset: {x: 0, y: 0}
-    dimensions: {x: 24, y: 25}
-    zAngle: 180
+    dimensions: {x: 32, y: 32}
+    zAngle: 0
   - cannonSprite: {fileID: -2267162474680376750, guid: 2a371278e0759244aaf5ced61d7b328b, type: 3}
     pivotOffset: {x: 0, y: 0}
     dimensions: {x: 16, y: 29}
     zAngle: 180
-  - cannonSprite: {fileID: 7060382304381613216, guid: 15ec7964adda5284f911350e6db41e75, type: 3}
+  - cannonSprite: {fileID: -2121854623, guid: df0d920f5a0cf95498b9d66bf6057324, type: 3}
     pivotOffset: {x: 0, y: 0}
-    dimensions: {x: 24, y: 25}
-    zAngle: 180
-  - cannonSprite: {fileID: 7060382304381613216, guid: 15ec7964adda5284f911350e6db41e75, type: 3}
+    dimensions: {x: 32, y: 32}
+    zAngle: 0
+  - cannonSprite: {fileID: -3327729402481114498, guid: a858c1d4e5a7f7046bf7bb02dc284812, type: 3}
     pivotOffset: {x: 0, y: 0}
-    dimensions: {x: 24, y: 25}
-    zAngle: 180
+    dimensions: {x: 32, y: 32}
+    zAngle: 0
   turretSprite: {fileID: 6225581424154705404}
   cannonSprite: {fileID: 8220655742123756006}
 --- !u!1 &3614904335385424698
@@ -1417,7 +1418,7 @@ GameObject:
   - component: {fileID: 9024035636451911888}
   - component: {fileID: 3571451527654052991}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: BuyButton Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1689,7 +1690,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 185706233084725318, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 185706233084725318, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
@@ -1699,6 +1700,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 185706233084725318, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1292257487192537567}
     - target: {fileID: 185706233084725318, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
@@ -1716,12 +1721,20 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 185706233084725318, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: selectTurretToBuy
+      objectReference: {fileID: 0}
+    - target: {fileID: 185706233084725318, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
       value: updateMoney
       objectReference: {fileID: 0}
     - target: {fileID: 185706233084725318, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
       value: updateMoney
+      objectReference: {fileID: 0}
+    - target: {fileID: 185706233084725318, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ShopHandler, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 185706233084725318, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
@@ -1779,26 +1792,22 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 475814864794447042, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
-      propertyPath: m_text
-      value: Buy Repair $200
-      objectReference: {fileID: 0}
-    - target: {fileID: 652552799834005400, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
-      propertyPath: m_text
-      value: Buy Stun $100
-      objectReference: {fileID: 0}
     - target: {fileID: 788093698998387169, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 788093698998387169, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
-      value: 1
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 788093698998387169, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 788093698998387169, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1292257487192537567}
     - target: {fileID: 788093698998387169, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
@@ -1816,12 +1825,20 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 788093698998387169, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: selectTurretToBuy
+      objectReference: {fileID: 0}
+    - target: {fileID: 788093698998387169, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
-      value: updateMoney
+      value: selectTurretToBuy
       objectReference: {fileID: 0}
     - target: {fileID: 788093698998387169, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
       value: updateMoney
+      objectReference: {fileID: 0}
+    - target: {fileID: 788093698998387169, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ShopHandler, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 788093698998387169, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
@@ -1833,7 +1850,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 788093698998387169, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_IntArgument
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 788093698998387169, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -1845,7 +1862,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 870921149544393487, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 870921149544393487, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
@@ -1855,6 +1872,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 870921149544393487, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1292257487192537567}
     - target: {fileID: 870921149544393487, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
@@ -1872,12 +1893,20 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 870921149544393487, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: selectTurretToBuy
+      objectReference: {fileID: 0}
+    - target: {fileID: 870921149544393487, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
       value: updateMoney
       objectReference: {fileID: 0}
     - target: {fileID: 870921149544393487, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
       value: updateMoney
+      objectReference: {fileID: 0}
+    - target: {fileID: 870921149544393487, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ShopHandler, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 870921149544393487, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
@@ -1898,10 +1927,6 @@ PrefabInstance:
     - target: {fileID: 870921149544393487, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 977989648302838792, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
-      propertyPath: m_text
-      value: Buy Gunner $100
       objectReference: {fileID: 0}
     - target: {fileID: 1032125266719561126, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_AnchorMax.y
@@ -2137,12 +2162,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2398470706445627741, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2398470706445627741, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2398470706445627741, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1292257487192537567}
     - target: {fileID: 2398470706445627741, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
@@ -2152,8 +2181,16 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2398470706445627741, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: selectTurretToBuy
+      objectReference: {fileID: 0}
+    - target: {fileID: 2398470706445627741, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
       value: updateMoney
+      objectReference: {fileID: 0}
+    - target: {fileID: 2398470706445627741, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ShopHandler, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 2398470706445627741, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
@@ -2283,10 +2320,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4106882604745256379, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
-      propertyPath: m_text
-      value: Buy Rocket $150
-      objectReference: {fileID: 0}
     - target: {fileID: 4280291053667973329, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -2323,10 +2356,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4835062605115326670, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
-      propertyPath: m_text
-      value: Buy AntiShield $100
-      objectReference: {fileID: 0}
     - target: {fileID: 4895245423439316426, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -2349,12 +2378,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4953074406437855268, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4953074406437855268, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4953074406437855268, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1292257487192537567}
     - target: {fileID: 4953074406437855268, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
@@ -2364,8 +2397,16 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4953074406437855268, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: selectTurretToBuy
+      objectReference: {fileID: 0}
+    - target: {fileID: 4953074406437855268, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
       value: updateMoney
+      objectReference: {fileID: 0}
+    - target: {fileID: 4953074406437855268, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ShopHandler, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 4953074406437855268, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
@@ -2443,10 +2484,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Turret Placement Menu
       objectReference: {fileID: 0}
-    - target: {fileID: 5562614191431767151, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
-      propertyPath: m_text
-      value: Buy Heavy $120
-      objectReference: {fileID: 0}
     - target: {fileID: 5709976522919452528, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -2462,10 +2499,6 @@ PrefabInstance:
     - target: {fileID: 5709976522919452528, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6096957330389443934, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
-      propertyPath: m_text
-      value: Buy Harvester $200
       objectReference: {fileID: 0}
     - target: {fileID: 6304056028835596167, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_AnchorMax.x
@@ -2591,22 +2624,18 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7083570562406865945, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
-      propertyPath: m_text
-      value: Buy AntiAir $150
-      objectReference: {fileID: 0}
-    - target: {fileID: 7298778443501591757, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
-      propertyPath: m_text
-      value: Buy Cannon $200
-      objectReference: {fileID: 0}
     - target: {fileID: 7408027509602021766, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7408027509602021766, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7408027509602021766, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1292257487192537567}
     - target: {fileID: 7408027509602021766, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
@@ -2616,8 +2645,16 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7408027509602021766, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: selectTurretToBuy
+      objectReference: {fileID: 0}
+    - target: {fileID: 7408027509602021766, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
       value: updateMoney
+      objectReference: {fileID: 0}
+    - target: {fileID: 7408027509602021766, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ShopHandler, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 7408027509602021766, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
@@ -2693,12 +2730,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7933892262913404325, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7933892262913404325, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7933892262913404325, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1292257487192537567}
     - target: {fileID: 7933892262913404325, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
@@ -2708,8 +2749,16 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7933892262913404325, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: selectTurretToBuy
+      objectReference: {fileID: 0}
+    - target: {fileID: 7933892262913404325, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
       value: updateMoney
+      objectReference: {fileID: 0}
+    - target: {fileID: 7933892262913404325, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ShopHandler, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 7933892262913404325, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
@@ -2761,7 +2810,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8467948985048057539, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8467948985048057539, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
@@ -2772,13 +2821,21 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8467948985048057539, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[3].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8467948985048057539, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1292257487192537567}
+    - target: {fileID: 8467948985048057539, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
       objectReference: {fileID: 1292257487192537567}
     - target: {fileID: 8467948985048057539, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Target
       value: 
-      objectReference: {fileID: 1292257487192537567}
+      objectReference: {fileID: 0}
     - target: {fileID: 8467948985048057539, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
       value: 2
@@ -2788,12 +2845,24 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8467948985048057539, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[3].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8467948985048057539, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: selectTurretToBuy
+      objectReference: {fileID: 0}
+    - target: {fileID: 8467948985048057539, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
       value: updateMoney
       objectReference: {fileID: 0}
     - target: {fileID: 8467948985048057539, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
-      value: updateMoney
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8467948985048057539, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ShopHandler, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 8467948985048057539, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
@@ -2801,6 +2870,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8467948985048057539, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
+      value: ShopHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8467948985048057539, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[3].m_TargetAssemblyTypeName
       value: ShopHandler, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 8467948985048057539, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
@@ -2813,7 +2886,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8467948985048057539, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8509514981448399910, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_Pivot.x
@@ -2965,12 +3038,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9119189211670313930, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9119189211670313930, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 9119189211670313930, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1292257487192537567}
     - target: {fileID: 9119189211670313930, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
@@ -2980,8 +3057,16 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 9119189211670313930, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: selectTurretToBuy
+      objectReference: {fileID: 0}
+    - target: {fileID: 9119189211670313930, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
       value: updateMoney
+      objectReference: {fileID: 0}
+    - target: {fileID: 9119189211670313930, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ShopHandler, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 9119189211670313930, guid: 8646995a8bfa4c644867dcab01ffdc4a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName

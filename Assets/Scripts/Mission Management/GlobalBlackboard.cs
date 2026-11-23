@@ -112,13 +112,15 @@ public class GlobalBlackboard : MonoBehaviour
             shipDeck.Add(addShip(7));
         }
     }
-    public static void buyShip(int index)
+    public static bool buyShip(int index)
     {
         if(money >= baseTurrets[index].cost)
         {
             money -= baseTurrets[index].cost;
             shipDeck.Add(addShip(index));
+            return true;
         }
+        return false;
     }
     public static ShipCard addShip(int typeInt)
     {

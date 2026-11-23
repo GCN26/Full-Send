@@ -8,7 +8,7 @@ public class UpgradeUIPanel : MonoBehaviour
     [SerializeField] private Sprite barEmpty,barFilled;
     public int upgradeCount;
     [SerializeField] private int maxUpgradeCount = 3;
-    [SerializeField] private Button downB, upB;
+    public Button downB, upB;
 
     public int minUpgradeAmt = 0;
 
@@ -30,12 +30,18 @@ public class UpgradeUIPanel : MonoBehaviour
         upgradeCount++;
         upgradeCount = Mathf.Min(maxUpgradeCount, upgradeCount);
         changeSprites();
+        cost = ((upgradeCount - minUpgradeAmt) * Upgrade.cost);
+        handler.updateTotalCostTMP();
+        buttonCost.text = "Cost: $" + cost;
     }
     public void decreaseUpgrade() 
     { 
         upgradeCount--;
         upgradeCount = Mathf.Max(minUpgradeAmt, upgradeCount);
         changeSprites();
+        cost = ((upgradeCount - minUpgradeAmt) * Upgrade.cost);
+        handler.updateTotalCostTMP();
+        buttonCost.text = "Cost: $" + cost;
     }
     public void changeSprites()
     {
@@ -48,9 +54,6 @@ public class UpgradeUIPanel : MonoBehaviour
             upgradeBars[i].sprite = barFilled;
         }
 
-        cost = ((upgradeCount - minUpgradeAmt) * Upgrade.cost);
-        buttonCost.text = "Cost: $" + cost;
-        handler.updateTotalCostTMP();
 
         if (upgradeCount == minUpgradeAmt) downB.gameObject.SetActive(false);
         else if (!downB.gameObject.activeSelf) downB.gameObject.SetActive(true);

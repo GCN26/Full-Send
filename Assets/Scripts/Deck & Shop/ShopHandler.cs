@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -20,9 +21,11 @@ public class ShopHandler : MonoBehaviour
 
     public TextMeshProUGUI costText;
     public Button buyButton;
+    public TextMeshProUGUI buyButtonText;
 
     [SerializeField] private List<turretShopDisplay> shopTurrets;
     [SerializeField] private Image turretSprite, cannonSprite;
+    private bool upgradeMode = false;
 
     void Start()
     {
@@ -72,6 +75,7 @@ public class ShopHandler : MonoBehaviour
     }
     public void enableRelevantButtons(GlobalBlackboard.ShipCard ship)
     {
+       // enableUpgrade();
         shipRef = ship;
         int maxUpgradeCount = 3;
         //NOTE - Might have to rework if upgrade counts get changed
@@ -101,6 +105,29 @@ public class ShopHandler : MonoBehaviour
         {
             upgrade.changeSprites();
         }
+    }
+    public void enableRelevantButtonsBuyMode(GlobalBlackboard.ShipCard ship)
+    {
+        // enableUpgrade();
+        shipRef = ship;
+        int maxUpgradeCount = 3;
+        //NOTE - Might have to rework if upgrade counts get changed
+        upgradeUIPanels[0].gameObject.SetActive(true); //health
+        upgradeUIPanels[1].gameObject.SetActive(ship.hasBullets);
+        upgradeUIPanels[2].gameObject.SetActive(ship.hasRange);
+        upgradeUIPanels[3].gameObject.SetActive(ship.hasROF);
+        upgradeUIPanels[4].gameObject.SetActive(ship.hasAOE);
+        upgradeUIPanels[5].gameObject.SetActive(ship.hasTargetUpgrade);
+        upgradeUIPanels[6].gameObject.SetActive(ship.hasStun);
+
+        cannonSprite.sprite = shopTurrets[ship.typeInt].cannonSprite;
+        cannonSprite.rectTransform.localPosition = shopTurrets[ship.typeInt].pivotOffset;
+        cannonSprite.rectTransform.pivot = shopTurrets[ship.typeInt].cannonSprite.pivot / shopTurrets[ship.typeInt].dimensions;
+        cannonSprite.rectTransform.sizeDelta = shopTurrets[ship.typeInt].dimensions * 10;
+        cannonSprite.transform.localEulerAngles = new Vector3(0, 0, shopTurrets[ship.typeInt].zAngle);
+
+        costText.text = "Total Cost: $" + GlobalBlackboard.baseTurrets[ship.typeInt].cost;
+
     }
 
     public void purchaseAllUpgrades()
@@ -144,10 +171,63 @@ public class ShopHandler : MonoBehaviour
         }
         costText.text = "Total Cost: $" + totalCost;
 
-        buyButton.interactable = totalCost > 0;
+        if(upgradeMode) buyButton.interactable = totalCost > 0;
         //updateMoney();
     }
+    public void selectTurretToUpgrade(int listIndex)
+    {
+        buyButtonText.text = "Buy Upgrades";
+        changeButtonToUpgrade();
+        enableUpgrade();
+        buyButton.interactable = false;
+        enableRelevantButtons(GlobalBlackboard.shipDeck[listIndex]);
+    }
 
+    public void selectTurretToBuy(int index)
+    {
+        buyButtonText.text = "Buy Turret";
+        changeButtonToBuy(index);
+        disableUpgrade();
+        buyButton.interactable = true;
+
+        GlobalBlackboard.ShipCard tempShip = new(index);
+        enableRelevantButtonsBuyMode(tempShip);
+
+        costText.text = "Total Cost: $" + GlobalBlackboard.baseTurrets[index].cost;
+        menu.turretStats.text = "";
+    }
+    public void disableUpgrade()
+    {
+        foreach(UpgradeUIPanel panel in upgradeUIPanels)
+        {
+            panel.downB.interactable = false;
+            panel.upB.interactable = false;
+        }
+        buyButton.interactable = true;
+        upgradeMode = false;
+    }
+    public void enableUpgrade()
+    {
+        foreach (UpgradeUIPanel panel in upgradeUIPanels)
+        {
+            panel.downB.interactable = true;
+            panel.upB.interactable = true;
+        }
+        upgradeMode = true;
+    }
+    private void changeButtonToBuy(int index)
+    {
+        buyButton.onClick.RemoveAllListeners();
+        buyButton.onClick.AddListener(() => menu.buyTurret(index));
+        buyButton.interactable = true;
+        costText.text = "Total Cost: $" + GlobalBlackboard.baseTurrets[index].cost;
+    }
+    private void changeButtonToUpgrade()
+    {
+        buyButton.onClick.RemoveAllListeners();
+        buyButton.onClick.AddListener(() => purchaseAllUpgrades());
+        buyButton.interactable = false;
+    }
     [System.Serializable]
     public class upgrade
     {
