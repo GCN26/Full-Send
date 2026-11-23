@@ -7,6 +7,7 @@ public class FSSceneLoad : MonoBehaviour
     public void fsLoadScene(string sceneName)
     {
         screen.SetActive(true);
+        GlobalBlackboard.cleanShips();
         AsyncOperation loadingOperation = SceneManager.LoadSceneAsync(sceneName);
     }
 }

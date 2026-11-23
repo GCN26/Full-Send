@@ -1,0 +1,1409 @@
+fileFormatVersion: 2
+guid: 0379e4722a5e81e438be41febdadce7b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8161295933990557292
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_0
+  - first:
+      213: 4079941454528619557
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_1
+  - first:
+      213: -1812853874526449098
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_2
+  - first:
+      213: 3737498692058161750
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_3
+  - first:
+      213: -112419463428762714
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_4
+  - first:
+      213: 5551686471400059972
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_5
+  - first:
+      213: 5898939151919735485
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_6
+  - first:
+      213: -1042265813977382075
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_7
+  - first:
+      213: -1570398116013931307
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_8
+  - first:
+      213: 1554952617811271989
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_9
+  - first:
+      213: 7051643205927415538
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_10
+  - first:
+      213: 2192965608503543173
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_11
+  - first:
+      213: -339251014083446782
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_12
+  - first:
+      213: 7256503588506561031
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_13
+  - first:
+      213: -8546835664609466763
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_14
+  - first:
+      213: -3436299258763169208
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_15
+  - first:
+      213: 8805607000454413970
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_16
+  - first:
+      213: -2606518065635956468
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_17
+  - first:
+      213: -4096111894536492848
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_18
+  - first:
+      213: -3982301766191901233
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_19
+  - first:
+      213: -2689753870103043255
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_20
+  - first:
+      213: 3941226597206522955
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_21
+  - first:
+      213: 7663689508969598090
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_22
+  - first:
+      213: 408513056879575041
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_23
+  - first:
+      213: 3659673733767748044
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_24
+  - first:
+      213: -7409064702821171716
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_25
+  - first:
+      213: 890747816041335338
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_26
+  - first:
+      213: -8922430130409458058
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_27
+  - first:
+      213: -7835757653737955549
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_28
+  - first:
+      213: -3834778583496310275
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_29
+  - first:
+      213: 4530133221674759056
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_30
+  - first:
+      213: 6742252366448288162
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_31
+  - first:
+      213: -5139004292102659091
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_32
+  - first:
+      213: 2004936598769039417
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_33
+  - first:
+      213: 2364856371918446624
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_34
+  - first:
+      213: 865792876087615707
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_35
+  - first:
+      213: 8794683402376235919
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_36
+  - first:
+      213: -7292800522303481704
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_37
+  - first:
+      213: -1307421786886516615
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_38
+  - first:
+      213: 2260077049150382135
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_39
+  - first:
+      213: 559002538769841329
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_40
+  - first:
+      213: -1998258037150882836
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_41
+  - first:
+      213: 4923747634095868748
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_42
+  - first:
+      213: 5228086195459172248
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_43
+  - first:
+      213: 8467079572675115370
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_44
+  - first:
+      213: -3178948572212652479
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_45
+  - first:
+      213: 3756755167770895377
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_46
+  - first:
+      213: -3991767178624494093
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_47
+  - first:
+      213: -5990604570579356120
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_48
+  - first:
+      213: -347951957429050879
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_49
+  - first:
+      213: -1513099709772329508
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_50
+  - first:
+      213: -310035326716674719
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_51
+  - first:
+      213: 3860008379490618220
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_52
+  - first:
+      213: 6900120696739008205
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_53
+  - first:
+      213: 3754026385314373392
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_54
+  - first:
+      213: 4498279412595090155
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_55
+  - first:
+      213: 486434995532523433
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_56
+  - first:
+      213: 5614154531408223488
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_57
+  - first:
+      213: 8710259185691250904
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_58
+  - first:
+      213: -6209927531846359612
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_59
+  - first:
+      213: 8860527614867190110
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_60
+  - first:
+      213: 1864426720017204438
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_61
+  - first:
+      213: 7154007043767716939
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_62
+  - first:
+      213: 252885643773663111
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_63
+  - first:
+      213: 2834012437547774747
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_64
+  - first:
+      213: 7410584116431081524
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_65
+  - first:
+      213: -4476954409017959608
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_66
+  - first:
+      213: -2496782678252742820
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_67
+  - first:
+      213: -3446757030332745819
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_68
+  - first:
+      213: 6429983876078346577
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_69
+  - first:
+      213: -4325987190504599804
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_70
+  - first:
+      213: -4857413944673409680
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_71
+  - first:
+      213: -2264678444033087361
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_72
+  - first:
+      213: -6428496767490355967
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_73
+  - first:
+      213: 3278015202059757329
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_74
+  - first:
+      213: -5876724030251310907
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_75
+  - first:
+      213: 3492817088704024385
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_76
+  - first:
+      213: -2367202791728550724
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_77
+  - first:
+      213: -2328646246323542334
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_78
+  - first:
+      213: 9078631235972916878
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_79
+  - first:
+      213: -8442281701170177995
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_80
+  - first:
+      213: 5499633893948000293
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_81
+  - first:
+      213: 4253809362742196158
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_82
+  - first:
+      213: 812823785082758528
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_83
+  - first:
+      213: -1801448294584500140
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_84
+  - first:
+      213: -8890901088587379512
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_85
+  - first:
+      213: -4168780500963296880
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_86
+  - first:
+      213: 8097589228008512771
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_87
+  - first:
+      213: 8212247328443045969
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_88
+  - first:
+      213: 1623330787522034888
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_89
+  - first:
+      213: -6384602749109961452
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_90
+  - first:
+      213: 5308303300586171732
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_91
+  - first:
+      213: 8529858944568791156
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_92
+  - first:
+      213: 9055454595970702988
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_93
+  - first:
+      213: -3620584058777335647
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_94
+  - first:
+      213: 8915387621582467386
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_95
+  - first:
+      213: 1385082554040756594
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_96
+  - first:
+      213: -9207875279897953281
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_97
+  - first:
+      213: 3767515617095495104
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_98
+  - first:
+      213: -7499208463166862939
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_99
+  - first:
+      213: 2740163061363291684
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_100
+  - first:
+      213: -898716359966570974
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_101
+  - first:
+      213: -6169483357750198524
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_102
+  - first:
+      213: 3037759773450670478
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_103
+  - first:
+      213: 9115590088061171681
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_104
+  - first:
+      213: -5503335409615133681
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_105
+  - first:
+      213: 7808838596772181861
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_106
+  - first:
+      213: -2340021222007389282
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_107
+  - first:
+      213: -4601894957160895633
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_108
+  - first:
+      213: 590187012963248870
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_109
+  - first:
+      213: 65857644199064589
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_110
+  - first:
+      213: 8806185999079217572
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_111
+  - first:
+      213: -3691193832965015506
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_112
+  - first:
+      213: 6284745102706472267
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_113
+  - first:
+      213: 1877642993749217642
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_114
+  - first:
+      213: -6900371177350524422
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_115
+  - first:
+      213: 155309508112957014
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_116
+  - first:
+      213: -1401047536849568560
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_117
+  - first:
+      213: -4761624838919427954
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_118
+  - first:
+      213: 1355115092981620527
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_119
+  - first:
+      213: -4663848884022123068
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_120
+  - first:
+      213: 5381582148322571978
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_121
+  - first:
+      213: -6981581637951367448
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_122
+  - first:
+      213: 8376512208561436006
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_123
+  - first:
+      213: 7836955569190389595
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_124
+  - first:
+      213: 489569613287608827
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_125
+  - first:
+      213: 7570367742295555026
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_126
+  - first:
+      213: -2795441441860628393
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_127
+  - first:
+      213: -2599625341744784672
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_128
+  - first:
+      213: 6064041303480661710
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_129
+  - first:
+      213: 5625312602952174440
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_130
+  - first:
+      213: -5813147273040693522
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_131
+  - first:
+      213: -4251873933497585970
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_132
+  - first:
+      213: -6571005228550235322
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_133
+  - first:
+      213: 7060005368319148392
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_134
+  - first:
+      213: 6285749297976960508
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_135
+  - first:
+      213: -886057149799322222
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_136
+  - first:
+      213: -4404452986058245597
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_137
+  - first:
+      213: 7956086631981952471
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_138
+  - first:
+      213: 6650173085870858261
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_139
+  - first:
+      213: -8465817683333337896
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_140
+  - first:
+      213: -343556276977474977
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_141
+  - first:
+      213: -7762984724799384780
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_142
+  - first:
+      213: 1327301728490319076
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_143
+  - first:
+      213: -1984708301256047933
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_144
+  - first:
+      213: 169336003204612180
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_145
+  - first:
+      213: -5673667491845941278
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_146
+  - first:
+      213: -9107816139380908227
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_147
+  - first:
+      213: 6877391832187173036
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_148
+  - first:
+      213: -5165239683976412546
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_149
+  - first:
+      213: -4238559026624436992
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_150
+  - first:
+      213: -27824126658556501
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_151
+  - first:
+      213: -4171480247230505633
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_152
+  - first:
+      213: 6567192592478716943
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_153
+  - first:
+      213: 7752666645057785443
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_154
+  - first:
+      213: 4826764207222403190
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_155
+  - first:
+      213: 6574189896953389553
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_156
+  - first:
+      213: -3090171308478400391
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_157
+  - first:
+      213: 7012269008047427297
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_158
+  - first:
+      213: -1641599193905132729
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_159
+  - first:
+      213: -5248659995911177039
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_160
+  - first:
+      213: 519011093055954469
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_161
+  - first:
+      213: -8136246019714783730
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_162
+  - first:
+      213: -1513759193748285540
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_163
+  - first:
+      213: 4945380831439863288
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_164
+  - first:
+      213: -5186947750819965968
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_165
+  - first:
+      213: 7125133105899558998
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_166
+  - first:
+      213: -1797392656830794789
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_167
+  - first:
+      213: 2611732736021655158
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_168
+  - first:
+      213: -5865862349821026949
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_169
+  - first:
+      213: 1561669043311312233
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_170
+  - first:
+      213: -2008628098067128247
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_171
+  - first:
+      213: -1667367592228832578
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_172
+  - first:
+      213: -3150251559459449357
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_173
+  - first:
+      213: -690958644144006163
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_174
+  - first:
+      213: -7105604807976059352
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_175
+  - first:
+      213: -1151900685371252676
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_176
+  - first:
+      213: -4909305509865228313
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_177
+  - first:
+      213: 2889603802373704397
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_178
+  - first:
+      213: 7888128559787081501
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_179
+  - first:
+      213: 3911720745012294896
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_180
+  - first:
+      213: -4563388694702020857
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_181
+  - first:
+      213: -2498315994059866199
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_182
+  - first:
+      213: 686487421790592150
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_183
+  - first:
+      213: -7658855446674138972
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_184
+  - first:
+      213: 4679298756342360484
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_185
+  - first:
+      213: -3373583362344089178
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_186
+  - first:
+      213: 5738481853503830220
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_187
+  - first:
+      213: 2947220240168233061
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_188
+  - first:
+      213: 4728866391678710234
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_189
+  - first:
+      213: 2164729467729964755
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_190
+  - first:
+      213: -8718714289554183885
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_191
+  - first:
+      213: 7816133929270263794
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_192
+  - first:
+      213: 8770989724294247812
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_193
+  - first:
+      213: -3728633819861002183
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_194
+  - first:
+      213: 2356833701173053824
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_195
+  - first:
+      213: 2122677409504087666
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_196
+  - first:
+      213: -3470163247116826382
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_197
+  - first:
+      213: 1079786501386844098
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_198
+  - first:
+      213: 2658373157732084496
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_199
+  - first:
+      213: 3781479311253480852
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_200
+  - first:
+      213: -4101035701057931913
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_201
+  - first:
+      213: -5686758589821967221
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_202
+  - first:
+      213: 3612299723789515225
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_203
+  - first:
+      213: 3061222477593538543
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_204
+  - first:
+      213: 41718796375169704
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_205
+  - first:
+      213: -7331741486159814933
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_206
+  - first:
+      213: 496905252021880068
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_207
+  - first:
+      213: -6099125894816022423
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_208
+  - first:
+      213: 8052065776544107943
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_209
+  - first:
+      213: 1417322122458809410
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_210
+  - first:
+      213: -3496469480888129469
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_211
+  - first:
+      213: 921481413975634133
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_212
+  - first:
+      213: 221173349414960143
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_213
+  - first:
+      213: -8356813446608081630
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_214
+  - first:
+      213: -7546485710392460274
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_215
+  - first:
+      213: 6012084797786220482
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_216
+  - first:
+      213: 8812593079151385272
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_217
+  - first:
+      213: 4679061686292259528
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_218
+  - first:
+      213: -4594745081659789607
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_219
+  - first:
+      213: 2101681269050578318
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_220
+  - first:
+      213: 2108018208661712442
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_221
+  - first:
+      213: -1839995262994516477
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_222
+  - first:
+      213: -5338518932508932981
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_223
+  - first:
+      213: -3294454758526928919
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_224
+  - first:
+      213: 931817631880434299
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_225
+  - first:
+      213: 2901991036895321914
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_226
+  - first:
+      213: 5575217139278812314
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_227
+  - first:
+      213: 4433074274146333459
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_228
+  - first:
+      213: -8297405332841813888
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_229
+  - first:
+      213: -7388680849646036125
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_230
+  - first:
+      213: -5996588843201431148
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_231
+  - first:
+      213: -5264301086814024805
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_232
+  - first:
+      213: 502325853391128396
+    second: Full_Send_Hi-Fi_Title_Logo-Sheet_233
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Full_Send_Hi-Fi_Title_Logo-Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1200
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49927a3a6904dbe80800000000000000
+      internalID: -8161295933990557292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Hi-Fi_Title_Logo-Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 1200
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 524a19de22dde9830800000000000000
+      internalID: 4079941454528619557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Hi-Fi_Title_Logo-Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 1200
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 632192b810377d6e0800000000000000
+      internalID: -1812853874526449098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Hi-Fi_Title_Logo-Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 1200
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6522d9022434ed330800000000000000
+      internalID: 3737498692058161750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Hi-Fi_Title_Logo-Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 1200
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a31d78f71b907ef0800000000000000
+      internalID: -112419463428762714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Hi-Fi_Title_Logo-Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 900
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44474208e6d8b0d40800000000000000
+      internalID: 5551686471400059972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Hi-Fi_Title_Logo-Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 900
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db2e1dd97ed3dd150800000000000000
+      internalID: 5898939151919735485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Hi-Fi_Title_Logo-Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 900
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 543485ca3c02981f0800000000000000
+      internalID: -1042265813977382075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Hi-Fi_Title_Logo-Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 900
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d40c0bdb33d43ae0800000000000000
+      internalID: -1570398116013931307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Hi-Fi_Title_Logo-Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 900
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 531643bda2d449510800000000000000
+      internalID: 1554952617811271989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Hi-Fi_Title_Logo-Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 600
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fea91472287cd160800000000000000
+      internalID: 7051643205927415538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Hi-Fi_Title_Logo-Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 600
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58580832a9afe6e10800000000000000
+      internalID: 2192965608503543173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Hi-Fi_Title_Logo-Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 600
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2087dd7000dba4bf0800000000000000
+      internalID: -339251014083446782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Hi-Fi_Title_Logo-Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 600
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70ae740319744b460800000000000000
+      internalID: 7256503588506561031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Hi-Fi_Title_Logo-Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 600
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57620510f3a836980800000000000000
+      internalID: -8546835664609466763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Hi-Fi_Title_Logo-Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 300
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 842bb7bc700df40d0800000000000000
+      internalID: -3436299258763169208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Hi-Fi_Title_Logo-Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 300
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29e37cda9ecc33a70800000000000000
+      internalID: 8805607000454413970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Hi-Fi_Title_Logo-Sheet_17
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 300
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c09612511a9c3dbd0800000000000000
+      internalID: -2606518065635956468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Hi-Fi_Title_Logo-Sheet_18
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 300
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d866ed1fefa727c0800000000000000
+      internalID: -4096111894536492848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Hi-Fi_Title_Logo-Sheet_19
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 300
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc598bd84a50cb8c0800000000000000
+      internalID: -3982301766191901233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Hi-Fi_Title_Logo-Sheet_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 943a6472b131caad0800000000000000
+      internalID: -2689753870103043255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Hi-Fi_Title_Logo-Sheet_21
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 0
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4cf0d965bc02b630800000000000000
+      internalID: 3941226597206522955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Hi-Fi_Title_Logo-Sheet_22
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 0
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8c45032105ea5a60800000000000000
+      internalID: 7663689508969598090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Hi-Fi_Title_Logo-Sheet_23
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 0
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1008a69f5745ba500800000000000000
+      internalID: 408513056879575041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Full_Send_Hi-Fi_Title_Logo-Sheet_24
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 0
+        width: 300
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc9dd0ffed5c9c230800000000000000
+      internalID: 3659673733767748044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d1becad95703ec6498387725f5d1dcef
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":5.0,"y":5.0},"gridSpriteSize":{"x":300.0,"y":300.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Full_Send_Hi-Fi_Title_Logo-Sheet_0: -8161295933990557292
+      Full_Send_Hi-Fi_Title_Logo-Sheet_1: 4079941454528619557
+      Full_Send_Hi-Fi_Title_Logo-Sheet_10: 7051643205927415538
+      Full_Send_Hi-Fi_Title_Logo-Sheet_11: 2192965608503543173
+      Full_Send_Hi-Fi_Title_Logo-Sheet_12: -339251014083446782
+      Full_Send_Hi-Fi_Title_Logo-Sheet_13: 7256503588506561031
+      Full_Send_Hi-Fi_Title_Logo-Sheet_14: -8546835664609466763
+      Full_Send_Hi-Fi_Title_Logo-Sheet_15: -3436299258763169208
+      Full_Send_Hi-Fi_Title_Logo-Sheet_16: 8805607000454413970
+      Full_Send_Hi-Fi_Title_Logo-Sheet_17: -2606518065635956468
+      Full_Send_Hi-Fi_Title_Logo-Sheet_18: -4096111894536492848
+      Full_Send_Hi-Fi_Title_Logo-Sheet_19: -3982301766191901233
+      Full_Send_Hi-Fi_Title_Logo-Sheet_2: -1812853874526449098
+      Full_Send_Hi-Fi_Title_Logo-Sheet_20: -2689753870103043255
+      Full_Send_Hi-Fi_Title_Logo-Sheet_21: 3941226597206522955
+      Full_Send_Hi-Fi_Title_Logo-Sheet_22: 7663689508969598090
+      Full_Send_Hi-Fi_Title_Logo-Sheet_23: 408513056879575041
+      Full_Send_Hi-Fi_Title_Logo-Sheet_24: 3659673733767748044
+      Full_Send_Hi-Fi_Title_Logo-Sheet_3: 3737498692058161750
+      Full_Send_Hi-Fi_Title_Logo-Sheet_4: -112419463428762714
+      Full_Send_Hi-Fi_Title_Logo-Sheet_5: 5551686471400059972
+      Full_Send_Hi-Fi_Title_Logo-Sheet_6: 5898939151919735485
+      Full_Send_Hi-Fi_Title_Logo-Sheet_7: -1042265813977382075
+      Full_Send_Hi-Fi_Title_Logo-Sheet_8: -1570398116013931307
+      Full_Send_Hi-Fi_Title_Logo-Sheet_9: 1554952617811271989
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

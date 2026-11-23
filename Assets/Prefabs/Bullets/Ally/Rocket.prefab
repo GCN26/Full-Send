@@ -179,6 +179,8 @@ MonoBehaviour:
   direction: {x: 0, y: 0}
   bulletSpeed: 0
   shieldBullet: 0
+  stunBullet: 0
+  stunTime: 0
 --- !u!114 &1165723147497607038
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216,7 +218,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RocketAOE
   sizeAOE: 1
   bulletScript: {fileID: 7114014544856665533}
-  splashPrefab: {fileID: 678978438138353196, guid: 5a277eb3e90205e4d861a900629ea717, type: 3}
+  splashPrefab: {fileID: 678978438138353196, guid: 4dc65c39d9515b044b467dae63f33c64, type: 3}
   damage: 0
   sounds:
     Guid:

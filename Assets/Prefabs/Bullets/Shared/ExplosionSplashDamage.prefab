@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 678978438138353196}
   - component: {fileID: 4035924441512556569}
   - component: {fileID: 2580956476788227747}
+  - component: {fileID: 4674081754797449811}
   m_Layer: 0
   m_Name: ExplosionSplashDamage
   m_TagString: Untagged
@@ -112,10 +113,13 @@ MonoBehaviour:
   trueIfHitsAlly: 0
   lifetime: 1
   sprites:
-  - {fileID: 8137588685540385070, guid: 627e8497b7f97714e9b3005a178d1eb3, type: 3}
-  - {fileID: 6755921323562603428, guid: 627e8497b7f97714e9b3005a178d1eb3, type: 3}
-  - {fileID: 2823689637254700358, guid: 627e8497b7f97714e9b3005a178d1eb3, type: 3}
-  - {fileID: 137144651447426732, guid: 627e8497b7f97714e9b3005a178d1eb3, type: 3}
+  - {fileID: 8699802889344879672, guid: f5741f4f3e81aef4eae8561f409e7f01, type: 3}
+  - {fileID: -6020240272368779397, guid: f5741f4f3e81aef4eae8561f409e7f01, type: 3}
+  - {fileID: 3460063959543083015, guid: f5741f4f3e81aef4eae8561f409e7f01, type: 3}
+  - {fileID: 6225824354626059621, guid: f5741f4f3e81aef4eae8561f409e7f01, type: 3}
+  - {fileID: 6117531210592951986, guid: f5741f4f3e81aef4eae8561f409e7f01, type: 3}
+  - {fileID: 3302547474198333688, guid: f5741f4f3e81aef4eae8561f409e7f01, type: 3}
+  - {fileID: -1955989129229642424, guid: f5741f4f3e81aef4eae8561f409e7f01, type: 3}
   scrollSpeed: 2
   paused: 0
 --- !u!50 &4035924441512556569
@@ -181,3 +185,16 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.31
+--- !u!114 &4674081754797449811
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 860449779212329654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63b823492bfe34f4782c92857dea5f2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExplosionRandomTransform
+  renAndStimpy: {fileID: 6452269300063211307}

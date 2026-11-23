@@ -26,7 +26,6 @@ public class ShopHandler : MonoBehaviour
 
     void Start()
     {
-        GlobalBlackboard.cleanShips();
         updateMoney();
         setUpShop();
     }

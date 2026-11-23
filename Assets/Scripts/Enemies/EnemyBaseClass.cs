@@ -384,17 +384,20 @@ public class EnemyBaseClass : MonoBehaviour
     }
     public virtual void stunFunc()
     {
-        if (stunTime > 0)
+        if (enemyState != EnemyState.spawning)
         {
-            stunEffect.SetActive(true);
-            stunTime -= Time.deltaTime;
-            return;
-        }
-        else
-        {
-            stunEffect.SetActive(false);
-            stunTime = 0;
-            stunned = false;
+            if (stunTime > 0)
+            {
+                stunEffect.SetActive(true);
+                stunTime -= Time.deltaTime;
+                return;
+            }
+            else
+            {
+                stunEffect.SetActive(false);
+                stunTime = 0;
+                stunned = false;
+            }
         }
     }
     public void AnimateEnemy(float yVec)

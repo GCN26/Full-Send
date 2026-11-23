@@ -2,7 +2,6 @@ using FMODUnity;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
-using static UnityEditor.PlayerSettings;
 
 public class TurretBaseClass : MonoBehaviour
 {
