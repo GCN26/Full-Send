@@ -13,12 +13,16 @@ public class TurretMenuButton : MonoBehaviour
     [SerializeField] private Sprite sprSelect, sprDesel;
     public bool selected = false;
     [SerializeField] private GameObject reorderPanel;
+    [SerializeField] private Image icon;
+    public Sprite[] shipSprites;
 
     public TurretMenu menu;
     private void Start()
     {
         updateButton();
         reorderPanel.SetActive(SceneManager.GetActiveScene().name != "MissionScene");
+        icon.sprite = shipSprites[card.typeInt];
+        icon.preserveAspect = true;
     }
 
     public void updateButton()
