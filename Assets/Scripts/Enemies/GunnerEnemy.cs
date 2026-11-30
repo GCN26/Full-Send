@@ -44,6 +44,7 @@ public class GunnerEnemy : EnemyBaseClass
     public override void OnFire()
     {
         GameObject bulletGO = Instantiate(bullet, shootPoint.transform.position, shootPoint.transform.rotation);
+        FMODSFXManager.instance.PlayOneShot(fireSounds, transform.position);
         GlobalBlackboard.blackboard.checkForBullets();
 
         BulletScript shotBullet = bulletGO.GetComponent<BulletScript>();

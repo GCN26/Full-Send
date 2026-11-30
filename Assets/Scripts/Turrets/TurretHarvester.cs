@@ -66,6 +66,8 @@ public class TurretHarvester : TurretBaseClass
                 getRandomPos();
             }
         }
+
+
         
     }
     public override void UpdateTarget()
@@ -162,6 +164,9 @@ public class TurretHarvester : TurretBaseClass
                 //Move position of ship to new position
                 transform.position = Vector3.MoveTowards(transform.position, newMoveVec, moveSpeed * Time.deltaTime);
                 //Debug.Log(newMoveVec);
+                if (moveVec.y == 0) sprRender.sprite = allyShipSprites[0];
+                else if (moveVec.y > 0) sprRender.sprite = allyShipSprites[1];
+                else if (moveVec.y < 0) sprRender.sprite = allyShipSprites[2];
             }
             yield return null;
         }
@@ -179,6 +184,7 @@ public class TurretHarvester : TurretBaseClass
         }
         isMoving = false;
         moveCoroutine = null;
+        sprRender.sprite = allyShipSprites[0];
     }
     protected override void turretDeath()
     {

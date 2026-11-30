@@ -271,9 +271,9 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 6068323919059896538, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
   m_PrefabInstance: {fileID: 7433948527878110393}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &7215028686324602833 stripped
+--- !u!114 &4580824399523898335 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 219091511530744680, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+  m_CorrespondingSourceObject: {fileID: 6393118373217443686, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
   m_PrefabInstance: {fileID: 7433948527878110393}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
@@ -306,7 +306,7 @@ MonoBehaviour:
   targetlessDirection: {fileID: 3683298804219786339}
   explosion: {fileID: 678978438138353196, guid: 5a277eb3e90205e4d861a900629ea717, type: 3}
   turnSpeed: 1
-  healthBar: {fileID: 7215028686324602833}
+  healthBar: {fileID: 4580824399523898335}
   stunned: 0
   stunTime: 0
   stunEffect: {fileID: 903068896157792753}
@@ -324,11 +324,11 @@ MonoBehaviour:
     Path: event:/SFX_Explosion
   fireSounds:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 942998625
+      Data2: 1266668939
+      Data3: -365789049
+      Data4: -1664554734
+    Path: event:/SFX_Turret_Shieldbreaker_Shoot
   damageNumbers: {fileID: 3900796198241134180, guid: a74b9783b4828d244a3337c6d121a6a6, type: 3}
   cannonPivot: {fileID: 8449394050973891808}
   shootPoint: {fileID: 3195556518012764569}

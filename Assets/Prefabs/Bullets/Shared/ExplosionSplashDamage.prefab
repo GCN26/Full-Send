@@ -107,7 +107,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1d6f73c513ca80a478349bbd392d4cc1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SplashDamage
-  damage: 0
+  damage: 5
   turretList: []
   enemyList: []
   trueIfHitsAlly: 0

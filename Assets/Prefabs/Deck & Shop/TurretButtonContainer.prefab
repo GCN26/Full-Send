@@ -661,7 +661,7 @@ MonoBehaviour:
     m_HighlightedSprite: {fileID: 21300000, guid: 49edd43f903b1e141965e65a4af27c31, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: 49edd43f903b1e141965e65a4af27c31, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: 49edd43f903b1e141965e65a4af27c31, type: 3}
-    m_DisabledSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 21300000, guid: 9dc6e09d2e076e24d98fc3b0f9d0f0d4, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted

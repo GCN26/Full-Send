@@ -219,6 +219,7 @@ public class ShopHandler : MonoBehaviour
     {
         buyButton.onClick.RemoveAllListeners();
         buyButton.onClick.AddListener(() => menu.buyTurret(index));
+        buyButton.onClick.AddListener(() => updateMoney());
         buyButton.interactable = true;
         costText.text = "Total Cost: $" + GlobalBlackboard.baseTurrets[index].cost;
     }

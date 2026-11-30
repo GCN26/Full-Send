@@ -62,11 +62,13 @@ public class EnemyBaseClass : MonoBehaviour
     [SerializeField] ScrapBurst scrapObject;
 
     [SerializeField] private FMODUnity.EventReference deathSounds;
+    [SerializeField] protected FMODUnity.EventReference fireSounds;
 
     [SerializeField] private GameObject shieldObject;
     [SerializeField] private MoneySpent damageNumbers;
 
     private float dotTimer = 0;
+    private float actualDamageTimerCheck = 0;
     private readonly float dotRate = 0.25f;//Every 0.25 seconds, an enemy afflicted by Damage Over Time will take damage
     public int dotDamage = 1;
 
@@ -98,7 +100,21 @@ public class EnemyBaseClass : MonoBehaviour
         {
             targetable = (transform.position.x > blackboard.worldClamps.z && transform.position.x < blackboard.worldClamps.x && transform.position.y < blackboard.worldClamps.y && transform.position.y > blackboard.worldClamps.w);
         }
-
+        if (dotTimer > 0)
+        {
+            dotTimer -= Time.deltaTime;
+            actualDamageTimerCheck += Time.deltaTime;
+            if(actualDamageTimerCheck >= dotRate)
+            {
+                actualDamageTimerCheck = 0;
+                TakeDamage(dotDamage);
+            }
+        }
+        else
+        {
+            dotTimer = 0;
+            actualDamageTimerCheck = 0;
+        }
         if (health <= 0)
         {
             enemyDeath();
@@ -287,6 +303,7 @@ public class EnemyBaseClass : MonoBehaviour
     public virtual void OnFire()
     {
         GameObject bulletGO = Instantiate(bullet, shootPoint.transform.position, shootPoint.transform.rotation);
+        FMODSFXManager.instance.PlayOneShot(fireSounds, transform.position);
         GlobalBlackboard.blackboard.checkForBullets();
 
         BulletScript shotBullet = bulletGO.GetComponent<BulletScript>();
@@ -343,6 +360,11 @@ public class EnemyBaseClass : MonoBehaviour
         else if (collision.CompareTag("CannonBeam"))
         {
             //enemyDeath();
+            if(dotTimer <= 0)
+            {
+                dotTimer = 2;
+                dotDamage = collision.transform.parent.GetComponentInParent<TurretCannon>().bulletDamage;
+            }
         }
         else if (collision.CompareTag("Hazard_Comet"))
         {

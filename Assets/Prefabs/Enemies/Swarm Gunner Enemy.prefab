@@ -719,6 +719,13 @@ MonoBehaviour:
       Data3: -2034418766
       Data4: -1472774716
     Path: event:/SFX_Explosion_Enemy
+  fireSounds:
+    Guid:
+      Data1: 973556966
+      Data2: 1098733863
+      Data3: 1327955386
+      Data4: 1880538131
+    Path: event:/SFX_Turret_LG_Shoot
   shieldObject: {fileID: 7952731307164182185}
   damageNumbers: {fileID: 3900796198241134180, guid: a74b9783b4828d244a3337c6d121a6a6, type: 3}
   dotDamage: 1

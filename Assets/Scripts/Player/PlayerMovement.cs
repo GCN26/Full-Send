@@ -42,6 +42,9 @@ public class PlayerMovement : MonoBehaviour
     private PauseMenuScript menu;
 
     [System.NonSerialized] public Vector2Int playerShipOffset = new(-1, 0);
+
+    [SerializeField] private BasicAnimLoop shipAnimator;
+    [SerializeField] private Sprite[] spriteNormal, spriteUp, spriteDown;
     void Start()
     {
         menu = FindFirstObjectByType<PauseMenuScript>();
@@ -74,6 +77,8 @@ public class PlayerMovement : MonoBehaviour
         {
             movementVector = Vector3.zero;
         }
+
+        if (!inputs.Player.Move.IsPressed() && moveCoroutine == null) shipAnimator.sprites = spriteNormal;
 
         if (movementVector != Vector3.zero && moveCoroutine == null)
         {
@@ -188,15 +193,20 @@ public class PlayerMovement : MonoBehaviour
         {
             //Move position of ship to new position
             transform.position = Vector3.MoveTowards(transform.position, newMoveVec, moveSpeed * Time.deltaTime);
-            //Repeat for all following ships
-            foreach(TurretBaseClass curretTurret in blackboard.turrets)
-            {
-                if (curretTurret.placementState == TurretBaseClass.turretPlacementState.followPlayer)
+
+            if (moveVec.y == 0) shipAnimator.sprites = spriteNormal;
+            else if (moveVec.y > 0) shipAnimator.sprites = spriteUp;
+            else if (moveVec.y < 0) shipAnimator.sprites = spriteDown;
+
+                //Repeat for all following ships
+                foreach (TurretBaseClass curretTurret in blackboard.turrets)
                 {
-                    Vector3Int myMovePos = new Vector3Int((int)moveVec.x, (int)moveVec.y, 0) + new Vector3Int((int)curretTurret.turretPosition.x, (int)curretTurret.turretPosition.y, 0);
-                    curretTurret.transform.position = Vector3.MoveTowards(curretTurret.transform.position, myMovePos, moveSpeed * Time.deltaTime);
+                    if (curretTurret.placementState == TurretBaseClass.turretPlacementState.followPlayer)
+                    {
+                        Vector3Int myMovePos = new Vector3Int((int)moveVec.x, (int)moveVec.y, 0) + new Vector3Int((int)curretTurret.turretPosition.x, (int)curretTurret.turretPosition.y, 0);
+                        curretTurret.transform.position = Vector3.MoveTowards(curretTurret.transform.position, myMovePos, moveSpeed * Time.deltaTime);
+                    }
                 }
-            }
             yield return null;
         }
         if (playerMoving)
@@ -221,6 +231,7 @@ public class PlayerMovement : MonoBehaviour
         }
         playerMoving = false;
         moveCoroutine = null;
+        if(!inputs.Player.Move.IsPressed())shipAnimator.sprites = spriteNormal;
     }
     private bool checkForCollision(Vector2Int direction)
     {

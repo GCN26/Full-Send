@@ -47,7 +47,8 @@ public class TurretCannon : TurretBaseClass
         {
             turnTimer = 0;
             getFireDir(targetlessDirection.position);
-            shootTimer = 0;
+            shootTimer -= Time.deltaTime;
+            shootTimer = Mathf.Max(0, shootTimer);
         }
 
         if (shootTimer >= 1 / rateOfFire)

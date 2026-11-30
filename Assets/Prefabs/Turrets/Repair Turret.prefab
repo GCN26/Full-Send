@@ -383,6 +383,17 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: -7721836488039388396}
   m_SourcePrefab: {fileID: 100100000, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+--- !u!114 &1045555429256101928 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6393118373217443686, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+  m_PrefabInstance: {fileID: 6213388957974830926}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!4 &2775304579793750031 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8122726374461118273, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
@@ -403,17 +414,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 288284427511746175, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
   m_PrefabInstance: {fileID: 6213388957974830926}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &6138470922731615270 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 219091511530744680, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
-  m_PrefabInstance: {fileID: 6213388957974830926}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1 &6177592093752584199 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 252574387395295049, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
@@ -438,7 +438,7 @@ MonoBehaviour:
   targetlessDirection: {fileID: 0}
   explosion: {fileID: 678978438138353196, guid: 5a277eb3e90205e4d861a900629ea717, type: 3}
   turnSpeed: 1
-  healthBar: {fileID: 6138470922731615270}
+  healthBar: {fileID: 1045555429256101928}
   stunned: 0
   stunTime: 0
   stunEffect: {fileID: 4438452440876620294}

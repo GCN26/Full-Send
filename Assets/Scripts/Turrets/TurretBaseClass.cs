@@ -107,14 +107,19 @@ public class TurretBaseClass : MonoBehaviour
             }
         }
 
-        if(placementState != turretPlacementState.followPlayer)
-        {
-            float yVec = GlobalBlackboard.blackboard.playerObject.movementVector.y;
+        //if(placementState != turretPlacementState.followPlayer)
+        //{
+        //    float yVec = GlobalBlackboard.blackboard.playerObject.movementVector.y;
 
-            if (yVec == 0) sprRender.sprite = allyShipSprites[0];
-            else if (yVec > 0) sprRender.sprite = allyShipSprites[1];
-            else if (yVec < 0) sprRender.sprite = allyShipSprites[2];
+        //    if (yVec == 0) sprRender.sprite = allyShipSprites[0];
+        //    else if (yVec > 0) sprRender.sprite = allyShipSprites[1];
+        //    else if (yVec < 0) sprRender.sprite = allyShipSprites[2];
+        //}
+        if(placementState == turretPlacementState.followPlayer)
+        {
+            sprRender.enabled = false;
         }
+        
 
         if (hpLerpTimer < 1.5 && tookDamage)
         {

@@ -386,14 +386,14 @@ public class GlobalBlackboard : MonoBehaviour
     public static BaseTurretValues[] baseTurrets = {
         //  #   HP      Rng/AoE RoF     BulSpe  Dmg     Trg#    Stun    BaseCost
         new(0,  25,     5,      0.33f,  7,      8,      0,      0,      50),    //Base - Just to not break shit
-        new(1,  25,     5,      4,      7,      8,      0,      0,      100),   //Gunner
+        new(1,  25,     9,      4,      7,      8,      0,      0,      100),   //Gunner
         new(2,  50,     15,     0.3f,   9.9f,   20,     0,      0,      150),   //Rocket
         new(3,  25,     10,     0,      0,      0,      1,      0,      100),   //Grapple
         new(4,  35,     15,     2,      10,     5,      1,      0,      150),   //Anti Projectile
         new(5,  25,     3.5f,   0.5f,   10,     0,      0,      0,      200),   //Repair
-        new(6,  25,     7,      3,      7,      12,     0,      0,      120),   //Heavy Gunner
+        new(6,  25,     9,      3,      7,      12,     0,      0,      120),   //Heavy Gunner
         new(7,  75,     3,      1f,     7,      12,     0,      0,      100),   //Anti Shield
-        new(8,  75,     20,     0.15f,  7,      3,      0,      0,      200),   //Cannon
+        new(8,  75,     20,     0.15f,  7,      1,      0,      0,      200),   //Cannon
         new(9,  100,    100,    0,      0,      0,      1,      0,      200),   //Harvester
         new(10, 25,     10,     3,      12,     0,      0,      1,      100)    //Stun
     };

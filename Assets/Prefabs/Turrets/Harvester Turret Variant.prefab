@@ -239,7 +239,7 @@ MonoBehaviour:
   targetlessDirection: {fileID: 5732652460075009534}
   explosion: {fileID: 678978438138353196, guid: 5a277eb3e90205e4d861a900629ea717, type: 3}
   turnSpeed: 1
-  healthBar: {fileID: 1779805758155646540}
+  healthBar: {fileID: 4828305409171132994}
   stunned: 0
   stunTime: 0
   stunEffect: {fileID: 8078215099210139756}
@@ -267,9 +267,9 @@ MonoBehaviour:
   moveSpeed: 5
   carriedScrap: 0
   pickupNum: 0
---- !u!114 &1779805758155646540 stripped
+--- !u!114 &4828305409171132994 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 219091511530744680, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
+  m_CorrespondingSourceObject: {fileID: 6393118373217443686, guid: 9d2415a54fd73d44d8514d7420dbbe4f, type: 3}
   m_PrefabInstance: {fileID: 1997765872220376356}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
