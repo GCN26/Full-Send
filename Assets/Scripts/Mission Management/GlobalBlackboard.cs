@@ -138,9 +138,14 @@ public class GlobalBlackboard : MonoBehaviour
     {
         foreach (ShipCard ship in shipDeck)
         {
-            if (ship.dead) shipDeck.Remove(ship);
-            Debug.Log(ship.deployed);
-            ship.deployed = false;
+            if (ship.dead)
+            {
+                shipDeck.Remove(ship);
+            }
+            else
+            {
+                ship.deployed = false;
+            }
         }
     }
     public static ShipCard removeFromDeck(int index)

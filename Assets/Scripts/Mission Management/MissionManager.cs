@@ -56,8 +56,9 @@ public class MissionManager : MonoBehaviour
     public TextMeshProUGUI playerTurretDisplay;
     public TextMeshProUGUI playerMoneyDisplay;
     public TextMeshProUGUI waveProgressDisplay;
-    public GameObject nextWaveButton;
 
+    public GameObject nextWaveButton;
+    [SerializeField] private TextMeshProUGUI nextMissionText;
 
     [Header("Turrets")]
     public List<TurretBaseClass> turrets;
@@ -81,6 +82,9 @@ public class MissionManager : MonoBehaviour
     public GlobalBlackboard.ShipCard selectedShipCard;
 
     public Sprite[] planets;
+
+    [SerializeField]
+    private TempLaunchScript launchButton;
 
     void Start()
     {
@@ -138,6 +142,8 @@ public class MissionManager : MonoBehaviour
         Debug.Log("Wave #" + waveIndex.ToString());
         if (currentMission.actions[waveIndex] != -1)
         {
+            if(currentMission.actions[waveIndex+1] != -1) nextMissionText.text = "Wave Complete!";
+            else nextMissionText.text = "Wave Complete! Safe Area Ahead!";
             currentWave = MissionLoader.wav.waves[currentMission.actions[waveIndex]];
             missionTimeMultiplier = currentWave.timeMult;
             missionActive = true;
@@ -147,6 +153,7 @@ public class MissionManager : MonoBehaviour
             //Safe Area
             Debug.Log("SafeArea");
             currentWave = MissionLoader.wav.waves[6];
+            missionActive = false;
             openSafeAreaMenu();
         }
         waveIndex++;
@@ -304,6 +311,7 @@ public class MissionManager : MonoBehaviour
     public void safeAreaFunc(bool b)
     {
         safeAreaMenu.SetActive(b);
+        launchButton.gameObject.SetActive(b);
     }
 
     public void loadMission(Mission mission)

@@ -70,7 +70,8 @@ public class TurretMenu : MonoBehaviour
             playerBuild.selectTurretType(GlobalBlackboard.shipDeck[selectedId].typeInt);
             playerBuild.currentShip = GlobalBlackboard.shipDeck[selectedId];
             playerInput.switchToBuildMode(new InputAction.CallbackContext());
-            thisMenu.SetActive(false);
+            //thisMenu.SetActive(false);
+            shop.placing = true;
             //GlobalBlackboard.shipDeck[selectedId].deployed = true;
 
             //Enter a placement mode with player build mode
@@ -78,7 +79,8 @@ public class TurretMenu : MonoBehaviour
     }
     public void cancelTurretPlacement()
     {
-        thisMenu.SetActive(true);
+        //thisMenu.SetActive(true);
+        shop.placing = false;
         playerInput.switchToAttackMode(new InputAction.CallbackContext());
         playerBuild.currentShip = null;
         updateAllButtons();

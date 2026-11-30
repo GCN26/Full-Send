@@ -88,6 +88,7 @@ public class TurretAnti : TurretBaseClass
             {
                 if (thisBullet.CompareTag("EnemyBullet")) Destroy(thisBullet.gameObject);
                 else if (thisBullet.CompareTag("Hazard")) thisBullet.GetComponent<DebrisScript>().takeDmg(bulletDamage);
+                else if (thisBullet.CompareTag("Hazard_Comet")) thisBullet.GetComponent<DebrisScript>().takeDmg(bulletDamage);
             }
 
             targets.Clear();

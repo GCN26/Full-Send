@@ -938,12 +938,12 @@ GameObject:
   - component: {fileID: 8672468492278644010}
   - component: {fileID: 8888297565610666139}
   m_Layer: 5
-  m_Name: Remove Selection
+  m_Name: Sell Turret
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &6373664622471577073
 RectTransform:
   m_ObjectHideFlags: 0
@@ -958,11 +958,11 @@ RectTransform:
   m_Children:
   - {fileID: 4638495869934629450}
   - {fileID: 5986840312760881579}
-  m_Father: {fileID: 4379965778307722337}
+  m_Father: {fileID: 9028788854690510042}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 232.03049, y: -207}
   m_SizeDelta: {x: 464.7039, y: 120}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5063076231052703660
@@ -1226,6 +1226,8 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 2350588327136768042}
+  - {fileID: 6373664622471577073}
   - {fileID: 3793728047117165585}
   - {fileID: 6417005570237916784}
   - {fileID: 3647255984962156091}
@@ -5161,8 +5163,6 @@ RectTransform:
   - {fileID: 2042073878154290295}
   - {fileID: 2268565953329829668}
   - {fileID: 367760664409356764}
-  - {fileID: 2350588327136768042}
-  - {fileID: 6373664622471577073}
   m_Father: {fileID: 2279431095482798852}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
@@ -5441,11 +5441,11 @@ RectTransform:
   m_Children:
   - {fileID: 4074405975429839127}
   - {fileID: 8951207768198418656}
-  m_Father: {fileID: 4379965778307722337}
+  m_Father: {fileID: 9028788854690510042}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 232.03049, y: -210}
   m_SizeDelta: {x: 464.7039, y: 120}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5326941670212987759

@@ -27,10 +27,41 @@ public class ShopHandler : MonoBehaviour
     [SerializeField] private Image turretSprite, cannonSprite;
     private bool upgradeMode = false;
 
+    private Vector3 mainCoords;
+    public bool placing = false;
+    private float tweenTimer;
+    private float tweenSpeed = 4;
+
     void Start()
     {
+        mainCoords = this.transform.position;
         updateMoney();
         setUpShop();
+    }
+    private void Update()
+    {
+        if (placing)
+        {
+            if (tweenTimer < 1)
+            {
+                tweenTimer += Time.deltaTime * tweenSpeed * 1.5f;
+                //tweenTimer = Mathf.Min(tweenTimer, 3);
+                if (tweenTimer >= 1)
+                {
+                    tweenTimer = 2.25f;
+                }
+            }
+            this.transform.position = Vector3.Lerp(mainCoords, mainCoords + new Vector3(mainCoords.x * 3, 0, 0), tweenTimer);
+        }
+        else if (!placing)
+        {
+            if (tweenTimer > 0)
+            {
+                tweenTimer -= Time.deltaTime * tweenSpeed;
+                tweenTimer = Mathf.Max(tweenTimer, 0);
+            }
+            this.transform.position = Vector3.Lerp(mainCoords, mainCoords + new Vector3(mainCoords.x * 3, 0, 0), tweenTimer);
+        }
     }
     private void OnDisable()
     {
@@ -229,6 +260,7 @@ public class ShopHandler : MonoBehaviour
         buyButton.onClick.AddListener(() => purchaseAllUpgrades());
         buyButton.interactable = false;
     }
+
     [System.Serializable]
     public class upgrade
     {
