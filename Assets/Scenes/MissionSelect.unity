@@ -7044,6 +7044,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7989521214196620132, guid: f557584a8d1d62e4e8d6404e04e68ef9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8252042126089320624, guid: f557584a8d1d62e4e8d6404e04e68ef9, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1

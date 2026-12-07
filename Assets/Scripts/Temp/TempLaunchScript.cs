@@ -9,6 +9,8 @@ public class TempLaunchScript : MonoBehaviour
     public void launchMission()
     {
         playerMove.switchToAttackMode(new UnityEngine.InputSystem.InputAction.CallbackContext());
+        menu.menu.cancelTurretPlacement();
+        menu.placing = false;
         //missionManager.closeSafeAreaMenu();
         missionManager.safeAreaFunc(false);
         this.gameObject.SetActive(false);

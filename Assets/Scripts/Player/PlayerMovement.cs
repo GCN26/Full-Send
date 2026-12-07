@@ -43,8 +43,8 @@ public class PlayerMovement : MonoBehaviour
 
     [System.NonSerialized] public Vector2Int playerShipOffset = new(-1, 0);
 
-    [SerializeField] private BasicAnimLoop shipAnimator;
-    [SerializeField] private Sprite[] spriteNormal, spriteUp, spriteDown;
+    public BasicAnimLoop shipAnimator;
+    public Sprite[] spriteNormal, spriteUp, spriteDown;
     void Start()
     {
         menu = FindFirstObjectByType<PauseMenuScript>();

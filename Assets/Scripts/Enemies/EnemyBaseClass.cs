@@ -206,7 +206,7 @@ public class EnemyBaseClass : MonoBehaviour
 
         while ((newMoveVec - transform.position).sqrMagnitude > Mathf.Epsilon && enemyMoving)
         {
-            if (!stunned)
+            if (!stunned || enemyState == EnemyState.spawning)
             {
                 AnimateEnemy(moveVec.y);
                 //Move position of ship to new position
